@@ -61,3 +61,7 @@ node tests/run-tests.js
 python3 tests/browser_test.py
 python3 scripts/automate.py
 ```
+
+## License
+
+MIT License — open source, free for anyone to use. See [LICENSE](LICENSE).

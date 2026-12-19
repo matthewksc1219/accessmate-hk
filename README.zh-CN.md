@@ -53,3 +53,7 @@ python3 scripts/automate.py
 ```
 
 文件：`产品比较.md`（繁）、`测试报告.md`（繁）、`docs/PRIVACY.md`、`docs/USER_GUIDE.md`（三语）。
+
+## 授权
+
+MIT License 开源，免费、任何人都可以用。见 [LICENSE](LICENSE)。
