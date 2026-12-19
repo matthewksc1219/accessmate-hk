@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>暢行伴 AccessMate HK — 無障礙出行助手</title>
+<meta name="description" content="輪椅友善路線逐段核查、巴士到站、提示落車、港鐵無障礙設施、復康巴士預約提醒、出行清單、緊急聯絡。永不賣廣告，資料只存裝置。">
+<meta name="theme-color" content="#07544c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-64.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<style>
+:root{--bg:#fdf8ee;--card:#fff;--ink:#17302c;--muted:#4c625d;--teal:#07544c;--teal2:#0b6e63;--orange:#a84800;--orangebg:#fdeeda;--line:#d8e2dd;--danger:#b00020;--ok:#0b6e3f;--focus:#005fcc;--fs:19px;--radius:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;font-size:var(--fs);line-height:1.65}
+body.font-xl{--fs:23px}body.font-xxl{--fs:27px}
+body.contrast{--bg:#fff;--card:#fff;--ink:#000;--muted:#222;--teal:#003d36;--line:#666;--orange:#9a3d00}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body.reduce-motion *{animation:none!important;transition:none!important}
+.skip{position:absolute;left:-9999px;top:0;background:#000;color:#fff;padding:14px 20px;z-index:99;border-radius:0 0 14px 0}
+.skip:focus{left:0}
+header.top{position:sticky;top:0;z-index:40;background:var(--teal);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-top,0px))}
+.toprow{display:flex;align-items:center;gap:12px;max-width:1080px;margin:0 auto;flex-wrap:wrap}
+.toprow img{width:52px;height:52px;border-radius:14px}
+.brand{flex:1;min-width:180px}.brand h1{font-size:1.35em;margin:0;line-height:1.25}.brand p{margin:0;font-size:.82em;opacity:.92}
+.langbar{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{font:inherit;cursor:pointer;border-radius:14px;border:2px solid var(--teal);background:var(--card);color:var(--teal);padding:12px 18px;min-height:56px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+button.primary,.btn.primary{background:var(--teal);color:#fff}
+button.warn{background:var(--orangebg);border-color:var(--orange);color:#7a3500}
+button.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+button.small{min-height:48px;padding:8px 14px;font-size:.92em}
+button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:4px solid var(--focus);outline-offset:2px}
+.langbar button{min-height:48px;padding:6px 14px;border-color:#fff;background:transparent;color:#fff}
+.langbar button[aria-pressed="true"]{background:#fff;color:var(--teal)}
+nav.tabs{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:2px solid var(--line)}
+.tabs-inner{max-width:1080px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:thin}
+.tabs button{flex:0 0 auto;border-radius:999px}
+main{max-width:1080px;margin:0 auto;padding:18px 14px 120px}
+section.panel{display:none}section.panel.active{display:block}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:20px;margin:0 0 18px;box-shadow:0 2px 10px rgba(7,84,76,.06)}
+.card h2{margin:.1em 0 .5em;font-size:1.35em;color:var(--teal)}
+.card h3{margin:.8em 0 .4em;font-size:1.12em;color:var(--teal)}
+.muted{color:var(--muted)}.small{font-size:.88em}
+.grid{display:grid;gap:14px}.grid2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.bigbtn{width:100%;min-height:92px;font-size:1.15em;flex-direction:column;gap:4px;padding:16px}
+.bigbtn span{font-size:.8em;font-weight:500;color:var(--muted)}
+.bigbtn.primary span{color:#e8f4f1}.bigbtn.danger span{color:#ffe9ec}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select,textarea{font:inherit;width:100%;padding:14px;border:2px solid var(--muted);border-radius:14px;background:#fff;color:var(--ink);min-height:56px}
+textarea{min-height:90px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 auto}.row>.narrow{flex:0 1 auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border-radius:999px;min-height:48px}
+.note{background:var(--orangebg);border-left:8px solid var(--orange);padding:14px 16px;border-radius:12px;margin:14px 0}
+.good{background:#e6f4ec;border-left:8px solid var(--ok);padding:14px 16px;border-radius:12px;margin:14px 0}
+.alert{background:#fdecea;border-left:8px solid var(--danger);padding:14px 16px;border-radius:12px;margin:14px 0}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:12px 0;border-bottom:1px solid var(--line)}
+.checkitem{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.checkitem input[type=checkbox]{width:34px;height:34px;min-height:34px;flex:0 0 auto;margin-top:4px;accent-color:var(--teal)}
+.checkitem label{margin:0;font-weight:500;flex:1}
+.eta-min{font-size:2.6em;font-weight:900;line-height:1.1;color:var(--teal)}
+.eta-row{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tag{display:inline-block;background:var(--orangebg);color:#7a3500;border-radius:999px;padding:2px 12px;font-size:.85em;font-weight:700;margin:2px}
+.tag.teal{background:#e0f0ec;color:var(--teal)}
+details{border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0;background:#fff}
+summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+.tablewrap{overflow-x:auto}
+#alightStage{border-radius:var(--radius);padding:24px;text-align:center;border:4px solid var(--teal);background:#e0f0ec;margin:16px 0}
+#alightStage.stage-soon{border-color:var(--orange);background:var(--orangebg)}
+#alightStage.stage-now{border-color:var(--danger);background:#fdecea}
+#alightStage.stage-over{border-color:var(--danger);background:#fff3cd}
+#alightStage .stage-title{font-size:2em;font-weight:900;line-height:1.3}
+#alightStage .stage-stop{font-size:1.7em;font-weight:900}
+#alightStage .stage-dist{font-size:2.4em;font-weight:900;color:var(--teal)}
+footer{max-width:1080px;margin:0 auto;padding:20px 14px 60px;color:var(--muted)}
+.updatebar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--teal);color:#fff;border-radius:18px;padding:16px;display:none;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.updatebar.show{display:block}.updatebar button{border-color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.print-only{display:none}
+.route-row{display:flex;gap:14px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line)}
+.route-no{font-size:1.7em;font-weight:900;color:var(--teal);min-width:3.2em;overflow-wrap:anywhere}
+.route-mid{flex:1;min-width:0}.route-mid strong{font-size:1.15em}
+.route-min{text-align:right;flex:0 0 auto}.route-min b{font-size:2.2em;color:var(--teal);line-height:1}
+.timeline{list-style:none;padding:0;margin:0;position:relative}
+.timeline:before{content:"";position:absolute;left:104px;top:18px;bottom:18px;width:5px;border-radius:3px;background:var(--orange);opacity:.55}
+.tl-row{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);position:relative}
+.tl-actions{display:flex;flex-direction:column;gap:8px;width:92px;flex:0 0 92px}
+.tl-actions button{min-height:56px;padding:8px 6px}
+.tl-dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--teal);margin-top:16px;z-index:1}
+.tl-row.board .tl-dot{background:var(--orange);border-color:var(--orange)}
+.tl-main{flex:1;min-width:0}.tl-main strong{font-size:1.18em;overflow-wrap:anywhere}
+.tl-row details{margin:8px 0 0}
+.route-map{width:100%;height:auto;background:#eef6f2;border:2px solid var(--line);border-radius:14px}
+@media(max-width:640px){.timeline:before{left:88px}.tl-actions{width:76px;flex-basis:76px}.route-no{min-width:2.6em;font-size:1.45em}}{.brand p{display:none}.brand h1{font-size:1.15em}.toprow img{width:44px;height:44px}main{padding:14px 10px 110px}.card{padding:16px}.eta-min{font-size:2.1em}}
+@media print{header.top,nav.tabs,.updatebar,.no-print{display:none!important}main{padding:0}section.panel{display:none!important}section.panel.printing{display:block!important}.print-only{display:block}.card{box-shadow:none;border:1px solid #999}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">跳至主要內容</a>
+<header class="top">
+ <div class="toprow">
+  <img src="assets/icon-192.png" alt="" width="52" height="52">
+  <div class="brand"><h1 data-i18n="appName">暢行伴 AccessMate HK</h1><p data-i18n="tagline">無障礙出行助手 · 永不賣廣告 · 資料只存裝置</p></div>
+  <div class="langbar" role="group" aria-label="Language">
+   <button type="button" data-lang="zh-Hant" aria-pressed="true">繁體</button>
+   <button type="button" data-lang="zh-Hans" aria-pressed="false">简体</button>
+   <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+ </div>
+</header>
+<nav class="tabs" aria-label="Sections"><div class="tabs-inner" id="tabBar"></div></nav>
+<main id="main" tabindex="-1">
+<div id="live" class="sr" aria-live="polite"></div>
+<section class="panel" id="panel-home"></section>
+<section class="panel" id="panel-route"></section>
+<section class="panel" id="panel-bus"></section>
+<section class="panel" id="panel-alight"></section>
+<section class="panel" id="panel-mtr"></section>
+<section class="panel" id="panel-places"></section>
+<section class="panel" id="panel-booking"></section>
+<section class="panel" id="panel-checklist"></section>
+<section class="panel" id="panel-emergency"></section>
+<section class="panel" id="panel-more"></section>
+</main>
+<footer><p data-i18n="footerNote">本程式係輔助工具，唔保證路線／設施／班次即時可用。出行前請向營辦商確認。緊急致電 999。</p>
+<p class="small">暢行伴 AccessMate HK v<span id="verLabel">1.1.0</span> · <span data-i18n="noAds">永不賣廣告、無追蹤</span></p></footer>
+<div class="updatebar" id="updateBar" role="alertdialog" aria-labelledby="updateText">
+ <p id="updateText" style="margin:0 0 12px"></p>
+ <div class="row"><button type="button" id="updateNow" class="primary"></button><button type="button" id="updateLater"></button><button type="button" id="updateSkip"></button></div>
+</div>
+<script>
+"use strict";
+const APP_VERSION="1.1.0";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+</script>
+<script>
+const I18N={
+"zh-Hant":{skip:"跳至主要內容",appName:"暢行伴 AccessMate HK",tagline:"無障礙出行助手 · 永不賣廣告 · 資料只存裝置",footerNote:"本程式係輔助工具，唔保證路線／設施／班次即時可用。出行前請向營辦商確認。緊急致電 999。",noAds:"永不賣廣告、無追蹤",
+tab_home:"主頁",tab_route:"路線核查",tab_bus:"巴士到站",tab_alight:"提示落車",tab_mtr:"港鐵設施",tab_places:"無障礙設施",tab_booking:"預約提醒",tab_checklist:"出行清單",tab_emergency:"緊急聯絡",tab_more:"更多／設定",
+modeGeneral:"一般模式（大字大掣）",modeAdvanced:"進階模式（功能齊全）",fontSize:"字體大小",fontNormal:"標準",fontXL:"特大",fontXXL:"超特大",contrast:"高對比",reduceMotion:"減少動畫",on:"開",off:"關",readAloud:"朗讀",stopRead:"停止朗讀",demo:"用示範資料試下",clearDemo:"清除示範資料",saved:"已儲存喺呢部裝置",deleted:"已刪除",
+homeTitle:"今日出行，一步一步嚟",homeSub:"揀一樣最需要嘅，唔使一次過睇晒全部。",homeBus:"巴士幾時到",homeBusSub:"常用站一撳睇到站",homeAlight:"提示我落車",homeAlightSub:"就快到站會大字＋語音提示",homeCheck:"出行清單",homeCheckSub:"出發前逐項勾",homeMtr:"港鐵升降機／廁所",homeMtrSub:"逐站查無障礙設施",homeBook:"復康巴士預約提醒",homeBookSub:"幾時要打去預約",homeEmergency:"緊急聯絡",homeEmergencySub:"999 同家人一鍵撥號",favEtaTitle:"常用站到站",noFavEta:"未有常用站。去「巴士到站」搜尋車站，撳星收藏，之後喺呢度一撳就睇到。",hkDistrict:"港里知服務站",hkDistrictSub:"分區生活資訊（獨立程式，互相配合）",openLink:"開啟",
+routeTitle:"輪椅友善路線逐段核查",routeIntro:"呢度唔會扮有全港無階梯導航引擎。輸入起點同目的地，程式幫你逐段核查：街口→站口升降機→大堂→月台→落車站→目的地入口，每段確認咗先出發。",origin:"起點",destination:"目的地",originPh:"例如：沙田站／屋企樓下",destPh:"例如：威爾斯親王醫院",makePlan:"整逐段核查清單",useLocation:"用我嘅位置做起點",locating:"定位中…",locFail:"攞唔到定位，請手動輸入起點。定位座標只即時用，唔儲存唔上傳。",locOk:"已攞到位置（座標唔會儲存）。請核對起點名稱。",saveRoute:"收藏呢條路線",favRoutes:"常用路線",officialRoute:"官方路線工具（後備）",walkHK:"步行香港（地政總署）",walkHKSub:"無障礙／平坦路線，避開樓梯狹窄路段",hkeMobility:"香港出行易（運輸署）",hkeMobilitySub:"行動輔助路線，睇沿途升降機、斜道、天橋",gmaps:"Google Maps（第三方）",gmapsSub:"公共交通選項揀「輪椅無障礙」；香港覆蓋以 Google 為準，唔保證全程無階梯",accessGuide:"AccessGuide 香港無障礙旅遊指南",accessGuideSub:"香港復康會：景點、酒店、餐飲無障礙資料",
+seg1:"第一段：由起點去到車站／巴士站口——路面有冇梯級、斜道、窄路？",seg2:"第二段：站口入大堂——邊個出口有升降機或斜道？（用「港鐵設施」查）",seg3:"第三段：大堂去月台／上車——闊閘、升降機、活動摺板要唔要職員幫手？",seg4:"第四段：落車站出站——升降機出口喺邊？維修緊嗎？（用關愛共乘 App 查即時維修）",seg5:"第五段：出站去目的地入口——天橋有冇升降機？商場／場館入口有冇斜道同無障礙廁所？",seg6:"後備方案：如果升降機維修或巴士上唔到，改搭邊條線／邊個站／打邊個電話？",
+busTitle:"巴士到站時間",busIntro:"九巴／龍運、城巴、專線小巴接官方開放數據；新大嶼山巴士官方到站端點實測暫時攞唔到資料，誠實標示後備，唔填假時間。",operator:"營辦商",kmb:"九巴／龍運",ctb:"城巴",gmb:"專線小巴",nlb:"新大嶼山巴士",region:"地區",hki:"港島",kln:"九龍",nt:"新界",routeNo:"路線號碼",routePh:"例如：1、968、E11",searchRoute:"搜尋路線",stopSearch:"搜尋車站名（九巴／龍運）",stopPh:"例如：沙田站、尖沙咀碼頭",searchStop:"搜尋車站",nearby:"附近車站（九巴／龍運）",nearbyNote:"定位座標只即時計距離，唔儲存唔上傳。城巴／小巴官方冇全量車站座標清單，請用路線搜尋。",direction:"方向",towards:"往",stopsAlong:"沿途車站（撳車站睇到站）",loading:"載入中…",loadFail:"攞唔到官方數據，可能網絡問題或端點暫停。唔會用舊資料扮即時，請稍後再試或打營辦商熱線。",etaTitle:"預計到站",minutes:"分鐘",arriving:"就快到／已到站",scheduled:"原定班次",updatedAt:"數據更新時間",refresh:"立即刷新",autoRefresh:"每 60 秒自動刷新",noEta:"暫無到站數據（可能未開車、尾班已過或服務暫停，官方數據未有分辨）。請向營辦商確認，唔好靠估。",lastBus:"尾班車",suspended:"服務暫停／改道（以營辦商公佈為準）",wheelchairNote:"官方到站數據未有標示低地台／輪椅位，上車前向司機／營辦商確認斜板同輪椅位，唔好假設每班都上到輪椅。",favStop:"收藏常用站",unfavStop:"取消收藏",setAlight:"設為落車站",readEta:"朗讀到站",nlbNoEta:"嶼巴官方到站端點實測（2026-12-19）回傳 404，暫時攞唔到即時到站。以下只列路線同車站，時間請向嶼巴查詢，唔填假時間。",metres:"米",away:"距離約",board:"上車",alightBtn:"落車",moreActions:"更多",fullFare:"全程車資",fareNote:"運輸署公共交通路線及收費開放數據快照（2026-12-19 擷取，數據集 2026-12-09 更新）。只係全程車資，分段收費、優惠同實際收費以營辦商為準。",fareNoData:"官方收費數據暫時配對唔到呢條路線／方向，唔填假價，請向營辦商查詢。",iconInfo:"雙輪椅泊位、車廂載客量、太陽能／電動巴士圖示：官方開放到站數據（九巴／龍運、城巴、專線小巴）實測冇呢啲欄位，備註欄只有原定班次等文字，所以呢度唔會估邊班有雙輪椅位。九巴 APP1933 有此資料，輪椅使用者可先喺嗰度確認邊班有雙輪椅泊位。",app1933:"九巴 APP1933 官方說明",mapTitle:"路線示意圖（官方車站座標）",mapNote:"示意圖用官方車站座標喺你部機即時畫，唔載入第三方地圖、唔追蹤；唔係街道地圖。撳外部地圖先會去 Google Maps，嗰邊私隱政策適用。定位藍點唔儲存唔上傳。",openMap:"外部地圖睇呢站",showMyLoc:"顯示我位置",weather:"今日天氣（天文台）",nearbyRoutes:"附近路線",nearbyRoutesNote:"定位只即時搵最近九巴／龍運車站，座標唔儲存唔上傳。",humidity:"濕度",
+alightTitle:"提示落車",alightIntro:"揀好落車站，撳「開始提示落車」。就快到會特大字＋廣東話語音＋震動提示。呢個係 WebApp，唔係原生 App：要開住畫面、唔好鎖屏，背景／鎖屏時提示可能中斷。",alightTarget:"落車站",noTarget:"未揀落車站。先去「巴士到站」揀路線同車站，撳「設為落車站」；或者用下面手動倒數。",advance:"提前提示距離",advanceNote:"輪椅使用者預設 800 米，提早通知司機需要斜板。",startAlight:"開始提示落車",stopAlight:"停止提示",confirmStop:"真係停止提示？",yesStop:"係，停止",cancel:"取消",precheck:"開始前檢查",preLoc:"定位權限已開（瀏覽器問嗰陣揀「允許」）",preVol:"音量開大，或者戴耳機聽語音",preScreen:"唔好鎖屏，程式保持喺前景；放衫袋前先開住畫面",preBattery:"電量足夠（GPS 會用電）",batteryLow:"電量偏低，建議充電或帶尿袋。",batteryLevel:"電量",startNow:"檢查好，開始",manualTitle:"手動倒數後備（無 GPS／港鐵都得）",manualIntro:"上車後逐站撳「到咗下一站」。剩 2 站開始提示，剩 1 站就快到，0 站而家落車。港鐵官方設施數據冇車站座標，所以港鐵用手動倒數，唔扮 GPS。",stopsLeft:"仲有幾多站",nextStopBtn:"到咗下一站",stagePrepare:"預備落車",stageSoon:"就快到",stageNow:"而家落車",stageOver:"可能已過站",stageWait:"提示進行中",distLeft:"仲有約",accuracy:"定位準確度約",gpsLost:"定位中斷！請即刻望住車外／問司機，唔好靠程式。",gpsLostSub:"可能入咗隧道、室內或高樓遮擋。程式會繼續嘗試定位。",backFromAway:"剛才離開咗程式，期間可能錯過提示。距離已即時重算，請核對而家去到邊。",wakeLockOn:"已申請保持畫面開住（Wake Lock）",wakeLockOff:"呢部裝置／瀏覽器唔支援保持畫面，請喺系統設定調較自動鎖屏時間，唔好鎖屏。",sound:"提示音",vibrateNote:"震動視裝置支援，唔支援會靜默降級。",alightLimits:"誠實限制：要開定位權限；保持程式喺前景／唔好鎖屏（PWA 背景定位 iPhone 受限）；GPS 喺隧道、室內、高樓會漂移；提示係輔助，唔保證，唔好瞓過站靠晒佢。",tellDriver:"請通知司機需要斜板",speakPrepare:"預備落車，就快到",speakSoon:"就快到",speakNow:"而家落車，呢度係",speakOver:"可能已過站，請問司機或者喺下一站落車",pleasePrepare:"請預備落車",nearestStop:"最近嘅沿途站可能係",installTitle:"加入主畫面（PWA）",installIos:"iPhone Safari：撳「分享」→「加入主畫面」→「加入」。",installAndroid:"Android Chrome：撳選單「⋮」→「安裝應用程式／加入主畫面」。",installNote:"安裝後全螢幕開啟，提示落車較穩定；但背景／鎖屏限制唔會因安裝消失，仍然要開住畫面。",
+mtrTitle:"港鐵無障礙設施",mtrIntro:"資料來源：港鐵開放數據（data.gov.hk），設施檔標示 2023-06-25，2026-12-19 實測抓取。靜態資料唔反映維修，出行前向車站確認。",mtrSearch:"搜尋車站",mtrPh:"例如：金鐘、沙田、Admiralty",filterLift:"有升降機出口",filterRamp:"有斜道／同一層",filterToilet:"有無障礙洗手間",filterAll:"全部車站",facilities:"設施",notListed:"官方數據未列出（唔等於一定冇）",careApp:"關愛共乘 App（港鐵官方）",careAppSub:"升降機即時維修、輪椅活動摺板預約",mtrHotline:"港鐵熱線",stationNoName:"車站編號 70（官方路線檔未列站名，唔估）",lines:"路線",
+placesTitle:"無障礙廁所／升降機／斜道",placesIntro:"全港未有單一官方無障礙廁所綜合名單（政府 2025 年立法會答覆）。呢度整合已核實嘅官方來源，取唔到嘅誠實標示，唔填假位置。",mtrToilets:"港鐵站無障礙洗手間",mtrLifts:"港鐵站升降機／斜道出口",seeMtr:"去「港鐵設施」逐站查",fehdTitle:"食環署公廁",fehdNote:"食環署有公廁位置開放數據，但無障礙標記唔完整；政府表示冇備存綜合名單。去之前建議用 AccessGuide／步行香港核對，或者打 1823 查詢。唔會喺呢度列未核實嘅廁所位置。",footbridgeTitle:"行人天橋升降機",footbridgeNote:"路政署「人人暢道通行」計劃為天橋加裝升降機；邊條天橋有升降機、係咪維修緊，請用步行香港／香港出行易行動輔助路線即時核對。",myPlaces:"我收藏嘅無障礙地點",placeName:"地點名",placeNote:"備註（例如：商場 B1 有無障礙廁所，入口斜道喺後門）",addPlace:"加入收藏地點",
+bookingTitle:"復康巴士／易達巴士預約提醒",bookingIntro:"呢度只做提醒，唔代預約、唔收集會員資料。預約期以營辦商最新公佈為準；查證唔到嘅唔會亂作，你可以自訂提前日數。電話核實日期：2026-12-19（對營辦商／官方頁面）。",callNow:"打電話預約／查詢",addReminder:"加預約提醒",service:"服務",rideDate:"用車日期時間",advanceDays:"提前幾多日提醒預約",remindOn:"應該喺呢日或之前預約",myReminders:"我嘅預約提醒",dueSoon:"就快要預約／已到預約期",exportIcs:"匯出日曆（ICS）",prepCall:"打電話前準備：日期時間、上落車地址、手推定電動輪椅、輪椅闊度重量、要唔要坐住輪椅上車、陪同人數。",
+checkTitle:"出行清單",stageBefore:"出發前",stageDuring:"途中",stageHome:"返到屋企",addItem:"加自己嘅項目",printList:"列印清單",resetList:"重設範本",
+emergencyTitle:"緊急聯絡",emergency999:"緊急 999",carerHotline:"照顧者支援專線 182183（24 小時）",gov1823:"政府熱線 1823",myContacts:"家人／照顧者聯絡",contactName:"姓名／稱呼",contactPhone:"電話",addContact:"加入聯絡人",emergencyCard:"緊急卡（自己填，只存裝置）",cardName:"姓名",cardNote:"重要備註（例如：電動輪椅、溝通需要、藥物敏感——自己決定寫乜）",printCard:"列印緊急卡",
+moreTitle:"更多／設定",settings:"顯示設定",dataTitle:"資料管理",exportData:"匯出備份（JSON，唔包 AI Key）",importData:"匯入備份",clearAll:"清除所有本機資料",confirmClear:"真係清除全部？呢個動作唔可以還原。",aiTitle:"AI 助手（自帶 Key，最多 5 個）",aiIntro:"本地優先：Ollama／LM Studio 完全喺自己電腦運行，唔上傳，最私隱。雲端 Key 只作可選，免費唔綁卡優先，付費明示、費用自付。Key 只存呢部裝置，匯出備份會剔除。唔好將行程、健康、位置資料送去雲端 AI。無 Key 本機基本功能照用。",aiSlot:"Key 位置",provider:"供應商",apiKey:"API Key（只存裝置）",saveKey:"儲存 Key",deleteKey:"刪除 Key",localRule:"本機小助手（唔係 AI）",localRulePh:"例如：邊度有無障礙廁所？點預約復康巴士？",ask:"問",aboutTitle:"關於",nameCandidates:"名稱已定：暢行伴 AccessMate HK（Kenny 2026-12-19 揀定）。商標／域名／社交帳號未查，公開推廣前要查。",platformNote:"平台：只上 GitHub（Pages），唔放 Cloudflare。敏感程式，永不賣廣告。",updateTitle:"新版本提示",checkUpdate:"立即檢查更新",upToDate:"已係最新版本（或者離線查唔到，唔會煩你）。",updateAvailable:"有新版本",updateNow:"更新",updateLater:"稍後 7 日",updateSkip:"跳過呢個版本",
+delete:"刪除",add:"加入",close:"關閉",sourceNote:"來源",verifiedOn:"核實日期"},
+"zh-Hans":{skip:"跳至主要内容",appName:"畅行伴 AccessMate HK",tagline:"无障碍出行助手 · 永不卖广告 · 资料只存装置",footerNote:"本程式是辅助工具，不保证路线／设施／班次即时可用。出行前请向营办商确认。紧急致电 999。",noAds:"永不卖广告、无追踪",
+tab_home:"主页",tab_route:"路线核查",tab_bus:"巴士到站",tab_alight:"提示下车",tab_mtr:"港铁设施",tab_places:"无障碍设施",tab_booking:"预约提醒",tab_checklist:"出行清单",tab_emergency:"紧急联络",tab_more:"更多／设定",
+modeGeneral:"一般模式（大字大按钮）",modeAdvanced:"进阶模式（功能齐全）",fontSize:"字体大小",fontNormal:"标准",fontXL:"特大",fontXXL:"超特大",contrast:"高对比",reduceMotion:"减少动画",on:"开",off:"关",readAloud:"朗读",stopRead:"停止朗读",demo:"用示范资料试试",clearDemo:"清除示范资料",saved:"已储存于这部装置",deleted:"已删除",
+homeTitle:"今日出行，一步一步来",homeSub:"选一样最需要的，不用一次看完全部。",homeBus:"巴士何时到",homeBusSub:"常用站一按看到站",homeAlight:"提示我下车",homeAlightSub:"快到站会大字＋语音提示",homeCheck:"出行清单",homeCheckSub:"出发前逐项勾选",homeMtr:"港铁升降机／厕所",homeMtrSub:"逐站查无障碍设施",homeBook:"复康巴士预约提醒",homeBookSub:"何时要打去预约",homeEmergency:"紧急联络",homeEmergencySub:"999 与家人一键拨号",favEtaTitle:"常用站到站",noFavEta:"未有常用站。去「巴士到站」搜寻车站，按星收藏，之后在这里一按就看到。",hkDistrict:"港里知服务站",hkDistrictSub:"分区生活资讯（独立程式，互相配合）",openLink:"开启",
+routeTitle:"轮椅友善路线逐段核查",routeIntro:"这里不会假装有全港无梯级导航引擎。输入起点与目的地，程式帮你逐段核查：街口→站口升降机→大堂→月台→下车站→目的地入口，每段确认后才出发。",origin:"起点",destination:"目的地",originPh:"例如：沙田站／家楼下",destPh:"例如：威尔斯亲王医院",makePlan:"做逐段核查清单",useLocation:"用我的位置做起点",locating:"定位中…",locFail:"取不到定位，请手动输入起点。定位坐标只即时使用，不储存不上载。",locOk:"已取到位置（坐标不会储存）。请核对起点名称。",saveRoute:"收藏这条路线",favRoutes:"常用路线",officialRoute:"官方路线工具（后备）",walkHK:"步行香港（地政总署）",walkHKSub:"无障碍／平坦路线，避开楼梯狭窄路段",hkeMobility:"香港出行易（运输署）",hkeMobilitySub:"行动辅助路线，看沿途升降机、斜道、天桥",gmaps:"Google Maps（第三方）",gmapsSub:"公共交通选项选「轮椅无障碍」；香港覆盖以 Google 为准，不保证全程无梯级",accessGuide:"AccessGuide 香港无障碍旅游指南",accessGuideSub:"香港复康会：景点、酒店、餐饮无障碍资料",
+seg1:"第一段：由起点到车站／巴士站口——路面有没有梯级、斜道、窄路？",seg2:"第二段：站口入大堂——哪个出口有升降机或斜道？（用「港铁设施」查）",seg3:"第三段：大堂去月台／上车——宽闸、升降机、活动折板要不要职员帮忙？",seg4:"第四段：下车站出站——升降机出口在哪里？维修中吗？（用关爱共乘 App 查即时维修）",seg5:"第五段：出站去目的地入口——天桥有没有升降机？商场／场馆入口有没有斜道与无障碍厕所？",seg6:"后备方案：如果升降机维修或巴士上不到，改搭哪条线／哪个站／打哪个电话？",
+busTitle:"巴士到站时间",busIntro:"九巴／龙运、城巴、专线小巴接官方开放数据；新大屿山巴士官方到站端点实测暂时取不到资料，诚实标示后备，不填假时间。",operator:"营办商",kmb:"九巴／龙运",ctb:"城巴",gmb:"专线小巴",nlb:"新大屿山巴士",region:"地区",hki:"港岛",kln:"九龙",nt:"新界",routeNo:"路线号码",routePh:"例如：1、968、E11",searchRoute:"搜寻路线",stopSearch:"搜寻车站名（九巴／龙运）",stopPh:"例如：沙田站、尖沙咀码头",searchStop:"搜寻车站",nearby:"附近车站（九巴／龙运）",nearbyNote:"定位坐标只即时计距离，不储存不上载。城巴／小巴官方没有全量车站坐标清单，请用路线搜寻。",direction:"方向",towards:"往",stopsAlong:"沿途车站（按车站看到站）",loading:"载入中…",loadFail:"取不到官方数据，可能网络问题或端点暂停。不会用旧资料假装即时，请稍后再试或打营办商热线。",etaTitle:"预计到站",minutes:"分钟",arriving:"快到／已到站",scheduled:"原定班次",updatedAt:"数据更新时间",refresh:"立即刷新",autoRefresh:"每 60 秒自动刷新",noEta:"暂无到站数据（可能未开车、尾班已过或服务暂停，官方数据未有分辨）。请向营办商确认，不要靠估。",lastBus:"尾班车",suspended:"服务暂停／改道（以营办商公布为准）",wheelchairNote:"官方到站数据未有标示低地台／轮椅位，上车前向司机／营办商确认斜板与轮椅位，不要假设每班都上到轮椅。",favStop:"收藏常用站",unfavStop:"取消收藏",setAlight:"设为下车站",readEta:"朗读到站",nlbNoEta:"屿巴官方到站端点实测（2026-12-19）回传 404，暂时取不到即时到站。以下只列路线与车站，时间请向屿巴查询，不填假时间。",metres:"米",away:"距离约",board:"上车",alightBtn:"下车",moreActions:"更多",fullFare:"全程车资",fareNote:"运输署公共交通路线及收费开放数据快照（2026-12-19 撷取，数据集 2026-12-09 更新）。只是全程车资，分段收费、优惠与实际收费以营办商为准。",fareNoData:"官方收费数据暂时配对不到这条路线／方向，不填假价，请向营办商查询。",iconInfo:"双轮椅泊位、车厢载客量、太阳能／电动巴士图示：官方开放到站数据（九巴／龙运、城巴、专线小巴）实测没有这些栏位，备注栏只有原定班次等文字，所以这里不会估哪班有双轮椅位。九巴 APP1933 有此资料，轮椅使用者可先在那里确认哪班有双轮椅泊位。",app1933:"九巴 APP1933 官方说明",mapTitle:"路线示意图（官方车站坐标）",mapNote:"示意图用官方车站坐标在你的装置即时绘制，不载入第三方地图、不追踪；不是街道地图。按外部地图才会去 Google Maps，那边私隐政策适用。定位蓝点不储存不上载。",openMap:"外部地图看这站",showMyLoc:"显示我的位置",weather:"今日天气（天文台）",nearbyRoutes:"附近路线",nearbyRoutesNote:"定位只即时找最近九巴／龙运车站，坐标不储存不上载。",humidity:"湿度",
+alightTitle:"提示下车",alightIntro:"选好下车站，按「开始提示下车」。快到会特大字＋广东话语音＋震动提示。这是 WebApp，不是原生 App：要开着画面、不要锁屏，背景／锁屏时提示可能中断。",alightTarget:"下车站",noTarget:"未选下车站。先去「巴士到站」选路线与车站，按「设为下车站」；或者用下面手动倒数。",advance:"提前提示距离",advanceNote:"轮椅使用者预设 800 米，提早通知司机需要斜板。",startAlight:"开始提示下车",stopAlight:"停止提示",confirmStop:"真的停止提示？",yesStop:"是，停止",cancel:"取消",precheck:"开始前检查",preLoc:"定位权限已开（浏览器问时选「允许」）",preVol:"音量开大，或者戴耳机听语音",preScreen:"不要锁屏，程式保持在前景；放口袋前先开着画面",preBattery:"电量足够（GPS 会用电）",batteryLow:"电量偏低，建议充电或带移动电源。",batteryLevel:"电量",startNow:"检查好，开始",manualTitle:"手动倒数后备（无 GPS／港铁也行）",manualIntro:"上车后逐站按「到下一站」。剩 2 站开始提示，剩 1 站快到，0 站现在下车。港铁官方设施数据没有车站坐标，所以港铁用手动倒数，不假装 GPS。",stopsLeft:"还有多少站",nextStopBtn:"到下一站",stagePrepare:"预备下车",stageSoon:"快到",stageNow:"现在下车",stageOver:"可能已过站",stageWait:"提示进行中",distLeft:"还有约",accuracy:"定位准确度约",gpsLost:"定位中断！请即刻望车外／问司机，不要靠程式。",gpsLostSub:"可能入隧道、室内或高楼遮挡。程式会继续尝试定位。",backFromAway:"刚才离开了程式，期间可能错过提示。距离已即时重算，请核对现在到哪里。",wakeLockOn:"已申请保持画面开着（Wake Lock）",wakeLockOff:"这部装置／浏览器不支持保持画面，请在系统设定调校自动锁屏时间，不要锁屏。",sound:"提示音",vibrateNote:"震动视装置支援，不支援会静默降级。",alightLimits:"诚实限制：要开定位权限；保持程式在前景／不要锁屏（PWA 背景定位 iPhone 受限）；GPS 在隧道、室内、高楼会漂移；提示是辅助，不保证，不要睡过站全靠它。",tellDriver:"请通知司机需要斜板",speakPrepare:"预备下车，快到",speakSoon:"快到",speakNow:"现在下车，这里是",speakOver:"可能已过站，请问司机或在下一站下车",pleasePrepare:"请预备下车",nearestStop:"最近的沿途站可能是",installTitle:"加入主画面（PWA）",installIos:"iPhone Safari：按「分享」→「加入主画面」→「加入」。",installAndroid:"Android Chrome：按选单「⋮」→「安装应用程式／加入主画面」。",installNote:"安装后全画面开启，提示下车较稳定；但背景／锁屏限制不会因安装消失，仍要开着画面。",
+mtrTitle:"港铁无障碍设施",mtrIntro:"资料来源：港铁开放数据（data.gov.hk），设施档标示 2023-06-25，2026-12-19 实测抓取。静态资料不反映维修，出行前向车站确认。",mtrSearch:"搜寻车站",mtrPh:"例如：金钟、沙田、Admiralty",filterLift:"有升降机出口",filterRamp:"有斜道／同一层",filterToilet:"有无障碍洗手间",filterAll:"全部车站",facilities:"设施",notListed:"官方数据未列出（不等于一定没有）",careApp:"关爱共乘 App（港铁官方）",careAppSub:"升降机即时维修、轮椅活动折板预约",mtrHotline:"港铁热线",stationNoName:"车站编号 70（官方路线档未列站名，不估）",lines:"路线",
+placesTitle:"无障碍厕所／升降机／斜道",placesIntro:"全港未有单一官方无障碍厕所综合名单（政府 2025 年立法会答覆）。这里整合已核实的官方来源，取不到的诚实标示，不填假位置。",mtrToilets:"港铁站无障碍洗手间",mtrLifts:"港铁站升降机／斜道出口",seeMtr:"去「港铁设施」逐站查",fehdTitle:"食环署公厕",fehdNote:"食环署有公厕位置开放数据，但无障碍标记不完整；政府表示没有备存综合名单。去之前建议用 AccessGuide／步行香港核对，或打 1823 查询。不会在这里列未核实的厕所位置。",footbridgeTitle:"行人天桥升降机",footbridgeNote:"路政署「人人畅道通行」计划为天桥加装升降机；哪条天桥有升降机、是否维修中，请用步行香港／香港出行易行动辅助路线即时核对。",myPlaces:"我收藏的无障碍地点",placeName:"地点名",placeNote:"备注（例如：商场 B1 有无障碍厕所，入口斜道在后门）",addPlace:"加入收藏地点",
+bookingTitle:"复康巴士／易达巴士预约提醒",bookingIntro:"这里只做提醒，不代预约、不收集会员资料。预约期以营办商最新公布为准；查证不到的不会乱作，你可自订提前日数。电话核实日期：2026-12-19（对营办商／官方页面）。",callNow:"打电话预约／查询",addReminder:"加预约提醒",service:"服务",rideDate:"用车日期时间",advanceDays:"提前多少日提醒预约",remindOn:"应该在这日或之前预约",myReminders:"我的预约提醒",dueSoon:"快要预约／已到预约期",exportIcs:"汇出日历（ICS）",prepCall:"打电话前准备：日期时间、上落车地址、手推或电动轮椅、轮椅阔度重量、要不要坐着轮椅上车、陪同人数。",
+checkTitle:"出行清单",stageBefore:"出发前",stageDuring:"途中",stageHome:"回到家",addItem:"加自己的项目",printList:"列印清单",resetList:"重设范本",
+emergencyTitle:"紧急联络",emergency999:"紧急 999",carerHotline:"照顾者支援专线 182183（24 小时）",gov1823:"政府热线 1823",myContacts:"家人／照顾者联络",contactName:"姓名／称呼",contactPhone:"电话",addContact:"加入联络人",emergencyCard:"紧急卡（自己填，只存装置）",cardName:"姓名",cardNote:"重要备注（例如：电动轮椅、沟通需要、药物敏感——自己决定写什么）",printCard:"列印紧急卡",
+moreTitle:"更多／设定",settings:"显示设定",dataTitle:"资料管理",exportData:"汇出备份（JSON，不包 AI Key）",importData:"汇入备份",clearAll:"清除所有本机资料",confirmClear:"真的清除全部？这个动作不能还原。",aiTitle:"AI 助手（自带 Key，最多 5 个）",aiIntro:"本地优先：Ollama／LM Studio 完全在自己电脑运行，不上载，最私隐。云端 Key 只作可选，免费不绑卡优先，付费明示、费用自付。Key 只存这部装置，汇出备份会剔除。不要将行程、健康、位置资料送去云端 AI。无 Key 本机基本功能照用。",aiSlot:"Key 位置",provider:"供应商",apiKey:"API Key（只存装置）",saveKey:"储存 Key",deleteKey:"删除 Key",localRule:"本机小助手（不是 AI）",localRulePh:"例如：哪里有无障碍厕所？怎样预约复康巴士？",ask:"问",aboutTitle:"关于",nameCandidates:"名称已定：畅行伴 AccessMate HK（Kenny 2026-12-19 选定）。商标／域名／社交帐号未查，公开推广前要查。",platformNote:"平台：只上 GitHub（Pages），不放 Cloudflare。敏感程式，永不卖广告。",updateTitle:"新版本提示",checkUpdate:"立即检查更新",upToDate:"已是最新版本（或离线查不到，不会烦你）。",updateAvailable:"有新版本",updateNow:"更新",updateLater:"稍后 7 日",updateSkip:"跳过这个版本",
+delete:"删除",add:"加入",close:"关闭",sourceNote:"来源",verifiedOn:"核实日期"},
+en:{skip:"Skip to main content",appName:"AccessMate HK 暢行伴",tagline:"Accessible travel helper · No ads ever · Data stays on device",footerNote:"This app is an aid only; routes, facilities and departures are not guaranteed. Confirm with operators before travelling. Emergency: 999.",noAds:"No ads ever, no tracking",
+tab_home:"Home",tab_route:"Route check",tab_bus:"Bus ETA",tab_alight:"Alight alert",tab_mtr:"MTR facilities",tab_places:"Accessible places",tab_booking:"Booking reminders",tab_checklist:"Checklist",tab_emergency:"Emergency",tab_more:"More / Settings",
+modeGeneral:"Simple mode (big text & buttons)",modeAdvanced:"Advanced mode (full features)",fontSize:"Text size",fontNormal:"Standard",fontXL:"Extra large",fontXXL:"Largest",contrast:"High contrast",reduceMotion:"Reduce motion",on:"On",off:"Off",readAloud:"Read aloud",stopRead:"Stop reading",demo:"Try demo data",clearDemo:"Clear demo data",saved:"Saved on this device",deleted:"Deleted",
+homeTitle:"Today's trip, one step at a time",homeSub:"Pick the one thing you need. No need to read everything.",homeBus:"When is my bus?",homeBusSub:"One tap for favourite stops",homeAlight:"Alert me to alight",homeAlightSub:"Big text + voice near your stop",homeCheck:"Trip checklist",homeCheckSub:"Tick items before leaving",homeMtr:"MTR lifts / toilets",homeMtrSub:"Station-by-station facilities",homeBook:"Rehabus booking reminders",homeBookSub:"When to phone and book",homeEmergency:"Emergency contacts",homeEmergencySub:"999 and family, one tap",favEtaTitle:"Favourite stop arrivals",noFavEta:"No favourite stops yet. Search in Bus ETA and tap the star; then check arrivals here in one tap.",hkDistrict:"HK District Service Station",hkDistrictSub:"District life information (separate app, works alongside)",openLink:"Open",
+routeTitle:"Wheelchair-friendly route, segment by segment",routeIntro:"This app does not pretend to be a territory-wide step-free navigation engine. Enter origin and destination and check each segment: street → station lift → concourse → platform → alighting station → destination entrance.",origin:"Origin",destination:"Destination",originPh:"e.g. Sha Tin Station / home",destPh:"e.g. Prince of Wales Hospital",makePlan:"Make segment checklist",useLocation:"Use my location as origin",locating:"Locating…",locFail:"Could not get location; type the origin manually. Coordinates are used instantly only, never stored or uploaded.",locOk:"Location obtained (coordinates are not stored). Please check the origin name.",saveRoute:"Save this route",favRoutes:"Saved routes",officialRoute:"Official route tools (fallback)",walkHK:"Walkin' HK (Lands Department)",walkHKSub:"Accessible / flatter routes avoiding stairs and narrow paths",hkeMobility:"HKeMobility (Transport Department)",hkeMobilitySub:"Mobility-assisted routes with lifts, ramps and footbridges",gmaps:"Google Maps (third party)",gmapsSub:"Choose Wheelchair-accessible under transit options; HK coverage is up to Google and step-free travel is not guaranteed",accessGuide:"AccessGuide Hong Kong",accessGuideSub:"HK Society for Rehabilitation: attractions, hotels, dining access info",
+seg1:"Segment 1: Origin to station / bus stop — any steps, ramps or narrow paths?",seg2:"Segment 2: Street to concourse — which exit has a lift or ramp? (Check MTR facilities)",seg3:"Segment 3: Concourse to platform / boarding — wide gate, lift, portable ramp help needed?",seg4:"Segment 4: Alighting station exit — where is the lift exit? Under maintenance? (Check MTR Care app)",seg5:"Segment 5: Exit to destination entrance — footbridge lift? Mall/venue ramp and accessible toilet?",seg6:"Backup plan: if a lift is down or a bus cannot board you, which route / station / phone number instead?",
+busTitle:"Bus arrival times",busIntro:"KMB/Long Win, Citybus and green minibuses use official open data. The NLB official ETA endpoint returned no data in testing, so it is honestly labelled with a fallback — no invented times.",operator:"Operator",kmb:"KMB / Long Win",ctb:"Citybus",gmb:"Green minibus",nlb:"New Lantao Bus",region:"Region",hki:"Hong Kong Island",kln:"Kowloon",nt:"New Territories",routeNo:"Route number",routePh:"e.g. 1, 968, E11",searchRoute:"Search route",stopSearch:"Search stop name (KMB/Long Win)",stopPh:"e.g. Sha Tin Station, Star Ferry",searchStop:"Search stops",nearby:"Nearby stops (KMB/Long Win)",nearbyNote:"Coordinates are used instantly for distance only, never stored or uploaded. Citybus/minibus have no official full stop-coordinate list; use route search.",direction:"Direction",towards:"to",stopsAlong:"Stops along route (tap a stop for ETA)",loading:"Loading…",loadFail:"Could not load official data (network or endpoint issue). Old data will not be shown as live. Try again later or call the operator.",etaTitle:"Estimated arrivals",minutes:"min",arriving:"Arriving / at stop",scheduled:"Scheduled",updatedAt:"Data updated",refresh:"Refresh now",autoRefresh:"Auto-refresh every 60 seconds",noEta:"No arrival data right now (not yet departed, last bus gone, or service suspended — official data does not distinguish). Confirm with the operator; do not guess.",lastBus:"Last bus",suspended:"Service suspended / diverted (operator announcements prevail)",wheelchairNote:"Official ETA data does not mark low-floor / wheelchair spaces. Confirm the ramp and wheelchair space with the driver/operator before boarding; do not assume every bus can take a wheelchair.",favStop:"Save favourite stop",unfavStop:"Remove favourite",setAlight:"Set as alighting stop",readEta:"Read arrivals aloud",nlbNoEta:"The NLB official ETA endpoint returned 404 in testing (2026-12-19), so live arrivals are unavailable. Routes and stops only below; ask NLB for times. No invented times.",metres:"m",away:"about",board:"Board",alightBtn:"Alight",moreActions:"More",fullFare:"Full fare",fareNote:"Transport Department routes-and-fares open data snapshot (captured 2026-12-19; dataset updated 2026-12-09). Full fare only; sectional fares, concessions and actual charges per operator.",fareNoData:"Official fare data could not be matched to this route/direction. No invented price — ask the operator.",iconInfo:"Double wheelchair bay, carriage loading and solar/electric bus icons: official open ETA data (KMB/Long Win, Citybus, green minibuses) was tested and has no such fields — remarks only carry text like Scheduled — so this app will not guess which bus has a double wheelchair bay. KMB APP1933 has that data; wheelchair users can check there first.",app1933:"KMB APP1933 official guide",mapTitle:"Route schematic (official stop coordinates)",mapNote:"Drawn on your device from official stop coordinates; no third-party map tiles, no tracking; not a street map. External map opens Google Maps under its privacy policy. Your location dot is never stored or uploaded.",openMap:"View stop in external map",showMyLoc:"Show my location",weather:"Today weather (HKO)",nearbyRoutes:"Nearby routes",nearbyRoutesNote:"Location is used instantly to find the nearest KMB/Long Win stop only; never stored or uploaded.",humidity:"Humidity",
+alightTitle:"Alighting alert",alightIntro:"Choose your alighting stop and tap Start. Near the stop you get extra-large text, Cantonese voice and vibration. This is a WebApp, not a native app: keep the screen on and the app in front; alerts may stop in background / when locked.",alightTarget:"Alighting stop",noTarget:"No alighting stop chosen. Pick a route and stop in Bus ETA and tap Set as alighting stop, or use manual countdown below.",advance:"Advance alert distance",advanceNote:"Wheelchair users default to 800 m, to tell the driver early about the ramp.",startAlight:"Start alighting alert",stopAlight:"Stop alert",confirmStop:"Really stop the alert?",yesStop:"Yes, stop",cancel:"Cancel",precheck:"Pre-start checklist",preLoc:"Location permission allowed (tap Allow when asked)",preVol:"Volume up, or earphones for voice",preScreen:"Do not lock the screen; keep the app in front, screen on before pocketing",preBattery:"Enough battery (GPS uses power)",batteryLow:"Battery is low; charge or bring a power bank.",batteryLevel:"Battery",startNow:"Checked — start",manualTitle:"Manual countdown fallback (no GPS / works for MTR)",manualIntro:"After boarding, tap Next stop each station. Alerts start at 2 stops left, soon at 1, alight now at 0. MTR official facility data has no station coordinates, so MTR uses manual countdown, not pretend GPS.",stopsLeft:"Stops remaining",nextStopBtn:"Next stop reached",stagePrepare:"Get ready to alight",stageSoon:"Almost there",stageNow:"Alight now",stageOver:"You may have passed your stop",stageWait:"Alert running",distLeft:"About",accuracy:"GPS accuracy about",gpsLost:"Location lost! Look outside / ask the driver now; do not rely on the app.",gpsLostSub:"Tunnel, indoors or tall buildings may block GPS. The app keeps trying.",backFromAway:"You left the app; alerts may have been missed. Distance recalculated now — check where you are.",wakeLockOn:"Screen wake lock requested",wakeLockOff:"This device/browser does not support keeping the screen on. Adjust auto-lock in system settings and do not lock the screen.",sound:"Alert sound",vibrateNote:"Vibration depends on device support; unsupported devices degrade silently.",alightLimits:"Honest limits: location permission required; keep app in front / screen unlocked (iPhone PWA background location is limited); GPS drifts in tunnels, indoors and among tall buildings; alerts are an aid, not a guarantee — do not sleep relying on them.",tellDriver:"Tell the driver you need the ramp",speakPrepare:"Get ready to alight, almost at",speakSoon:"Almost at",speakNow:"Alight now, this is",speakOver:"You may have passed your stop. Ask the driver or alight at the next stop",pleasePrepare:"Please get ready to alight",nearestStop:"Nearest stop on this route may be",installTitle:"Add to Home Screen (PWA)",installIos:"iPhone Safari: tap Share → Add to Home Screen → Add.",installAndroid:"Android Chrome: tap menu ⋮ → Install app / Add to Home Screen.",installNote:"Installed full-screen use is steadier for alerts, but background/lock limits do not disappear; keep the screen on.",
+mtrTitle:"MTR barrier-free facilities",mtrIntro:"Source: MTR open data (data.gov.hk), facility file dated 2023-06-25, fetched and tested 2026-12-19. Static data does not show maintenance; confirm with the station before travelling.",mtrSearch:"Search station",mtrPh:"e.g. Admiralty, Sha Tin, 金鐘",filterLift:"Lift exit",filterRamp:"Ramp / same level",filterToilet:"Accessible toilet",filterAll:"All stations",facilities:"Facilities",notListed:"Not listed in official data (does not prove absence)",careApp:"MTR Care app (official)",careAppSub:"Real-time lift maintenance, portable ramp booking",mtrHotline:"MTR hotline",stationNoName:"Station no. 70 (not named in official line file; not guessed)",lines:"Lines",
+placesTitle:"Accessible toilets / lifts / ramps",placesIntro:"Hong Kong has no single official combined accessible-toilet list (government LegCo reply, 2025). Verified official sources are combined here; gaps are labelled honestly, with no invented locations.",mtrToilets:"MTR station accessible toilets",mtrLifts:"MTR station lift / ramp exits",seeMtr:"Check station by station in MTR facilities",fehdTitle:"FEHD public toilets",fehdNote:"FEHD publishes public toilet locations, but accessible marking is incomplete and the government keeps no combined list. Verify with AccessGuide / Walkin' HK or call 1823 before going. Unverified toilet locations are not listed here.",footbridgeTitle:"Footbridge lifts",footbridgeNote:"The Highways Department Universal Accessibility Programme retrofits footbridge lifts. Check which footbridge has a lift and its status live via Walkin' HK / HKeMobility mobility-assisted routes.",myPlaces:"My saved accessible places",placeName:"Place name",placeNote:"Note (e.g. mall B1 accessible toilet, ramp at rear entrance)",addPlace:"Save place",
+bookingTitle:"Rehabus / Easy-Access Bus booking reminders",bookingIntro:"Reminders only — no booking on your behalf, no membership data collected. Booking windows follow operators' latest announcements; unverified windows are not invented and you can set your own advance days. Phone numbers verified 2026-12-19 against operator/official pages.",callNow:"Call to book / enquire",addReminder:"Add booking reminder",service:"Service",rideDate:"Ride date & time",advanceDays:"Remind me this many days before to book",remindOn:"Book on or before",myReminders:"My booking reminders",dueSoon:"Booking time is near / due",exportIcs:"Export calendar (ICS)",prepCall:"Before calling, prepare: date/time, pick-up and drop-off addresses, manual or powered wheelchair, wheelchair width/weight, staying seated in wheelchair or not, number of companions.",
+checkTitle:"Trip checklist",stageBefore:"Before leaving",stageDuring:"On the way",stageHome:"Back home",addItem:"Add your own item",printList:"Print checklist",resetList:"Reset template",
+emergencyTitle:"Emergency contacts",emergency999:"Emergency 999",carerHotline:"Carer Support Hotline 182183 (24h)",gov1823:"Government hotline 1823",myContacts:"Family / carer contacts",contactName:"Name",contactPhone:"Phone",addContact:"Add contact",emergencyCard:"Emergency card (your words, device only)",cardName:"Name",cardNote:"Important notes (e.g. powered wheelchair, communication needs, drug allergy — your choice)",printCard:"Print emergency card",
+moreTitle:"More / Settings",settings:"Display settings",dataTitle:"Data management",exportData:"Export backup (JSON, excludes AI keys)",importData:"Import backup",clearAll:"Clear all local data",confirmClear:"Really clear everything? This cannot be undone.",aiTitle:"AI assistant (bring your own keys, max 5)",aiIntro:"Local first: Ollama / LM Studio run entirely on your computer, nothing uploaded, most private. Cloud keys are optional; free no-card first, paid clearly labelled at your cost. Keys stay on this device and are excluded from backups. Never send trip, health or location data to cloud AI. Basic features work without any key.",aiSlot:"Key slot",provider:"Provider",apiKey:"API key (device only)",saveKey:"Save key",deleteKey:"Delete key",localRule:"On-device helper (not AI)",localRulePh:"e.g. Where is an accessible toilet? How do I book Rehabus?",ask:"Ask",aboutTitle:"About",nameCandidates:"Name decided: AccessMate HK (chosen by Kenny, 2026-12-19). Trademark, domain and social handles not yet checked; check before public promotion.",platformNote:"Platform: GitHub (Pages) only, not Cloudflare. Sensitive app: no ads ever.",updateTitle:"Update notices",checkUpdate:"Check for updates now",upToDate:"Up to date (or offline; you will not be nagged).",updateAvailable:"New version available",updateNow:"Update",updateLater:"Later (7 days)",updateSkip:"Skip this version",
+delete:"Delete",add:"Add",close:"Close",sourceNote:"Source",verifiedOn:"Verified"}
+};
+let LANG="zh-Hant";
+const t=k=>(I18N[LANG]&&I18N[LANG][k])||I18N["zh-Hant"][k]||k;
+const nameOf=o=>LANG==="en"?(o.en||o.tc||""):LANG==="zh-Hans"?(o.sc||o.tc||o.en||""):(o.tc||o.en||"");
+
+/* Platform adapter layer: keep WebApp-specific APIs behind one interface so the
+   same code can later be wrapped with Capacitor (native geolocation/haptics/TTS)
+   without a rewrite. See docs/NATIVE_APP_ROADMAP.md */
+const Platform={
+  geo:{watch(cb,err){if(!navigator.geolocation){err&&err({code:0,message:"unsupported"});return null}
+    return navigator.geolocation.watchPosition(cb,err,{enableHighAccuracy:true,maximumAge:3000,timeout:20000})},
+    clear(id){if(id!=null&&navigator.geolocation)navigator.geolocation.clearWatch(id)},
+    once(cb,err){if(!navigator.geolocation){err&&err({code:0});return}
+    navigator.geolocation.getCurrentPosition(cb,err,{enableHighAccuracy:true,timeout:15000})}},
+  haptics:{vibrate(p){try{return !!(navigator.vibrate&&navigator.vibrate(p))}catch(e){return false}}},
+  speech:{speak(text,lang){try{if(!window.speechSynthesis)return false;
+      speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);
+      u.lang=lang||"zh-HK";u.rate=0.95;
+      const vs=speechSynthesis.getVoices();
+      const v=vs.find(v=>/zh[-_]HK/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));
+      if(v)u.voice=v;speechSynthesis.speak(u);return true}catch(e){return false}},
+    stop(){try{speechSynthesis.cancel()}catch(e){}}},
+  wakeLock:{sentinel:null,
+    async request(){try{if(!("wakeLock" in navigator))return false;
+      this.sentinel=await navigator.wakeLock.request("screen");return true}catch(e){return false}},
+    async release(){try{if(this.sentinel)await this.sentinel.release()}catch(e){}this.sentinel=null}},
+  storage:{get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+    set(k,v){try{localStorage.setItem(k,v)}catch(e){}},
+    remove(k){try{localStorage.removeItem(k)}catch(e){}}},
+  battery:{async level(){try{if(!navigator.getBattery)return null;
+    const b=await navigator.getBattery();return Math.round(b.level*100)}catch(e){return null}}}
+};
+/* Pure helpers (unit-tested) */
+function haversine(lat1,lon1,lat2,lon2){const R=6371000,d=Math.PI/180;
+  const a=Math.sin((lat2-lat1)*d/2)**2+Math.cos(lat1*d)*Math.cos(lat2*d)*Math.sin((lon2-lon1)*d/2)**2;
+  return 2*R*Math.asin(Math.sqrt(a))}
+function etaMinutes(etaIso,nowMs){if(!etaIso)return null;const ms=new Date(etaIso).getTime();
+  if(isNaN(ms))return null;return Math.round((ms-(nowMs??Date.now()))/60000)}
+function classifyEta(rows,nowMs){ /* rows:[{eta,rmk}] -> {kind, list} */
+  const list=(rows||[]).filter(r=>r&&r.eta).map(r=>({eta:r.eta,rmk:r.rmk||"",min:etaMinutes(r.eta,nowMs)}))
+    .filter(r=>r.min!==null&&r.min>=-2).sort((a,b)=>a.min-b.min).slice(0,3);
+  const rmks=(rows||[]).map(r=>(r&&r.rmk)||"").join(" ");
+  if(/暫停|暂停|suspend/i.test(rmks)&&!list.length)return{kind:"suspended",list};
+  if(!list.length)return{kind:"nodata",list};
+  return{kind:"ok",list}}
+function bookingRemindDate(rideIso,advanceDays){const d=new Date(rideIso);if(isNaN(d))return null;
+  d.setDate(d.getDate()-(+advanceDays||0));return d}
+function icsEscape(s){return String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
+function makeICS(events){const fmt=d=>new Date(d).toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+  let out="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//AccessMate HK//ZH\r\n";
+  (events||[]).forEach((e,i)=>{out+="BEGIN:VEVENT\r\nUID:accessmate-"+Date.now()+"-"+i+"@local\r\nDTSTAMP:"+fmt(Date.now())+
+    "\r\nDTSTART:"+fmt(e.start)+"\r\nDTEND:"+fmt(e.end||new Date(new Date(e.start).getTime()+3600000))+
+    "\r\nSUMMARY:"+icsEscape(e.title)+"\r\nDESCRIPTION:"+icsEscape(e.desc||"")+"\r\nEND:VEVENT\r\n"});
+  return out+"END:VCALENDAR\r\n"}
+function alightStage(distM,advanceM,state){ /* state:{minDist,announced:{}} mutated copy returned */
+  const s={minDist:state&&state.minDist!=null?state.minDist:Infinity,announced:Object.assign({},state&&state.announced)};
+  if(distM<s.minDist)s.minDist=distM;
+  let stage="wait";
+  if(distM<=100)stage="now";
+  else if(distM<=300)stage="soon";
+  else if(distM<=advanceM)stage="prepare";
+  if(s.minDist<=150&&distM>s.minDist+300&&distM>400)stage="over";
+  const fresh=stage!=="wait"&&!s.announced[stage];
+  if(stage!=="wait")s.announced[stage]=true;
+  return{stage,fresh,state:s}}
+function manualStage(stopsLeft){if(stopsLeft<=0)return"now";if(stopsLeft===1)return"soon";
+  if(stopsLeft===2)return"prepare";return"wait"}
+function versionNewer(a,b){const pa=String(a).split(".").map(Number),pb=String(b).split(".").map(Number);
+  for(let i=0;i<3;i++){if((pa[i]||0)>(pb[i]||0))return true;if((pa[i]||0)<(pb[i]||0))return false}return false}
+/* State */
+const LS_KEY="accessmate.v1",LS_KEYS="accessmate.aikeys.v1";
+const CHECK_TEMPLATE={before:["cb1","cb2","cb3","cb4","cb5","cb6"],during:["cd1","cd2","cd3"],home:["ch1","ch2","ch3"]};
+const CHECK_TEXT={cb1:{tc:"輪椅電量夠／充電線帶咗",sc:"轮椅电量够／充电线带了",en:"Wheelchair battery / charger packed"},
+cb2:{tc:"藥物、水、雨具",sc:"药物、水、雨具",en:"Medicine, water, rain gear"},
+cb3:{tc:"八達通／車費",sc:"八达通／车费",en:"Octopus / fare"},
+cb4:{tc:"預約確認（復康巴士／摺板）",sc:"预约确认（复康巴士／折板）",en:"Booking confirmed (Rehabus / ramp)"},
+cb5:{tc:"升降機出口同後備路線查好",sc:"升降机出口与后备路线查好",en:"Lift exit and backup route checked"},
+cb6:{tc:"電話電量、緊急聯絡",sc:"电话电量、紧急联络",en:"Phone battery, emergency contacts"},
+cd1:{tc:"上車通知司機需要斜板",sc:"上车通知司机需要斜板",en:"Tell driver you need the ramp"},
+cd2:{tc:"開提示落車，保持畫面開住",sc:"开提示下车，保持画面开着",en:"Alighting alert on, screen kept on"},
+cd3:{tc:"留意升降機維修／改道公佈",sc:"留意升降机维修／改道公布",en:"Watch for lift maintenance / diversions"},
+ch1:{tc:"輪椅充電",sc:"轮椅充电",en:"Charge wheelchair"},
+ch2:{tc:"記低今次邊度唔方便，下次避開",sc:"记下今次哪里不方便，下次避开",en:"Note what was difficult for next time"},
+ch3:{tc:"藥物／覆診跟進",sc:"药物／覆诊跟进",en:"Medicine / follow-up appointment"}};
+function defaultState(){return{lang:"zh-Hant",mode:"general",font:"xl",contrast:false,reduceMotion:false,
+  checklist:{done:{},custom:[]},bookings:[],contacts:[],favBus:[],favRoutes:[],places:[],
+  card:{name:"",note:""},alight:{advance:800,sound:true,target:null},demo:false,
+  update:{lastCheck:0,skipVersion:"",snoozeUntil:0}}}
+let S=defaultState();
+try{const raw=Platform.storage.get(LS_KEY);if(raw)S=Object.assign(defaultState(),JSON.parse(raw))}catch(e){}
+LANG=S.lang||"zh-Hant";
+function save(){S.lang=LANG;Platform.storage.set(LS_KEY,JSON.stringify(S))}
+function announce(msg){$("#live").textContent=msg}
+function speak(text){Platform.speech.speak(text,LANG==="en"?"en-HK":"zh-HK")}
+function fmtTime(iso){const d=new Date(iso);if(isNaN(d))return"";
+  return d.toLocaleTimeString(LANG==="en"?"en-HK":"zh-HK",{hour:"2-digit",minute:"2-digit",hour12:false})}
+function fmtDateTime(iso){const d=new Date(iso);if(isNaN(d))return"";
+  return d.toLocaleString(LANG==="en"?"en-HK":"zh-HK",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})}
+async function fetchJSON(url,timeoutMs){const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),timeoutMs||20000);
+  try{const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}
+  finally{clearTimeout(to)}}
+const LINKS={hkDistrict:"https://hk-district.pages.dev",
+ walkHK:"https://usecases.csdi.geodata.gov.hk/walkinhk/?lang=tc&frame=tools",
+ hkeMobility:"https://www.gov.hk/tc/residents/transport/publictransport/index.htm",
+ accessGuide:"https://www.accessguide.hk/index.php/en/",
+ mtrCare:"http://www.mtr.com.hk/ch/customer/services/mtr-care-app.html",
+ mtrData:"https://data.gov.hk/tc-data/dataset/mtr-data-routes-fares-barrier-free-facilities"};
+const SERVICES=[
+ {id:"rehabus",phone:"28246500",phoneLabel:"2824 6500",defaultAdvance:7,
+  name:{tc:"復康巴士（香港復康會）",sc:"复康巴士（香港复康会）",en:"Rehabus (HK Society for Rehabilitation)"},
+  desc:{tc:"要先登記。點到點電話預約（覆診／社交）、定期路線、合乘服務；亦可用「復康巴士 無障樂出行」App。預約期以復康會最新公佈為準，提醒日數可自訂。",sc:"要先登记。点到点电话预约（覆诊／社交）、定期路线、合乘服务；亦可用 App。预约期以复康会最新公布为准，提醒日数可自订。",en:"Registration required. Point-to-point phone booking (medical/social), scheduled routes, pooled service; app booking available. Booking window per HKSR; advance days adjustable."}},
+ {id:"easybus",phone:"23480608",phoneLabel:"2348 0608",defaultAdvance:14,
+  name:{tc:"易達巴士（長者接載）",sc:"易达巴士（长者接载）",en:"Easy-Access Bus (elderly transport)"},
+  desc:{tc:"要先登記做會員，主要服務 60 歲或以上行動不便、往返醫管局醫院／診所嘅長者。官方申請表列明：覆診期前 60 日內預約；熱線星期一至五 9:00–13:00、14:00–16:30，網上／App 24 小時。",sc:"要先登记做会员，主要服务 60 岁或以上行动不便、往返医管局医院／诊所的长者。官方申请表列明：覆诊期前 60 日内预约；热线星期一至五 9:00–13:00、14:00–16:30，网上／App 24 小时。",en:"Membership required; mainly for people aged 60+ with mobility difficulty travelling to HA hospitals/clinics. Official form: book within 60 days before appointment; hotline Mon–Fri 9:00–13:00, 14:00–16:30; online/app 24h."}},
+ {id:"easycar",phone:"81066616",phoneLabel:"8106 6616",defaultAdvance:7,
+  name:{tc:"易達轎車",sc:"易达轿车",en:"Easy-Access Hire Car"},
+  desc:{tc:"只服務輪椅使用者，點到點接載；設資助計劃，詳情向易達轎車查詢。預約期以營辦商為準。",sc:"只服务轮椅使用者，点到点接载；设资助计划，详情向易达轿车查询。预约期以营办商为准。",en:"Wheelchair users only, point-to-point; subsidy scheme available — ask the operator. Booking window per operator."}},
+ {id:"kwunchung",phone:"29798777",phoneLabel:"2979 8777",defaultAdvance:14,
+  name:{tc:"冠忠無障礙復康穿梭巴士",sc:"冠忠无障碍复康穿梭巴士",en:"Kwoon Chung Accessible Rehab Shuttle"},
+  desc:{tc:"固定路線接駁醫院、診所同港鐵站；另有週末旅遊線。旅遊線預約期同收費以冠忠最新公佈為準，唔好靠舊資料。",sc:"固定路线接驳医院、诊所与港铁站；另有周末旅游线。旅游线预约期与收费以冠忠最新公布为准，不要靠旧资料。",en:"Fixed routes linking hospitals, clinics and MTR stations; weekend leisure routes too. Booking windows and fares per operator's latest announcement."}}];
+
+/* MTR barrier-free facilities snapshot: opendata.mtr.com.hk CSVs fetched & tested 2026-12-19;
+   facility file Last-Modified 2023-06-24 / data.gov.hk dated 2023-06-25. Static, no maintenance status. */
+const MTR={"stations":[{"id":"1","tc":"中環","en":"Central","lines":["ISL","TWL"]},{"id":"2","tc":"金鐘","en":"Admiralty","lines":["EAL","ISL","TWL","SIL"]},{"id":"3","tc":"尖沙咀","en":"Tsim Sha Tsui","lines":["TWL"]},{"id":"4","tc":"佐敦","en":"Jordan","lines":["TWL"]},{"id":"5","tc":"油麻地","en":"Yau Ma Tei","lines":["KTL","TWL"]},{"id":"6","tc":"旺角","en":"Mong Kok","lines":["KTL","TWL"]},{"id":"7","tc":"石硤尾","en":"Shek Kip Mei","lines":["KTL"]},{"id":"8","tc":"九龍塘","en":"Kowloon Tong","lines":["EAL","KTL"]},{"id":"9","tc":"樂富","en":"Lok Fu","lines":["KTL"]},{"id":"10","tc":"黃大仙","en":"Wong Tai Sin","lines":["KTL"]},{"id":"11","tc":"鑽石山","en":"Diamond Hill","lines":["KTL","TML"]},{"id":"12","tc":"彩虹","en":"Choi Hung","lines":["KTL"]},{"id":"13","tc":"九龍灣","en":"Kowloon Bay","lines":["KTL"]},{"id":"14","tc":"牛頭角","en":"Ngau Tau Kok","lines":["KTL"]},{"id":"15","tc":"觀塘","en":"Kwun Tong","lines":["KTL"]},{"id":"16","tc":"太子","en":"Prince Edward","lines":["KTL","TWL"]},{"id":"17","tc":"深水埗","en":"Sham Shui Po","lines":["TWL"]},{"id":"18","tc":"長沙灣","en":"Cheung Sha Wan","lines":["TWL"]},{"id":"19","tc":"茘枝角","en":"Lai Chi Kok","lines":["TWL"]},{"id":"20","tc":"美孚","en":"Mei Foo","lines":["TML","TWL"]},{"id":"21","tc":"茘景","en":"Lai King","lines":["TCL","TWL"]},{"id":"22","tc":"葵芳","en":"Kwai Fong","lines":["TWL"]},{"id":"23","tc":"葵興","en":"Kwai Hing","lines":["TWL"]},{"id":"24","tc":"大窩口","en":"Tai Wo Hau","lines":["TWL"]},{"id":"25","tc":"荃灣","en":"Tsuen Wan","lines":["TWL"]},{"id":"26","tc":"上環","en":"Sheung Wan","lines":["ISL"]},{"id":"27","tc":"灣仔","en":"Wan Chai","lines":["ISL"]},{"id":"28","tc":"銅鑼灣","en":"Causeway Bay","lines":["ISL"]},{"id":"29","tc":"天后","en":"Tin Hau","lines":["ISL"]},{"id":"30","tc":"炮台山","en":"Fortress Hill","lines":["ISL"]},{"id":"31","tc":"北角","en":"North Point","lines":["ISL","TKL"]},{"id":"32","tc":"鰂魚涌","en":"Quarry Bay","lines":["ISL","TKL"]},{"id":"33","tc":"太古","en":"Tai Koo","lines":["ISL"]},{"id":"34","tc":"西灣河","en":"Sai Wan Ho","lines":["ISL"]},{"id":"35","tc":"筲箕灣","en":"Shau Kei Wan","lines":["ISL"]},{"id":"36","tc":"杏花邨","en":"Heng Fa Chuen","lines":["ISL"]},{"id":"37","tc":"柴灣","en":"Chai Wan","lines":["ISL"]},{"id":"38","tc":"藍田","en":"Lam Tin","lines":["KTL"]},{"id":"39","tc":"香港","en":"Hong Kong","lines":["AEL","TCL"]},{"id":"40","tc":"九龍","en":"Kowloon","lines":["AEL","TCL"]},{"id":"41","tc":"奧運","en":"Olympic","lines":["TCL"]},{"id":"42","tc":"青衣","en":"Tsing Yi","lines":["AEL","TCL"]},{"id":"43","tc":"東涌","en":"Tung Chung","lines":["TCL"]},{"id":"47","tc":"機場","en":"Airport","lines":["AEL"]},{"id":"48","tc":"油塘","en":"Yau Tong","lines":["KTL","TKL"]},{"id":"49","tc":"調景嶺","en":"Tiu Keng Leng","lines":["KTL","TKL"]},{"id":"50","tc":"將軍澳","en":"Tseung Kwan O","lines":["TKL"]},{"id":"51","tc":"坑口","en":"Hang Hau","lines":["TKL"]},{"id":"52","tc":"寶琳","en":"Po Lam","lines":["TKL"]},{"id":"53","tc":"南昌","en":"Nam Cheong","lines":["TML","TCL"]},{"id":"54","tc":"欣澳","en":"Sunny Bay","lines":["DRL","TCL"]},{"id":"55","tc":"迪士尼","en":"Disneyland Resort","lines":["DRL"]},{"id":"56","tc":"博覽館","en":"AsiaWorld-Expo","lines":["AEL"]},{"id":"57","tc":"康城","en":"LOHAS Park","lines":["TKL"]},{"id":"64","tc":"紅磡","en":"Hung Hom","lines":["EAL","TML"]},{"id":"65","tc":"旺角東","en":"Mong Kok East","lines":["EAL"]},{"id":"67","tc":"大圍","en":"Tai Wai","lines":["EAL","TML"]},{"id":"68","tc":"沙田","en":"Sha Tin","lines":["EAL"]},{"id":"69","tc":"火炭","en":"Fo Tan","lines":["EAL"]},{"id":"71","tc":"大學","en":"University","lines":["EAL"]},{"id":"72","tc":"大埔墟","en":"Tai Po Market","lines":["EAL"]},{"id":"73","tc":"太和","en":"Tai Wo","lines":["EAL"]},{"id":"74","tc":"粉嶺","en":"Fanling","lines":["EAL"]},{"id":"75","tc":"上水","en":"Sheung Shui","lines":["EAL"]},{"id":"76","tc":"羅湖","en":"Lo Wu","lines":["EAL"]},{"id":"78","tc":"落馬洲","en":"Lok Ma Chau","lines":["EAL"]},{"id":"80","tc":"尖東","en":"East Tsim Sha Tsui","lines":["TML"]},{"id":"81","tc":"西營盤","en":"Sai Ying Pun","lines":["ISL"]},{"id":"82","tc":"香港大學","en":"HKU","lines":["ISL"]},{"id":"83","tc":"堅尼地城","en":"Kennedy Town","lines":["ISL"]},{"id":"84","tc":"何文田","en":"Ho Man Tin","lines":["KTL","TML"]},{"id":"85","tc":"黃埔","en":"Whampoa","lines":["KTL"]},{"id":"86","tc":"海洋公園","en":"Ocean Park","lines":["SIL"]},{"id":"87","tc":"黃竹坑","en":"Wong Chuk Hang","lines":["SIL"]},{"id":"88","tc":"利東","en":"Lei Tung","lines":["SIL"]},{"id":"89","tc":"海怡半島","en":"South Horizons","lines":["SIL"]},{"id":"90","tc":"顯徑","en":"Hin Keng","lines":["TML"]},{"id":"91","tc":"啟德","en":"Kai Tak","lines":["TML"]},{"id":"92","tc":"宋皇臺","en":"Sung Wong Toi","lines":["TML"]},{"id":"93","tc":"土瓜灣","en":"To Kwa Wan","lines":["TML"]},{"id":"94","tc":"會展","en":"Exhibition Centre","lines":["EAL"]},{"id":"96","tc":"車公廟","en":"Che Kung Temple","lines":["TML"]},{"id":"97","tc":"沙田圍","en":"Sha Tin Wai","lines":["TML"]},{"id":"98","tc":"第一城","en":"City One","lines":["TML"]},{"id":"99","tc":"石門","en":"Shek Mun","lines":["TML"]},{"id":"100","tc":"大水坑","en":"Tai Shui Hang","lines":["TML"]},{"id":"101","tc":"恆安","en":"Heng On","lines":["TML"]},{"id":"102","tc":"馬鞍山","en":"Ma On Shan","lines":["TML"]},{"id":"103","tc":"烏溪沙","en":"Wu Kai Sha","lines":["TML"]},{"id":"111","tc":"柯士甸","en":"Austin","lines":["TML"]},{"id":"114","tc":"荃灣西","en":"Tsuen Wan West","lines":["TML"]},{"id":"115","tc":"錦上路","en":"Kam Sheung Road","lines":["TML"]},{"id":"116","tc":"元朗","en":"Yuen Long","lines":["TML"]},{"id":"117","tc":"朗屏","en":"Long Ping","lines":["TML"]},{"id":"118","tc":"天水圍","en":"Tin Shui Wai","lines":["TML"]},{"id":"119","tc":"兆康","en":"Siu Hong","lines":["TML"]},{"id":"120","tc":"屯門","en":"Tuen Mun","lines":["TML"]}],"cats":{"VJ1":{"cat":"VJ","tc":"失明人士引導徑","en":"Tactile Guide Paths","sc":"失明人士引導徑"},"VJ2":{"cat":"VJ","tc":"扶手電梯發聲提示器","en":"Escalator Audible Warning Signals","sc":"扶手電梯發聲提示器"},"VJ3":{"cat":"VJ","tc":"月台黃色凸條","en":"Platform Tactile Yellow Lines","sc":"月台黃色凸條"},"VJ4":{"cat":"VJ","tc":"發聲器","en":"Audible Device","sc":"發聲器"},"VJ5":{"cat":"VJ","tc":"點字板","en":"Braille","sc":"點字板"},"VJ6":{"cat":"VJ","tc":"色彩分明的扶手桿","en":"Colour Contrast Grab Poles","sc":"色彩分明的扶手桿"},"VJ7":{"cat":"VJ","tc":"蜂鳴聲","en":"Buzzer","sc":"蜂鳴聲"},"VJ8":{"cat":"VJ","tc":"色彩鮮明的欄障","en":"Colour Contrast Inter-Car Barriers","sc":"色彩鮮明的欄障"},"VIn1":{"cat":"VJ","tc":"觸覺車站佈置圖","en":"Tactile Station Layout Maps","sc":"觸覺車站佈置圖"},"VIn2":{"cat":"VJ","tc":"改裝障礙物","en":"Modification of Obstructions","sc":"改裝障礙物"},"MJ1":{"cat":"MJ","tc":"闊閘機","en":"Wide Gates","sc":"闊閘機"},"MJ2":{"cat":"MJ","tc":"手攜式或活動摺板","en":"Portable or Movable Ramps","sc":"手攜式或活動摺板"},"MJ3":{"cat":"MJ","tc":"多用途空間","en":"Multi-Purpose Areas","sc":"多用途空間"},"MJ4":{"cat":"MJ","tc":"無障礙洗手間 (閘外區域)","en":"Accessible Toilets (Unpaid Area)","sc":"無障礙洗手間 (閘外區域)"},"MJ5":{"cat":"MJ","tc":"無障礙洗手間 (已付車費區域)","en":"Accessible Toilets (Paid Area)","sc":"無障礙洗手間 (已付車費區域)"},"MJ6":{"cat":"MJ","tc":"無障礙洗手間 (職員專用區域)","en":"Accessible Toilets (Staff Area)","sc":"無障礙洗手間 (職員專用區域)"},"MJ8":{"cat":"MJ","tc":"電動輪椅專用充電插座","en":"Socket for Powered Wheelchair","sc":"電動輪椅專用充電插座"},"MJ7":{"cat":"MJ","tc":"無障礙接駁服務 (到站後請聯絡車站職員安排)","en":"Accessible-car service (Contact Station Staff to arrange on arrival)","sc":"無障礙接駁服務 (到站後請聯絡車站職員安排)"},"HJ1":{"cat":"HJ","tc":"感應環迴系統","en":"Induction Loops","sc":"感應環迴系統"},"HJ2":{"cat":"HJ","tc":"乘客資訊顯示系統","en":"Passenger Info Display Systems","sc":"乘客資訊顯示系統"},"HJ3":{"cat":"HJ","tc":"閃燈路綫圖","en":"Flashing System Maps","sc":"閃燈路綫圖"},"HJ4":{"cat":"HJ","tc":"動感行車路綫圖","en":"Active Line Diagrams","sc":"動感行車路綫圖"},"HJ5":{"cat":"HJ","tc":"列車上的資訊","en":"On Train Info - Infopanels","sc":"列車上的資訊"},"HJ6":{"cat":"HJ","tc":"液晶顯示資趣台","en":"On Train Info - LCD Infopanels","sc":"液晶顯示資趣台"},"HJ7":{"cat":"HJ","tc":"港鐵車廂電視屏幕","en":"On Train Info - MTR In-train TV","sc":"港鐵車廂電視屏幕"},"HIn1":{"cat":"HJ","tc":"諮詢卡","en":"Information Cards","sc":"諮詢卡"},"HJ8":{"cat":"HJ","tc":"列車上的資訊","en":"On Train Info - OPIS (For LR)","sc":"列車上的資訊"},"AJ1":{"cat":"AJ","tc":"同一層","en":"Same Level","sc":"同一層"},"AJ2":{"cat":"AJ","tc":"斜道","en":"Ramp","sc":"斜道"},"AJ3":{"cat":"AJ","tc":"升降機 - 閘外區域","en":"Lift - Unpaid Area","sc":"升降機 - 閘外區域"},"AJ4":{"cat":"AJ","tc":"升降機 - 閘外區域 (非港鐵管理的設施)","en":"Lift - Unpaid Area (Non MTR managed facility)","sc":"升降機 - 閘外區域 (非港鐵管理的設施)"},"AJ5":{"cat":"AJ","tc":"輪椅升降台","en":"Stair Lift","sc":"輪椅升降台"},"AJ6":{"cat":"AJ","tc":"輪椅輔助車","en":"Wheelchair Aid","sc":"輪椅輔助車"},"AJ7":{"cat":"AJ","tc":"輪椅升降台 (非港鐵管理的設施)","en":"Stair Lift (Non MTR managed facility)","sc":"輪椅升降台 (非港鐵管理的設施)"},"AJ8":{"cat":"AJ","tc":"升降機 - 已付車費區域","en":"Lift - Paid Area","sc":"升降機 - 已付車費區域"},"AJ9":{"cat":"AJ","tc":"垂直升降台","en":"Vertical Lifting Platform","sc":"垂直升降台"}},"fac":{"117":[{"k":"AJ2","z":"B2 出口","e":"Exit B2"},{"k":"AJ3","z":"A 出口","e":"Exit A"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"37":[{"k":"AJ4","z":"A 和 D 出口","e":"Exits A & D"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"114":[{"k":"AJ3","z":"D 出口","e":"Exit D"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"74":[{"k":"AJ1","z":"B 出口","e":"Exit B"},{"k":"AJ2","z":"C 出口","e":"Exit C"},{"k":"AJ7","z":"A 出口","e":"Exit A"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"34":[{"k":"AJ3","z":"B 出口","e":"Exit B"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"111":[{"k":"AJ2","z":"A 出口","e":"Exit A"},{"k":"AJ3","z":"B、D 和 F 出口","e":"Exits B, D & F"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"71":[{"k":"AJ1","z":"A 出口","e":"Exit A"},{"k":"AJ2","z":"B 和 D 出口","e":"Exits B & D"},{"k":"AJ3","z":"C 出口","e":"Exit C"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"31":[{"k":"AJ3","z":"B1 出口","e":"Exit B1"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"68":[{"k":"AJ1","z":"A 和 B 出口","e":"Exits A & B"},{"k":"AJ2","z":"B 出口","e":"Exit B"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"28":[{"k":"AJ3","z":"D1 出口","e":"Exit D1"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"65":[{"k":"AJ1","z":"B, C 和 D 出口","e":"Exits B, C & D"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"25":[{"k":"AJ1","z":"A 和 D 出口","e":"Exits A & D"},{"k":"AJ4","z":"A 和 C 出口","e":"Exits A & C"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"102":[{"k":"AJ1","z":"A 和 B 出口","e":"Exits A & B"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"22":[{"k":"AJ2","z":"C 和 D 出口","e":"Exits C & D"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"99":[{"k":"AJ2","z":"B、C  和 D 出口","e":"Exits B, C & D"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ5"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"19":[{"k":"AJ3","z":"B2 出口","e":"Exit B2"},{"k":"AJ4","z":"D3 出口","e":"Exit D3"},{"k":"AJ5","z":"D1 和 D4  出口","e":"Exits D1 & D4"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"96":[{"k":"AJ2","z":"B、 C 和 D 出口","e":"Exits B, C & D"},{"k":"AJ3","z":"F 出口","e":"Exit F"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"16":[{"k":"AJ3","z":"E 出口","e":"Exit E"},{"k":"AJ5","z":"B1 出口","e":"Exit B1"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"53":[{"k":"AJ3","z":"A 和 B 出口","e":"Exits A & B"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"13":[{"k":"AJ1","z":"B 出口","e":"Exit B"},{"k":"AJ3","z":"C 出口","e":"Exit C"},{"k":"AJ4","z":"A 出口","e":"Exit A"},{"k":"AJ7","z":"A 出口","e":"Exit A"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"50":[{"k":"AJ1","z":"A1、B 和 C 出口","e":"Exits A1, B & C"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"10":[{"k":"AJ3","z":"D1 出口","e":"Exit D1"},{"k":"AJ5","z":"C1 出口","e":"Exit C1"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"47":[{"k":"AJ2","z":"經接機大堂兩側通道直接進入月台","e":"Arrivals Hall leads direct to platform using side walkways"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ6"},{"k":"MJ2"},{"k":"MJ3"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"7":[{"k":"AJ2","z":"C 出口","e":"Exit C"},{"k":"AJ3","z":"B 出口","e":"Exit B"},{"k":"AJ5","z":"C 出口","e":"Exit C"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"4":[{"k":"AJ3","z":"B1 出口","e":"Exit B1"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"41":[{"k":"AJ3","z":"C 出口","e":"Exit C"},{"k":"AJ4","z":"D 出口","e":"Exit D"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ6"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"1":[{"k":"AJ3","z":"A 出口","e":"Exit A"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"118":[{"k":"AJ2","z":"B 和 D 出口","e":"Exits B & D"},{"k":"AJ3","z":"A 和 D 出口","e":"Exits A & D"},{"k":"AJ4","z":"C 出口","e":"Exit C"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"78":[{"k":"AJ1","z":"入境大堂\n出境大堂","e":"Arrival Hall\nDeparture Hall"},{"k":"AJ3","z":"入境大堂\n出境大堂","e":"Arrival Hall\nDeparture Hall"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ4"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"38":[{"k":"AJ2","z":"C 出口","e":"Exit C"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"MJ7"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"115":[{"k":"AJ1","z":"B 和 C 出口","e":"Exits B & C"},{"k":"AJ2","z":"A 和 D 出口","e":"Exits A & D"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"75":[{"k":"AJ1","z":"A1、A4、C 和 E 出口","e":"Exits A1, A4, C & E"},{"k":"AJ2","z":"D1 和 D2 出口","e":"Exit D1 & D2"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"35":[{"k":"AJ2","z":"B2、B3 和 D1 出口","e":"Exits B2, B3 & D1"},{"k":"AJ3","z":"B1 出口","e":"Exit B1"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"72":[{"k":"AJ1","z":"B 出口","e":"Exit B"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"32":[{"k":"AJ2","z":"A 和 C 出口","e":"Exits A & C"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"69":[{"k":"AJ1","z":"A 和 C 出口","e":"Exits A & C"},{"k":"AJ3","z":"B 出口","e":"Exit B"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"29":[{"k":"AJ8"},{"k":"AJ9"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"26":[{"k":"AJ3","z":"E3 出口","e":"Exit E3"},{"k":"AJ6","z":"A1 只供出口","e":"Exit A1 for exit only"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"103":[{"k":"AJ1","z":"B 出口","e":"Exit B"},{"k":"AJ4","z":"A 出口","e":"Exit A"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"23":[{"k":"AJ2","z":"A、B 和 C 出口","e":"Exits A, B & C"},{"k":"AJ4","z":"E 出口","e":"Exit E"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"100":[{"k":"AJ3","z":"A 和 B 出口","e":"Exits A & B"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ5"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"20":[{"k":"AJ2","z":"D 出口","e":"Exit D"},{"k":"AJ3","z":"D 和 F 出口","e":"Exits D & F"},{"k":"AJ5","z":"C2 出口","e":"Exit C2"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ4"},{"k":"HJ6"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"97":[{"k":"AJ2","z":"A、B、 C 和 D 出口","e":"Exits A, B, C & D"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"57":[{"k":"AJ3","z":"C 出口","e":"Exit C"},{"k":"AJ4","z":"B 出口","e":"Exit B"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"17":[{"k":"AJ3","z":"B1 出口","e":"Exit B1"},{"k":"AJ5","z":"A1 出口","e":"Exit A1"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"54":[{"k":"AJ2","z":"A 出口","e":"Exit A"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ6"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"14":[{"k":"AJ2"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"51":[{"k":"AJ1","z":"A 和 B 出口","e":"Exits A & B"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"11":[{"k":"AJ2","z":"A2 出口","e":"Exit A2"},{"k":"AJ3","z":"A1 和 B 出口","e":"Exit A1 & B"},{"k":"AJ5","z":"A1 出口","e":"Exit A1"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ4"},{"k":"HJ6"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"48":[{"k":"AJ1","z":"B1 和 B2 出口","e":"Exits B1 & B2"},{"k":"AJ3","z":"B2 出口","e":"Exit B2"},{"k":"AJ4","z":"A1 出口","e":"Exit A1"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"8":[{"k":"AJ1","z":"G1 和 H 出口","e":"Exits G1 & H"},{"k":"AJ3","z":"D、 E 和 F 出口","e":"Exits D, E & F"},{"k":"AJ4","z":"C2 出口","e":"Exit C2"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ4"},{"k":"HJ6"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"MJ8"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"5":[{"k":"AJ3","z":"B 出口","e":"Exit B"},{"k":"AJ5","z":"A1 出口","e":"Exit A1"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"42":[{"k":"AJ3","z":"C 出口","e":"Exit C"},{"k":"AJ4","z":"E 出口經青衣城商場","e":"Exit E through Maritime Square"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ6"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ4"},{"k":"MJ6"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"2":[{"k":"AJ3","z":"E 出口","e":"Exit E"},{"k":"AJ5","z":"A 和 D 出口","e":"Exits A & D"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ4"},{"k":"HJ6"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"}],"119":[{"k":"AJ1","z":"A 和 E 出口","e":"Exits A & E"},{"k":"AJ2","z":"F 出口","e":"Exit F"},{"k":"AJ3","z":"C3 和 D 出口","e":"Exits C3 & D"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"39":[{"k":"AJ3","z":"A 和 E、ITCI Drop Off 出口","e":"Exit A & E, ITCI Drop Off"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ6"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ4"},{"k":"MJ6"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"116":[{"k":"AJ2","z":"G2 出口","e":"Exit G2"},{"k":"AJ3","z":"E 和 G 出口","e":"Exits E & G"},{"k":"AJ5","z":"F 出口","e":"Exit F"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"76":[{"k":"AJ1","z":"入境大堂\n出境大堂","e":"Arrival Hall\nDeparture Hall"},{"k":"AJ3","z":"入境大堂\n出境大堂","e":"Arrival Hall\nDeparture Hall"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ4"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"36":[{"k":"AJ4","z":"A 出口","e":"Exit A"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"73":[{"k":"AJ4","z":"A 和 B 出口經太和商場","e":"Exits A & B through Tai Wo Shopping Centre"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"33":[{"k":"AJ3","z":"D 出口","e":"Exit D"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"MJ7"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"70":[{"k":"AJ5","z":"中橋","e":"Middle Bridge"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"30":[{"k":"AJ6","z":"B 出口","e":"Exit B"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"67":[{"k":"AJ1","z":"A、B、C 和 D 出口","e":"Exits A, B, C & D"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"27":[{"k":"AJ3","z":"A4 出口","e":"Exit A4"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"64":[{"k":"AJ1","z":"A1, B1, C1, C2, C3, D1 和 D5 出口","e":"Exits A1, B1, C1, C2, C3, D1 & D5"},{"k":"AJ3","z":"A, B2, C1, C3 出口和隧道","e":"Exits A, B2, C1, C3 & Subway"},{"k":"AJ4","z":"A1, C2 和 D1 出口","e":"Exits A1, C2 & D1"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ4"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"24":[{"k":"AJ3","z":"B 出口","e":"Exit B"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"101":[{"k":"AJ2","z":"A 、 B 和 C 出口","e":"Exits A, B & C"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ5"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"21":[{"k":"AJ3","z":"B 和 C 出口","e":"Exit B & C"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"98":[{"k":"AJ2","z":"A、B、 C 和 D 出口","e":"Exits A, B, C & D"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"18":[{"k":"AJ3","z":"A3 出口","e":"Exit A3"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"55":[{"k":"AJ1","z":"A 出口","e":"Exit A"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"15":[{"k":"AJ3","z":"A1 出口","e":"Exit A1"},{"k":"AJ4","z":"A2 和 D2 出口","e":"Exit A2 & D2"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"52":[{"k":"AJ2","z":"C 出口","e":"Exit C"},{"k":"AJ3","z":"A 出口","e":"Exit A"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"12":[{"k":"AJ2","z":"C2 和 C4 出口","e":"Exits C2 & C4"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"49":[{"k":"AJ1","z":"A1、A2 和 B 出口","e":"Exits A1, A2 & B"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"9":[{"k":"AJ2","z":"A 和 B 出口","e":"Exits A & B"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"6":[{"k":"AJ3","z":"A1 出口","e":"Exit A1"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"43":[{"k":"AJ1","z":"C 出口","e":"Exit C"},{"k":"AJ2","z":"A、B 和 D 出口","e":"Exits A, B & D"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"3":[{"k":"AJ3","z":"A1 出口","e":"Exit A1"},{"k":"AJ4","z":"H 和 R 出口","e":"Exits H & R"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ4"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"}],"120":[{"k":"AJ2","z":"C1 和 F1 出口","e":"Exits C1 & F1"},{"k":"AJ3","z":"B 、 C1 、C2 和 F1 出口","e":"Exits B, C1, C2 & F1"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"80":[{"k":"AJ2","z":"J 出口","e":"Exit J"},{"k":"AJ3","z":"K, L4, N1, P1, P2 和 P3 出口","e":"Exits K, L4, N1, P1, P2 & P3"},{"k":"AJ4","z":"N4 出口","e":"Exit N4"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"40":[{"k":"AJ1","z":"A & B, -ITCI drop-off 出口","e":"Exit A & B, -ITCI drop-off"},{"k":"AJ3","z":"C 出口","e":"Exit C"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ6"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ4"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"81":[{"k":"AJ2","z":"A1, B1, B2 和 C 出口","e":"Exits A1, B1, B2 & C"},{"k":"AJ3","z":"A1, B1, B2, B3 和 C 出口","e":"Exits A1, B1, B2, B3 & C"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"82":[{"k":"AJ2","z":"A1, B2 和 C1 出口","e":"Exits A1, B2 & C1"},{"k":"AJ3","z":"A1, A2, B2 和 C1 出口","e":"Exits A1, A2, B2 & C1"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"83":[{"k":"AJ2","z":"A 和 B 出口","e":"Exits A & B"},{"k":"AJ3","z":"A 和 B 出口","e":"Exits A & B"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ4"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"56":[{"k":"AJ1"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ6"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ6"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"84":[{"k":"AJ2","z":"A1, A2, A3 及B2 出口","e":"Exit A1, A2, A3 and B2"},{"k":"AJ3","z":"A1, A2, A3, B1 及B2 出口","e":"Exit A1, A2, A3, B1 and B2"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ4"},{"k":"HJ6"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ3"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"85":[{"k":"AJ2","z":"A出口","e":"Exit A"},{"k":"AJ3","z":"A出口及德安街","e":"Exit A & Tak On Street"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ5"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"86":[{"k":"AJ1","z":"B出口","e":"Exit B"},{"k":"AJ3","z":"A和C出口","e":"Exits A&C"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ6"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ7"}],"87":[{"k":"AJ1","z":"B出口","e":"Exit B"},{"k":"AJ3","z":"A2出口","e":"Exit A2"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ6"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ7"}],"88":[{"k":"AJ2","z":"A1 出口","e":"Exit A1"},{"k":"AJ3","z":"A2 和 B 出口","e":"Exit A2 & B"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ6"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ7"}],"89":[{"k":"AJ3","z":"C 出口","e":"Exit C"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ3"},{"k":"HJ6"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ7"}],"90":[{"k":"AJ1","z":"A 出口","e":"Exit A"},{"k":"AJ2","z":"A 出口","e":"Exit A"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"91":[{"k":"AJ3","z":"A 及 D 出口","e":"Exit A & Exit D"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"92":[{"k":"AJ2","z":"A及B出口","e":"Exit A and B"},{"k":"AJ3","z":"A,B及D出口","e":"Exit A, B and D"},{"k":"AJ4","z":"B1出口","e":"Exit B1"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"93":[{"k":"AJ2","z":"A,C及D出口","e":"Exit A, C & D"},{"k":"AJ3","z":"A,C及D出口","e":"Exit A, C & D"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}],"94":[{"k":"AJ2","z":"A2, B1和B2出口","e":"Exit A2, B1 & B2"},{"k":"AJ3","z":"A1, A2, A3, B1, B2和B3出口","e":"Exit A1, A2, A3, B1, B2 & B3"},{"k":"AJ8"},{"k":"HIn1"},{"k":"HJ1"},{"k":"HJ2"},{"k":"HJ4"},{"k":"HJ7"},{"k":"MJ1"},{"k":"MJ2"},{"k":"MJ3"},{"k":"MJ5"},{"k":"VIn1"},{"k":"VIn2"},{"k":"VJ1"},{"k":"VJ2"},{"k":"VJ4"},{"k":"VJ5"},{"k":"VJ6"},{"k":"VJ7"},{"k":"VJ8"}]},"lines":{"AEL":["39","40","42","47","56"],"DRL":["55","54"],"EAL":["2","94","64","65","8","67","68","69","71","72","73","74","75","76"],"ISL":["83","82","81","26","1","2","27","28","29","30","31","32","33","34","35","36","37"],"KTL":["85","84","5","6","16","7","8","9","10","11","12","13","14","15","38","48","49"],"SIL":["2","86","87","88","89"],"TCL":["39","40","41","53","21","42","54","43"],"TKL":["31","32","48","49","50","51","52"],"TML":["103","102","101","100","99","98","97","96","67","90","11","91","92","93","84","64","80","111","53","20","114","115","116","117","118","119","120"],"TWL":["1","2","3","4","5","6","16","17","18","19","20","21","22","23","24","25"]},"lineNames":{"AEL":{"tc":"機場快綫","sc":"机场快线","en":"Airport Express"},"DRL":{"tc":"迪士尼綫","sc":"迪士尼线","en":"Disneyland Resort Line"},"EAL":{"tc":"東鐵綫","sc":"东铁线","en":"East Rail Line"},"ISL":{"tc":"港島綫","sc":"港岛线","en":"Island Line"},"KTL":{"tc":"觀塘綫","sc":"观塘线","en":"Kwun Tong Line"},"SIL":{"tc":"南港島綫","sc":"南港岛线","en":"South Island Line"},"TCL":{"tc":"東涌綫","sc":"东涌线","en":"Tung Chung Line"},"TKL":{"tc":"將軍澳綫","sc":"将军澳线","en":"Tseung Kwan O Line"},"TML":{"tc":"屯馬綫","sc":"屯马线","en":"Tuen Ma Line"},"TWL":{"tc":"荃灣綫","sc":"荃湾线","en":"Tsuen Wan Line"}},"catNames":{"AJ":{"tc":"出入口設施","sc":"出入口设施","en":"Station access"},"MJ":{"tc":"行動不便人士設施","sc":"行动不便人士设施","en":"Mobility facilities"},"VJ":{"tc":"視覺受損人士設施","sc":"视觉受损人士设施","en":"Visual facilities"},"HJ":{"tc":"聽覺受損人士設施","sc":"听觉受损人士设施","en":"Hearing facilities"}}};
+
+const TABS=["home","route","bus","alight","mtr","places","booking","checklist","emergency","more"];
+let currentTab="home";
+function renderTabs(){$("#tabBar").innerHTML=TABS.filter(x=>S.mode==="advanced"||!["places","more"].includes(x)||x===currentTab)
+  .map(x=>`<button type="button" data-tab="${x}" aria-pressed="${x===currentTab}">${esc(t("tab_"+x))}</button>`).join("");
+  $$("#tabBar [data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab))}
+function showTab(x){currentTab=x;TABS.forEach(k=>$("#panel-"+k).classList.toggle("active",k===x));
+  renderTabs();window.scrollTo({top:0});announce(t("tab_"+x))}
+function applySettings(){document.documentElement.lang=LANG==="en"?"en":LANG==="zh-Hans"?"zh-Hans-HK":"zh-Hant-HK";
+  document.body.classList.toggle("font-xl",S.font==="xl");document.body.classList.toggle("font-xxl",S.font==="xxl");
+  document.body.classList.toggle("contrast",!!S.contrast);document.body.classList.toggle("reduce-motion",!!S.reduceMotion);
+  $$("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===LANG)));
+  $$("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n))}
+function linkCard(url,title,sub){return `<a class="btn" style="width:100%;min-height:76px;flex-direction:column;align-items:flex-start;text-align:left" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span>${esc(title)} ↗</span><span class="small muted" style="font-weight:500">${esc(sub)}</span></a>`}
+function renderHome(){const el=$("#panel-home");
+  el.innerHTML=`<div class="card"><h2>${esc(t("homeTitle"))}</h2><p class="muted">${esc(t("homeSub"))}</p>
+  <div class="grid grid2">
+   <button type="button" class="bigbtn primary" data-go="bus">🚌 ${esc(t("homeBus"))}<span>${esc(t("homeBusSub"))}</span></button>
+   <button type="button" class="bigbtn warn" data-go="alight">🔔 ${esc(t("homeAlight"))}<span>${esc(t("homeAlightSub"))}</span></button>
+   <button type="button" class="bigbtn" data-go="checklist">✅ ${esc(t("homeCheck"))}<span>${esc(t("homeCheckSub"))}</span></button>
+   <button type="button" class="bigbtn" data-go="mtr">♿ ${esc(t("homeMtr"))}<span>${esc(t("homeMtrSub"))}</span></button>
+   <button type="button" class="bigbtn" data-go="booking">📞 ${esc(t("homeBook"))}<span>${esc(t("homeBookSub"))}</span></button>
+   <button type="button" class="bigbtn danger" data-go="emergency">🆘 ${esc(t("homeEmergency"))}<span>${esc(t("homeEmergencySub"))}</span></button>
+  </div>
+  <div class="row" style="margin-top:16px">
+   <button type="button" id="modeBtn" aria-pressed="${S.mode==="advanced"}">${esc(S.mode==="advanced"?t("modeAdvanced"):t("modeGeneral"))}</button>
+   <button type="button" id="readHome">🔊 ${esc(t("readAloud"))}</button>
+   ${S.demo?`<button type="button" id="clearDemo">${esc(t("clearDemo"))}</button>`:`<button type="button" id="demoBtn">${esc(t("demo"))}</button>`}
+  </div></div>
+  <div class="card"><h2>🌦 ${esc(t("weather"))}</h2><div id="homeWeather"><p class="muted">${esc(t("loading"))}</p></div></div>
+  <div class="card"><h2>📍 ${esc(t("nearbyRoutes"))}</h2><p class="muted small">${esc(t("nearbyRoutesNote"))}</p>
+  <button type="button" class="primary" id="homeNearby" style="width:100%;min-height:72px">📍 ${esc(t("nearbyRoutes"))}</button>
+  <div id="homeNearbyBody"></div></div>
+  <div class="card"><h2>⭐ ${esc(t("favEtaTitle"))}</h2><div id="favEta">${S.favBus.length?"":`<p class="muted">${esc(t("noFavEta"))}</p>`}</div></div>
+  <div class="card">${linkCard(LINKS.hkDistrict,"🏘 "+t("hkDistrict"),t("hkDistrictSub"))}</div>`;
+  $$("[data-go]",el).forEach(b=>b.onclick=()=>showTab(b.dataset.go));
+  $("#modeBtn").onclick=()=>{S.mode=S.mode==="advanced"?"general":"advanced";save();renderAll()};
+  $("#readHome").onclick=()=>speak(t("homeTitle")+"。"+t("homeBus")+"。"+t("homeAlight")+"。"+t("homeCheck")+"。"+t("homeEmergency"));
+  const db=$("#demoBtn");if(db)db.onclick=loadDemo;const cd=$("#clearDemo");if(cd)cd.onclick=clearDemo;
+  loadWeather();$("#homeNearby").onclick=()=>homeNearbyRoutes().catch(()=>{$("#homeNearbyBody").innerHTML=`<div class="alert">${esc(t("loadFail"))}</div>`});if(S.favBus.length)renderFavEta($("#favEta"))}
+function routeRowsHtml(groups){return groups.map(([route,dest,list])=>
+  `<div class="route-row"><div class="route-no">${esc(route)}</div>
+   <div class="route-mid"><strong>${esc(t("towards"))} ${esc(dest)}</strong><br>
+   <span class="muted">${list.slice(0,3).map(r=>esc(fmtTime(r.eta))).join(" · ")}${list[0].rmk?" · "+esc(list[0].rmk):""}</span></div>
+   <div class="route-min"><b>${list[0].min<=0?"—":list[0].min}</b><br><span class="muted small">${list[0].min<=0?esc(t("arriving")):esc(t("minutes"))}</span></div></div>`).join("")}
+function groupStopEta(rows){const by={};rows.forEach(r=>{const k=r.route+"|"+r.dest;(by[k]=by[k]||[]).push(r)});
+  return Object.entries(by).map(([k,v])=>[k.split("|")[0],k.split("|")[1],v.sort((a,b)=>a.min-b.min)])
+    .sort((a,b)=>a[2][0].min-b[2][0].min)}
+async function loadWeather(){const box=$("#homeWeather");if(!box)return;
+  try{const lang=LANG==="en"?"en":LANG==="zh-Hans"?"sc":"tc";
+   const d=await fetchJSON("https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang="+lang,15000);
+   const temp=(d.temperature&&d.temperature.data||[]).find(x=>/天文台|Observatory/.test(x.place))||(d.temperature&&d.temperature.data||[])[0];
+   const hum=(d.humidity&&d.humidity.data||[])[0];
+   const warn=(d.warningMessage||[]).join(" ");
+   box.innerHTML=`<p style="font-size:1.5em;margin:.2em 0"><strong>${temp?esc(temp.value)+"°C":"—"}</strong>
+    <span class="muted" style="font-size:.65em">${esc(temp?temp.place:"")} · ${esc(t("humidity"))} ${hum?esc(hum.value)+"%":"—"}</span></p>
+    ${warn?`<div class="note">⚠ ${esc(warn)}</div>`:""}
+    <p class="muted small">${esc(t("updatedAt"))}：${esc(fmtDateTime(d.updateTime||""))} · HKO</p>`;
+  }catch(e){box.innerHTML=`<p class="muted">${esc(t("loadFail"))}</p>`}}
+async function homeNearbyRoutes(){const box=$("#homeNearbyBody");box.innerHTML=`<p>${esc(t("locating"))}</p>`;
+  Platform.geo.once(async pos=>{try{const all=await kmbStops();
+    const {latitude,longitude}=pos.coords;
+    const near=all.map(s=>({s,d:haversine(latitude,longitude,+s.lat,+s.long)})).sort((a,b)=>a.d-b.d)[0];
+    const d=await fetchJSON(`https://data.etabus.gov.hk/v1/transport/kmb/stop-eta/${near.s.stop}`);
+    const rows=(d.data||[]).filter(r=>r.eta).map(r=>({route:r.route,eta:r.eta,
+      dest:nameOf({tc:r.dest_tc,sc:r.dest_sc,en:r.dest_en}),rmk:nameOf({tc:r.rmk_tc,sc:r.rmk_sc,en:r.rmk_en}),
+      min:etaMinutes(r.eta)})).filter(r=>r.min!==null&&r.min>=-2);
+    box.innerHTML=`<h3>🚏 ${esc(nameOf({tc:near.s.name_tc,sc:near.s.name_sc,en:near.s.name_en}))}
+      <span class="tag teal">${esc(t("away"))} ${Math.round(near.d)} ${esc(t("metres"))}</span></h3>`+
+      (routeRowsHtml(groupStopEta(rows).slice(0,20))||`<div class="note">${esc(t("noEta"))}</div>`)+
+      `<div class="note">♿ ${esc(t("iconInfo"))} <a href="https://m.kmb.hk/storage/app1933.html" target="_blank" rel="noopener noreferrer">${esc(t("app1933"))} ↗</a></div>`;
+   }catch(e){box.innerHTML=`<div class="alert">${esc(t("loadFail"))}</div>`}},
+   ()=>{box.innerHTML=`<div class="alert">${esc(t("locFail"))}</div>`})}
+function loadDemo(){S.demo=true;
+  S.favRoutes=[{origin:"沙田站",dest:"威爾斯親王醫院"}];
+  S.places=[{name:"示範：沙田新城市廣場",note:"示範備註——用之前自己核實無障礙廁所同斜道位置"}];
+  S.contacts=[{name:"示範家人",phone:"91234567"}];
+  S.bookings=[{id:"demo1",service:"rehabus",ride:new Date(Date.now()+10*864e5).toISOString().slice(0,16),advance:7}];
+  save();renderAll();announce(t("saved"))}
+function clearDemo(){S.demo=false;S.favRoutes=[];S.places=[];S.contacts=[];S.bookings=S.bookings.filter(b=>b.id!=="demo1");
+  save();renderAll()}
+let routePlan=null;
+function renderRoute(){const el=$("#panel-route");
+  el.innerHTML=`<div class="card"><h2>${esc(t("routeTitle"))}</h2><p>${esc(t("routeIntro"))}</p>
+  <label for="rOrigin">${esc(t("origin"))}</label><input id="rOrigin" placeholder="${esc(t("originPh"))}" autocomplete="off">
+  <div class="row" style="margin-top:10px"><button type="button" id="rLocate" class="narrow">📍 ${esc(t("useLocation"))}</button><span id="rLocMsg" class="muted" role="status"></span></div>
+  <label for="rDest">${esc(t("destination"))}</label><input id="rDest" placeholder="${esc(t("destPh"))}" autocomplete="off">
+  <div class="row" style="margin-top:16px"><button type="button" class="primary" id="rMake">${esc(t("makePlan"))}</button>
+  <button type="button" id="rSave">${esc(t("saveRoute"))}</button></div>
+  <div id="rPlan"></div></div>
+  <div class="card"><h2>${esc(t("favRoutes"))}</h2><ul class="clean">${S.favRoutes.map((r,i)=>`<li><strong>${esc(r.origin)} → ${esc(r.dest)}</strong>
+   <div class="row" style="margin-top:8px"><button type="button" class="small" data-useroute="${i}">${esc(t("makePlan"))}</button>
+   <button type="button" class="small" data-delroute="${i}">${esc(t("delete"))}</button></div></li>`).join("")||`<li class="muted">—</li>`}</ul></div>
+  <div class="card"><h2>${esc(t("officialRoute"))}</h2><div class="grid">
+   ${linkCard(LINKS.walkHK,t("walkHK"),t("walkHKSub"))}
+   ${linkCard(LINKS.hkeMobility,t("hkeMobility"),t("hkeMobilitySub"))}
+   <span id="gmapSlot">${linkCard("https://www.google.com/maps/dir/?api=1&travelmode=transit",t("gmaps"),t("gmapsSub"))}</span>
+   ${linkCard(LINKS.accessGuide,t("accessGuide"),t("accessGuideSub"))}
+  </div></div>`;
+  $("#rLocate").onclick=()=>{$("#rLocMsg").textContent=t("locating");
+    Platform.geo.once(()=>{$("#rLocMsg").textContent=t("locOk")},()=>{$("#rLocMsg").textContent=t("locFail")})};
+  const make=()=>{const o=$("#rOrigin").value.trim(),d=$("#rDest").value.trim();
+    routePlan={origin:o,dest:d,done:{}};
+    $("#gmapSlot").innerHTML=linkCard("https://www.google.com/maps/dir/?api=1&travelmode=transit&origin="+encodeURIComponent(o)+"&destination="+encodeURIComponent(d),t("gmaps"),t("gmapsSub"));
+    $("#rPlan").innerHTML=`<h3>${esc(o||t("origin"))} → ${esc(d||t("destination"))}</h3>`+
+      ["seg1","seg2","seg3","seg4","seg5","seg6"].map((k,i)=>`<div class="checkitem"><input type="checkbox" id="seg${i}"><label for="seg${i}">${esc(t(k))}</label></div>`).join("")+
+      `<div class="row" style="margin-top:12px"><button type="button" id="rRead">🔊 ${esc(t("readAloud"))}</button>
+       <button type="button" data-go2="mtr">${esc(t("tab_mtr"))}</button><button type="button" data-go2="bus">${esc(t("tab_bus"))}</button></div>`;
+    $("#rRead").onclick=()=>speak(["seg1","seg2","seg3","seg4","seg5","seg6"].map(k=>t(k)).join("。"));
+    $$("[data-go2]",el).forEach(b=>b.onclick=()=>showTab(b.dataset.go2))};
+  $("#rMake").onclick=make;
+  $("#rSave").onclick=()=>{const o=$("#rOrigin").value.trim(),d=$("#rDest").value.trim();
+    if(o&&d){S.favRoutes.push({origin:o,dest:d});save();renderRoute();announce(t("saved"))}};
+  $$("[data-useroute]",el).forEach(b=>b.onclick=()=>{const r=S.favRoutes[+b.dataset.useroute];
+    $("#rOrigin").value=r.origin;$("#rDest").value=r.dest;make()});
+  $$("[data-delroute]",el).forEach(b=>b.onclick=()=>{S.favRoutes.splice(+b.dataset.delroute,1);save();renderRoute()})}
+/* MTR */
+let mtrFilter="all",mtrQuery="";
+function stationFac(id){return (MTR.fac[id]||[])}
+function hasFac(id,keys){return stationFac(id).some(f=>keys.includes(f.k))}
+function renderMtr(){const el=$("#panel-mtr");
+  const counts={lift:MTR.stations.filter(s=>hasFac(s.id,["AJ3","AJ4"])).length,
+    ramp:MTR.stations.filter(s=>hasFac(s.id,["AJ1","AJ2"])).length,
+    toilet:MTR.stations.filter(s=>hasFac(s.id,["MJ4","MJ5","MJ6"])).length};
+  el.innerHTML=`<div class="card"><h2>${esc(t("mtrTitle"))}</h2><p>${esc(t("mtrIntro"))}</p>
+  <p><span class="tag teal">${esc(t("filterLift"))}: ${counts.lift}</span><span class="tag teal">${esc(t("filterRamp"))}: ${counts.ramp}</span><span class="tag teal">${esc(t("filterToilet"))}: ${counts.toilet}</span>
+  <span class="muted small">/ ${MTR.stations.length} ${LANG==="en"?"named stations":"個有站名車站"}</span></p>
+  <label for="mtrQ">${esc(t("mtrSearch"))}</label><input id="mtrQ" placeholder="${esc(t("mtrPh"))}" value="${esc(mtrQuery)}" autocomplete="off">
+  <div class="chips">${[["all",t("filterAll")],["lift",t("filterLift")],["ramp",t("filterRamp")],["toilet",t("filterToilet")]]
+    .map(([k,label])=>`<button type="button" class="chip" data-mf="${k}" aria-pressed="${mtrFilter===k}">${esc(label)}</button>`).join("")}</div>
+  <div id="mtrList"></div>
+  <p class="small muted">${esc(t("sourceNote"))}: <a href="${LINKS.mtrData}" target="_blank" rel="noopener noreferrer">DATA.GOV.HK — 港鐵綫、車費和無障礙設施</a> · ${esc(t("verifiedOn"))}: 2026-12-19</p></div>
+  <div class="card"><div class="grid">${linkCard(LINKS.mtrCare,t("careApp"),t("careAppSub"))}
+  <a class="btn primary" style="min-height:76px" href="tel:+85228818888">📞 ${esc(t("mtrHotline"))} 2881 8888</a></div></div>`;
+  const draw=()=>{const q=mtrQuery.trim().toLowerCase();
+    let list=MTR.stations.filter(s=>(!q||s.tc.includes(q)||s.en.toLowerCase().includes(q)));
+    if(mtrFilter==="lift")list=list.filter(s=>hasFac(s.id,["AJ3","AJ4"]));
+    if(mtrFilter==="ramp")list=list.filter(s=>hasFac(s.id,["AJ1","AJ2"]));
+    if(mtrFilter==="toilet")list=list.filter(s=>hasFac(s.id,["MJ4","MJ5","MJ6"]));
+    const unnamed=(mtrFilter==="all"&&!q)?[{id:"70",tc:t("stationNoName"),en:"Station no. 70",lines:[]}]:[];
+    $("#mtrList").innerHTML=(list.concat(unnamed).slice(0,120).map(s=>{
+      const facs=stationFac(s.id);
+      const byCat={AJ:[],MJ:[],VJ:[],HJ:[]};
+      facs.forEach(f=>{const c=MTR.cats[f.k];if(c&&byCat[c.cat])byCat[c.cat].push(f)});
+      const lineNames=s.lines.map(c=>MTR.lineNames[c]?nameOf(MTR.lineNames[c]):c).join("、");
+      const facHtml=Object.entries(byCat).filter(([,v])=>v.length).map(([cat,v])=>
+        `<p style="margin:8px 0"><strong>${esc(nameOf(MTR.catNames[cat]))}</strong><br>`+
+        v.map(f=>`<span class="tag">${esc(nameOf(MTR.cats[f.k]))}${(LANG==="en"?f.e:f.z)?"（"+esc(LANG==="en"?f.e:f.z)+"）":""}</span>`).join("")+"</p>").join("");
+      return `<details><summary>${esc(nameOf(s))} <span class="muted small">${esc(lineNames)}</span></summary>
+        ${facHtml||`<p class="muted">${esc(t("notListed"))}</p>`}
+        <p class="small muted">${esc(t("notListed"))}: ${["AJ3","AJ2","MJ4","MJ5"].filter(k=>!hasFac(s.id,[k])).map(k=>esc(nameOf(MTR.cats[k]))).join("、")||"—"}</p></details>`}).join(""))
+      ||`<p class="muted">${esc(t("notListed"))}</p>`};
+  $("#mtrQ").oninput=e=>{mtrQuery=e.target.value;draw()};
+  $$("[data-mf]",el).forEach(b=>b.onclick=()=>{mtrFilter=b.dataset.mf;renderMtr()});
+  draw()}
+function renderPlaces(){const el=$("#panel-places");
+  el.innerHTML=`<div class="card"><h2>${esc(t("placesTitle"))}</h2><p>${esc(t("placesIntro"))}</p>
+  <h3>🚻 ${esc(t("mtrToilets"))}</h3><p>${esc(t("seeMtr"))}（${MTR.stations.filter(s=>hasFac(s.id,["MJ4","MJ5","MJ6"])).length} / ${MTR.stations.length}）</p>
+  <h3>🛗 ${esc(t("mtrLifts"))}</h3><p>${esc(t("seeMtr"))}</p>
+  <button type="button" class="primary" id="goMtr">${esc(t("tab_mtr"))}</button>
+  <h3>${esc(t("fehdTitle"))}</h3><div class="note">${esc(t("fehdNote"))}</div>
+  <h3>${esc(t("footbridgeTitle"))}</h3><div class="note">${esc(t("footbridgeNote"))}</div>
+  <div class="grid">${linkCard(LINKS.accessGuide,t("accessGuide"),t("accessGuideSub"))}
+  ${linkCard(LINKS.walkHK,t("walkHK"),t("walkHKSub"))}</div></div>
+  <div class="card"><h2>⭐ ${esc(t("myPlaces"))}</h2>
+  <ul class="clean">${S.places.map((p,i)=>`<li><strong>${esc(p.name)}</strong><br><span class="muted">${esc(p.note)}</span>
+   <div class="row" style="margin-top:8px"><button type="button" class="small" data-delplace="${i}">${esc(t("delete"))}</button></div></li>`).join("")||'<li class="muted">—</li>'}</ul>
+  <label for="plName">${esc(t("placeName"))}</label><input id="plName">
+  <label for="plNote">${esc(t("placeNote"))}</label><textarea id="plNote"></textarea>
+  <button type="button" class="primary" id="plAdd" style="margin-top:14px">${esc(t("addPlace"))}</button></div>`;
+  $("#goMtr").onclick=()=>showTab("mtr");
+  $("#plAdd").onclick=()=>{const n=$("#plName").value.trim();if(!n)return;
+    S.places.push({name:n,note:$("#plNote").value.trim()});save();renderPlaces();announce(t("saved"))};
+  $$("[data-delplace]",el).forEach(b=>b.onclick=()=>{S.places.splice(+b.dataset.delplace,1);save();renderPlaces()})}
+function renderBooking(){const el=$("#panel-booking");
+  el.innerHTML=`<div class="card"><h2>${esc(t("bookingTitle"))}</h2><p>${esc(t("bookingIntro"))}</p>
+  <div class="note">${esc(t("prepCall"))}</div>
+  ${SERVICES.map(s=>`<div class="card" style="box-shadow:none"><h3>${esc(nameOf(s.name))}</h3><p>${esc(nameOf(s.desc))}</p>
+   <a class="btn primary" style="width:100%;min-height:72px;font-size:1.1em" href="tel:+852${s.phone}">📞 ${esc(t("callNow"))} ${esc(s.phoneLabel)}</a></div>`).join("")}
+  </div>
+  <div class="card"><h2>${esc(t("addReminder"))}</h2>
+  <label for="bkService">${esc(t("service"))}</label>
+  <select id="bkService">${SERVICES.map(s=>`<option value="${s.id}">${esc(nameOf(s.name))}</option>`).join("")}</select>
+  <label for="bkRide">${esc(t("rideDate"))}</label><input id="bkRide" type="datetime-local">
+  <label for="bkAdvance">${esc(t("advanceDays"))}</label><input id="bkAdvance" type="number" min="0" max="90" value="7">
+  <p id="bkPreview" class="muted" role="status"></p>
+  <button type="button" class="primary" id="bkAdd">${esc(t("add"))}</button></div>
+  <div class="card"><h2>${esc(t("myReminders"))}</h2><ul class="clean" id="bkList"></ul>
+  <button type="button" id="bkIcs">${esc(t("exportIcs"))}</button></div>`;
+  const svcSel=$("#bkService");
+  const preview=()=>{const ride=$("#bkRide").value,adv=+$("#bkAdvance").value||0;
+    const d=ride?bookingRemindDate(ride,adv):null;
+    $("#bkPreview").textContent=d?t("remindOn")+"："+fmtDateTime(d.toISOString()):""};
+  svcSel.onchange=()=>{const s=SERVICES.find(x=>x.id===svcSel.value);$("#bkAdvance").value=s?s.defaultAdvance:7;preview()};
+  $("#bkRide").onchange=preview;$("#bkAdvance").oninput=preview;
+  $("#bkAdd").onclick=()=>{const ride=$("#bkRide").value;if(!ride)return;
+    S.bookings.push({id:"b"+Date.now(),service:svcSel.value,ride,advance:+$("#bkAdvance").value||0});
+    save();renderBooking();announce(t("saved"))};
+  const now=Date.now();
+  $("#bkList").innerHTML=S.bookings.slice().sort((a,b)=>a.ride<b.ride?-1:1).map(b=>{
+    const s=SERVICES.find(x=>x.id===b.service);const rd=bookingRemindDate(b.ride,b.advance);
+    const due=rd&&rd.getTime()<=now&&new Date(b.ride).getTime()>now;
+    return `<li><strong>${esc(s?nameOf(s.name):b.service)}</strong><br>${esc(t("rideDate"))}：${esc(fmtDateTime(b.ride))}<br>
+     ${esc(t("remindOn"))}：${esc(rd?fmtDateTime(rd.toISOString()):"")} ${due?`<span class="tag">${esc(t("dueSoon"))}</span>`:""}
+     <div class="row" style="margin-top:8px">${s?`<a class="btn small" href="tel:+852${s.phone}">📞 ${esc(s.phoneLabel)}</a>`:""}
+     <button type="button" class="small" data-delbk="${esc(b.id)}">${esc(t("delete"))}</button></div></li>`}).join("")||'<li class="muted">—</li>';
+  $$("[data-delbk]",el).forEach(b=>b.onclick=()=>{S.bookings=S.bookings.filter(x=>x.id!==b.dataset.delbk);save();renderBooking()});
+  $("#bkIcs").onclick=()=>{const ev=S.bookings.map(b=>{const s=SERVICES.find(x=>x.id===b.service);
+      const rd=bookingRemindDate(b.ride,b.advance);
+      return{start:rd?rd.toISOString():b.ride,title:(s?nameOf(s.name):b.service)+" — "+t("addReminder"),
+        desc:t("rideDate")+": "+b.ride+" "+(s?s.phoneLabel:"")}});
+    download("accessmate-reminders.ics",makeICS(ev),"text/calendar")}}
+function download(name,content,type){const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain"}));a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function checkItems(stage){const base=CHECK_TEMPLATE[stage].map(id=>({id,text:nameOf(CHECK_TEXT[id])}));
+  const custom=S.checklist.custom.filter(c=>c.stage===stage).map(c=>({id:c.id,text:c.text,custom:true}));
+  return base.concat(custom)}
+function renderChecklist(){const el=$("#panel-checklist");
+  el.innerHTML=`<div class="card"><h2>${esc(t("checkTitle"))}</h2>
+  ${[["before",t("stageBefore")],["during",t("stageDuring")],["home",t("stageHome")]].map(([stage,label])=>
+   `<h3>${esc(label)}</h3>`+checkItems(stage).map(it=>`<div class="checkitem">
+     <input type="checkbox" id="ck-${esc(it.id)}" data-ck="${esc(it.id)}" ${S.checklist.done[it.id]?"checked":""}>
+     <label for="ck-${esc(it.id)}">${esc(it.text)}</label>
+     ${it.custom?`<button type="button" class="small narrow" data-delck="${esc(it.id)}">${esc(t("delete"))}</button>`:""}</div>`).join("")).join("")}
+  <label for="ckStage">${esc(t("addItem"))}</label>
+  <div class="row"><select id="ckStage" class="narrow"><option value="before">${esc(t("stageBefore"))}</option>
+   <option value="during">${esc(t("stageDuring"))}</option><option value="home">${esc(t("stageHome"))}</option></select>
+   <input id="ckText" placeholder="${esc(t("addItem"))}"><button type="button" class="primary narrow" id="ckAdd">${esc(t("add"))}</button></div>
+  <div class="row no-print" style="margin-top:16px"><button type="button" id="ckRead">🔊 ${esc(t("readAloud"))}</button>
+  <button type="button" id="ckPrint">🖨 ${esc(t("printList"))}</button>
+  <button type="button" id="ckReset">${esc(t("resetList"))}</button></div></div>`;
+  $$("[data-ck]",el).forEach(c=>c.onchange=()=>{S.checklist.done[c.dataset.ck]=c.checked;save()});
+  $$("[data-delck]",el).forEach(b=>b.onclick=()=>{S.checklist.custom=S.checklist.custom.filter(x=>x.id!==b.dataset.delck);save();renderChecklist()});
+  $("#ckAdd").onclick=()=>{const txt=$("#ckText").value.trim();if(!txt)return;
+    S.checklist.custom.push({id:"c"+Date.now(),stage:$("#ckStage").value,text:txt});save();renderChecklist()};
+  $("#ckRead").onclick=()=>speak(["before","during","home"].flatMap(s=>checkItems(s).map(i=>i.text)).join("。"));
+  $("#ckPrint").onclick=()=>printPanel("checklist");
+  $("#ckReset").onclick=()=>{S.checklist={done:{},custom:[]};save();renderChecklist()}}
+function printPanel(id){TABS.forEach(k=>$("#panel-"+k).classList.toggle("printing",k===id));
+  window.print();setTimeout(()=>TABS.forEach(k=>$("#panel-"+k).classList.remove("printing")),500)}
+function renderEmergency(){const el=$("#panel-emergency");
+  el.innerHTML=`<div class="card"><h2>${esc(t("emergencyTitle"))}</h2>
+  <div class="grid"><a class="btn danger" style="min-height:104px;font-size:1.5em" href="tel:999">🆘 ${esc(t("emergency999"))}</a>
+  <a class="btn primary" style="min-height:80px" href="tel:182183">📞 ${esc(t("carerHotline"))}</a>
+  <div class="row"><a class="btn" href="tel:1823">📞 ${esc(t("gov1823"))}</a>
+  <a class="btn" href="tel:+85228818888">📞 ${esc(t("mtrHotline"))} 2881 8888</a></div></div></div>
+  <div class="card"><h2>${esc(t("myContacts"))}</h2>
+  <div class="grid grid2">${S.contacts.map((c,i)=>`<div><a class="btn primary" style="width:100%;min-height:84px;flex-direction:column" href="tel:${esc(c.phone.replace(/[^0-9+]/g,""))}">📞 ${esc(c.name)}<span>${esc(c.phone)}</span></a>
+   <button type="button" class="small" data-delcontact="${i}" style="margin-top:8px">${esc(t("delete"))}</button></div>`).join("")}</div>
+  <label for="ctName">${esc(t("contactName"))}</label><input id="ctName" autocomplete="name">
+  <label for="ctPhone">${esc(t("contactPhone"))}</label><input id="ctPhone" type="tel" autocomplete="tel">
+  <button type="button" class="primary" id="ctAdd" style="margin-top:14px">${esc(t("addContact"))}</button></div>
+  <div class="card"><h2>${esc(t("emergencyCard"))}</h2>
+  <label for="cardName">${esc(t("cardName"))}</label><input id="cardName" value="${esc(S.card.name)}">
+  <label for="cardNote">${esc(t("cardNote"))}</label><textarea id="cardNote">${esc(S.card.note)}</textarea>
+  <div class="row no-print" style="margin-top:14px"><button type="button" class="primary" id="cardSave">${esc(t("saved"))}</button>
+  <button type="button" id="cardPrint">🖨 ${esc(t("printCard"))}</button></div>
+  <div class="print-only"><h2>${esc(t("emergencyCard"))}</h2><p style="font-size:1.6em"><strong>${esc(S.card.name)}</strong></p>
+  <p style="font-size:1.3em">${esc(S.card.note)}</p>
+  <p>${S.contacts.map(c=>esc(c.name)+"："+esc(c.phone)).join("<br>")}</p></div></div>`;
+  $("#ctAdd").onclick=()=>{const n=$("#ctName").value.trim(),p=$("#ctPhone").value.trim();if(!n||!p)return;
+    S.contacts.push({name:n,phone:p});save();renderEmergency();announce(t("saved"))};
+  $$("[data-delcontact]",el).forEach(b=>b.onclick=()=>{S.contacts.splice(+b.dataset.delcontact,1);save();renderEmergency()});
+  $("#cardSave").onclick=()=>{S.card={name:$("#cardName").value.trim(),note:$("#cardNote").value.trim()};save();renderEmergency();announce(t("saved"))};
+  $("#cardPrint").onclick=()=>printPanel("emergency")}
+
+/* Bus ETA: KMB/Long Win, Citybus, GMB official open data (CORS * tested 2026-12-19).
+   NLB routes/stops work but ETA endpoint returned 404 in testing -> honest fallback. */
+const BusCache={kmbStops:null,kmbRoutes:null,ctbRoutes:null,nlbRoutes:null,ctbStop:{}};
+let busState={op:"kmb",route:null,dirs:[],dir:null,stops:[],selected:null,etaTimer:null};
+function busName(o){return nameOf({tc:o.name_tc||o.dest_tc||o.orig_tc,sc:o.name_sc||o.dest_sc||o.orig_sc,en:o.name_en||o.dest_en||o.orig_en})}
+async function kmbStops(){if(BusCache.kmbStops)return BusCache.kmbStops;
+  const d=await fetchJSON("https://data.etabus.gov.hk/v1/transport/kmb/stop",30000);
+  BusCache.kmbStops=d.data||[];return BusCache.kmbStops}
+function renderBus(){const el=$("#panel-bus");
+  el.innerHTML=`<div class="card"><h2>🚌 ${esc(t("busTitle"))}</h2><p>${esc(t("busIntro"))}</p>
+  <div class="note">♿ ${esc(t("wheelchairNote"))}</div>
+  <label>${esc(t("operator"))}</label>
+  <div class="chips" id="opChips">${[["kmb",t("kmb")],["ctb",t("ctb")],["gmb",t("gmb")],["nlb",t("nlb")]]
+    .map(([k,label])=>`<button type="button" class="chip" data-op="${k}" aria-pressed="${busState.op===k}">${esc(label)}</button>`).join("")}</div>
+  <div id="gmbRegion" style="display:${busState.op==="gmb"?"block":"none"}">
+   <label for="busRegion">${esc(t("region"))}</label>
+   <select id="busRegion"><option value="HKI">${esc(t("hki"))}</option><option value="KLN">${esc(t("kln"))}</option><option value="NT">${esc(t("nt"))}</option></select></div>
+  <label for="busRoute">${esc(t("routeNo"))}</label>
+  <div class="row"><input id="busRoute" placeholder="${esc(t("routePh"))}" autocomplete="off" style="text-transform:uppercase">
+  <button type="button" class="primary narrow" id="busSearch">${esc(t("searchRoute"))}</button></div>
+  <div id="busDirs"></div><div id="busStops"></div><div id="busEta"></div></div>
+  <div class="card"><h2>🔎 ${esc(t("stopSearch"))}</h2>
+  <div class="row"><input id="stopQ" placeholder="${esc(t("stopPh"))}" autocomplete="off">
+  <button type="button" class="primary narrow" id="stopSearchBtn">${esc(t("searchStop"))}</button></div>
+  <div class="row" style="margin-top:12px"><button type="button" id="nearbyBtn">📍 ${esc(t("nearby"))}</button></div>
+  <p class="muted small">${esc(t("nearbyNote"))}</p><div id="stopResults"></div></div>`;
+  $$("#opChips [data-op]").forEach(b=>b.onclick=()=>{busState.op=b.dataset.op;stopEtaTimer();renderBus()});
+  $("#busSearch").onclick=()=>searchRoute().catch(busFail);
+  $("#busRoute").addEventListener("keydown",e=>{if(e.key==="Enter")searchRoute().catch(busFail)});
+  $("#stopSearchBtn").onclick=()=>searchStops().catch(busFail);
+  $("#nearbyBtn").onclick=()=>nearbyStops().catch(busFail)}
+function busFail(e){const el=$("#busStops")||$("#stopResults");
+  if(el)el.innerHTML=`<div class="alert">${esc(t("loadFail"))}</div>`;announce(t("loadFail"))}
+async function searchRoute(){const route=$("#busRoute").value.trim().toUpperCase();if(!route)return;
+  busState.route=route;$("#busDirs").innerHTML=`<p>${esc(t("loading"))}</p>`;$("#busStops").innerHTML="";$("#busEta").innerHTML="";
+  let dirs=[];
+  if(busState.op==="kmb"){if(!BusCache.kmbRoutes){const d=await fetchJSON("https://data.etabus.gov.hk/v1/transport/kmb/route/");
+      BusCache.kmbRoutes=d.data||[]}
+    dirs=BusCache.kmbRoutes.filter(r=>r.route===route).map(r=>({bound:r.bound,serviceType:r.service_type,
+      label:t("towards")+" "+nameOf({tc:r.dest_tc,sc:r.dest_sc,en:r.dest_en}),
+      orig:nameOf({tc:r.orig_tc,sc:r.orig_sc,en:r.orig_en}),origTc:r.orig_tc,destTc:r.dest_tc}));}
+  else if(busState.op==="ctb"){if(!BusCache.ctbRoutes){const d=await fetchJSON("https://rt.data.gov.hk/v2/transport/citybus/route/CTB");
+      BusCache.ctbRoutes=d.data||[]}
+    const r=BusCache.ctbRoutes.find(x=>x.route===route);
+    if(r)dirs=[{bound:"outbound",label:t("towards")+" "+nameOf({tc:r.dest_tc,sc:r.dest_sc,en:r.dest_en}),orig:nameOf({tc:r.orig_tc,sc:r.orig_sc,en:r.orig_en}),origTc:r.orig_tc,destTc:r.dest_tc},
+               {bound:"inbound",label:t("towards")+" "+nameOf({tc:r.orig_tc,sc:r.orig_sc,en:r.orig_en}),orig:nameOf({tc:r.dest_tc,sc:r.dest_sc,en:r.dest_en}),origTc:r.dest_tc,destTc:r.orig_tc}];}
+  else if(busState.op==="gmb"){const region=$("#busRegion").value;
+    const d=await fetchJSON(`https://data.etagmb.gov.hk/route/${region}/${encodeURIComponent(route)}`);
+    (d.data||[]).forEach(v=>{(v.directions||[]).forEach(dir=>dirs.push({routeId:v.route_id,routeSeq:dir.route_seq,
+      label:t("towards")+" "+nameOf({tc:dir.dest_tc,sc:dir.dest_sc,en:dir.dest_en}),
+      orig:nameOf({tc:dir.orig_tc,sc:dir.orig_sc,en:dir.orig_en}),origTc:dir.orig_tc,destTc:dir.dest_tc}))});}
+  else if(busState.op==="nlb"){if(!BusCache.nlbRoutes){const d=await fetchJSON("https://rt.data.gov.hk/v2/transport/nlb/route.php?action=list");
+      BusCache.nlbRoutes=d.routes||[]}
+    dirs=BusCache.nlbRoutes.filter(r=>String(r.routeNo)===route).map(r=>({routeId:r.routeId,
+      label:nameOf({tc:r.routeName_c,sc:r.routeName_s,en:r.routeName_e}),orig:""}));}
+  busState.dirs=dirs;
+  if(!dirs.length){$("#busDirs").innerHTML=`<div class="alert">${esc(t("noEta"))}</div>`;return}
+  $("#busDirs").innerHTML=`<h3>${esc(t("direction"))}：${esc(route)}</h3><div class="grid">`+
+    dirs.map((d,i)=>`<button type="button" data-dir="${i}" style="min-height:72px;flex-direction:column;align-items:flex-start;text-align:left">
+      <span>${esc(d.label)}</span><span class="small muted" style="font-weight:500">${esc(d.orig)}</span></button>`).join("")+"</div>"+
+    (busState.op==="nlb"?`<div class="note">${esc(t("nlbNoEta"))}</div>`:"");
+  $$("#busDirs [data-dir]").forEach(b=>b.onclick=()=>loadStops(dirs[+b.dataset.dir]).catch(busFail))}
+function normName(s){return String(s||"").replace(/[\s()（）·・,，、-]/g,"").toLowerCase()}
+function fareMatch(records,origTc,destTc){if(!records||!records.length)return null;
+  const o=normName(origTc),d=normName(destTc);let best=null,bestScore=0;
+  records.forEach(r=>{const so=normName(r[0]),sd=normName(r[1]);let score=0;
+    if(o&&(so===o||so.includes(o)||o.includes(so)))score++;
+    if(d&&(sd===d||sd.includes(d)||d.includes(sd)))score++;
+    if(score>bestScore){bestScore=score;best=r}});
+  if(best&&bestScore>=1)return{start:best[0],end:best[1],fare:best[2],date:best[3]};
+  const fares=[...new Set(records.map(r=>r[2]))];
+  if(fares.length===1)return{start:records[0][0],end:records[0][1],fare:fares[0],date:records[0][3]};
+  return null}
+async function loadFares(){if(BusCache.fares!==undefined)return BusCache.fares;
+  try{const r=await fetch("data/fares.json");BusCache.fares=r.ok?await r.json():null}
+  catch(e){BusCache.fares=null}return BusCache.fares}
+async function fareHtml(dir){const data=await loadFares();if(!data)return `<div class="note">${esc(t("fareNoData"))}</div>`;
+  const companies={kmb:["KMB","LWB","KMB+CTB","LWB+CTB"],ctb:["CTB","KMB+CTB","LWB+CTB"],gmb:["GMB"],nlb:["NLB"]}[busState.op]||[];
+  let records=[];companies.forEach(c=>{records=records.concat((data.routes[c+"|"+busState.route]||[]))});
+  const m=fareMatch(records,dir.origTc,dir.destTc);
+  if(!m)return `<div class="note">${esc(t("fareNoData"))}</div>`;
+  return `<p style="font-size:1.25em"><strong>${esc(t("fullFare"))}：HK$${esc(Number(m.fare).toFixed(1))}</strong>
+   <span class="muted small">${esc(m.start)} → ${esc(m.end)} · ${esc(m.date)}</span></p>
+   <p class="muted small">${esc(t("fareNote"))}</p>`}
+function routeMapHtml(stops,boardIdx,myPos){const pts=stops.filter(s=>s.lat&&s.long);
+  if(pts.length<2)return "";
+  const lats=pts.map(s=>s.lat),lons=pts.map(s=>s.long);
+  let minLat=Math.min(...lats),maxLat=Math.max(...lats),minLon=Math.min(...lons),maxLon=Math.max(...lons);
+  if(myPos){minLat=Math.min(minLat,myPos.lat);maxLat=Math.max(maxLat,myPos.lat);
+    minLon=Math.min(minLon,myPos.long);maxLon=Math.max(maxLon,myPos.long)}
+  const W=640,H=360,P=74,dx=(maxLon-minLon)||0.001,dy=(maxLat-minLat)||0.001;
+  const X=lon=>P+(lon-minLon)/dx*(W-2*P),Y=lat=>H-P-(lat-minLat)/dy*(H-2*P);
+  const line=pts.map(s=>X(s.long).toFixed(1)+","+Y(s.lat).toFixed(1)).join(" ");
+  const dots=stops.map((s,i)=>{if(!s.lat||!s.long)return "";
+    const board=i===boardIdx;
+    return `<circle cx="${X(s.long).toFixed(1)}" cy="${Y(s.lat).toFixed(1)}" r="${board?11:6}"
+      fill="${board?"#a84800":"#07544c"}" stroke="#fff" stroke-width="2"><title>${esc(s.seq+". "+(nameOf(s.name)||""))}</title></circle>`}).join("");
+  const label=s=>{if(!s||!s.lat)return "";const x=X(s.long),y=Math.max(30,Y(s.lat)-14);
+    const anchor=x>W-190?"end":x<190?"start":"middle";
+    return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="27" font-weight="700"
+     fill="#17302c" text-anchor="${anchor}">${esc(nameOf(s.name)||"")}</text>`};
+  return `<svg class="route-map" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t("mapTitle"))}">
+   <polyline points="${line}" fill="none" stroke="#0b6e63" stroke-width="5" stroke-linejoin="round"/>${dots}
+   ${label(stops[0])}${label(stops[stops.length-1])}
+   ${boardIdx>=0?label(stops[boardIdx]):""}
+   ${myPos?`<circle cx="${X(myPos.long).toFixed(1)}" cy="${Y(myPos.lat).toFixed(1)}" r="10" fill="#005fcc" stroke="#fff" stroke-width="3"><title>${esc(t("showMyLoc"))}</title></circle>`:""}
+   </svg>`}
+async function loadStops(dir){busState.dir=dir;const box=$("#busStops");
+  box.innerHTML=`<p>${esc(t("loading"))}</p>`;let stops=[];
+  if(busState.op==="kmb"){const [rs,all]=await Promise.all([
+      fetchJSON(`https://data.etabus.gov.hk/v1/transport/kmb/route-stop/${busState.route}/${dir.bound==="I"?"inbound":"outbound"}/${dir.serviceType}`),kmbStops()]);
+    const byId={};all.forEach(s=>byId[s.stop]=s);
+    stops=(rs.data||[]).map(r=>{const s=byId[r.stop]||{};
+      return{op:"kmb",route:busState.route,stopId:r.stop,seq:+r.seq,serviceType:dir.serviceType,bound:dir.bound,
+        name:{tc:s.name_tc,sc:s.name_sc,en:s.name_en},lat:+s.lat,long:+s.long,destLabel:dir.label}});}
+  else if(busState.op==="ctb"){const rs=await fetchJSON(`https://rt.data.gov.hk/v2/transport/citybus/route-stop/CTB/${busState.route}/${dir.bound}`);
+    const rows=rs.data||[];stops=new Array(rows.length);
+    let idx=0;const worker=async()=>{while(idx<rows.length){const i=idx++,r=rows[i];
+      let s=BusCache.ctbStop[r.stop];
+      if(!s){try{const d=await fetchJSON(`https://rt.data.gov.hk/v2/transport/citybus/stop/${r.stop}`);s=d.data;BusCache.ctbStop[r.stop]=s}catch(e){s={}}}
+      stops[i]={op:"ctb",route:busState.route,stopId:r.stop,seq:+r.seq,dirCode:dir.bound==="outbound"?"O":"I",
+        name:{tc:s.name_tc,sc:s.name_sc,en:s.name_en},lat:+s.lat,long:+s.long,destLabel:dir.label}}};
+    await Promise.all([worker(),worker(),worker(),worker(),worker(),worker()]);}
+  else if(busState.op==="gmb"){const d=await fetchJSON(`https://data.etagmb.gov.hk/route-stop/${dir.routeId}/${dir.routeSeq}`);
+    stops=((d.data||{}).route_stops||[]).map(r=>({op:"gmb",route:busState.route,stopId:r.stop_id,seq:r.stop_seq,
+      routeId:dir.routeId,routeSeq:dir.routeSeq,
+      name:{tc:r.name_tc,sc:r.name_sc,en:r.name_en},lat:null,long:null,destLabel:dir.label}));}
+  else if(busState.op==="nlb"){const d=await fetchJSON(`https://rt.data.gov.hk/v2/transport/nlb/stop.php?action=list&routeId=${dir.routeId}`);
+    stops=(d.stops||[]).map((r,i)=>({op:"nlb",route:busState.route,stopId:r.stopId,seq:i+1,routeId:dir.routeId,
+      name:{tc:r.stopName_c,sc:r.stopName_s,en:r.stopName_e},lat:+r.latitude,long:+r.longitude,destLabel:dir.label}));}
+  busState.stops=stops;busState.boardIdx=-1;
+  box.innerHTML=`<h3>${esc(busState.route)} ${esc(dir.label)}</h3><div id="fareSlot"><p class="muted">${esc(t("loading"))}</p></div>
+   <h3>🗺 ${esc(t("mapTitle"))}</h3><div id="mapSlot">${routeMapHtml(stops,-1,null)||`<p class="muted">${esc(t("mapNote"))}</p>`}</div>
+   <div class="row" style="margin:10px 0"><button type="button" id="mapMyLoc">📍 ${esc(t("showMyLoc"))}</button>
+   <button type="button" id="nearBoard">📍 ${esc(t("nearby"))}</button></div>
+   <p class="muted small">${esc(t("mapNote"))}</p>
+   <div class="note">♿ ${esc(t("iconInfo"))} <a href="https://m.kmb.hk/storage/app1933.html" target="_blank" rel="noopener noreferrer">${esc(t("app1933"))} ↗</a></div>
+   <h3>${esc(t("stopsAlong"))}</h3><ol class="timeline">`+stops.map((s,i)=>
+    `<li class="tl-row" data-row="${i}"><div class="tl-actions">
+      <button type="button" class="primary" data-board="${i}">${esc(t("board"))}</button>
+      <button type="button" class="warn" data-alightstop="${i}">${esc(t("alightBtn"))}</button></div>
+     <span class="tl-dot" aria-hidden="true"></span>
+     <div class="tl-main"><strong>${s.seq}. ${esc(nameOf(s.name)||s.stopId)}</strong>
+      <span class="muted small">${esc(String(s.stopId))}</span>
+      <details><summary>${esc(t("moreActions"))}</summary>
+       <div class="row" style="margin-top:8px">
+        <button type="button" data-favstop="${i}" aria-pressed="${isFav(s)}">${isFav(s)?"★":"☆"} ${esc(t("favStop"))}</button>
+        ${s.lat&&s.long?`<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.long}" target="_blank" rel="noopener noreferrer">${esc(t("openMap"))} ↗</a>`:""}
+       </div></details></div></li>`).join("")+"</ol>";
+  fareHtml(dir).then(html=>{const f=$("#fareSlot");if(f)f.innerHTML=html});
+  const redrawMap=myPos=>{const m=$("#mapSlot");if(m)m.innerHTML=routeMapHtml(stops,busState.boardIdx,myPos)||`<p class="muted">${esc(t("mapNote"))}</p>`};
+  $$("#busStops [data-board]").forEach(b=>b.onclick=()=>{const i=+b.dataset.board;busState.boardIdx=i;
+    $$("#busStops .tl-row").forEach((r,j)=>r.classList.toggle("board",j===i));redrawMap(null);selectStop(stops[i])});
+  $$("#busStops [data-alightstop]").forEach(b=>b.onclick=async()=>{const s=stops[+b.dataset.alightstop];
+    await ensureCoords(s);S.alight.target=s;save();renderAlight();showTab("alight");announce(t("saved"))});
+  $$("#busStops [data-favstop]").forEach(b=>b.onclick=async()=>{const s=stops[+b.dataset.favstop];await ensureCoords(s);
+    if(isFav(s))S.favBus=S.favBus.filter(f=>favKey(f)!==favKey(s));else S.favBus.push(s);
+    save();b.setAttribute("aria-pressed",String(isFav(s)));b.textContent=(isFav(s)?"★ ":"☆ ")+t("favStop");announce(t("saved"))});
+  $("#mapMyLoc").onclick=()=>Platform.geo.once(pos=>redrawMap({lat:pos.coords.latitude,long:pos.coords.longitude}),
+    ()=>announce(t("locFail")));
+  $("#nearBoard").onclick=()=>Platform.geo.once(pos=>{const {latitude,longitude}=pos.coords;
+    let best=-1,bd=Infinity;stops.forEach((s,i)=>{if(s.lat&&s.long){const d=haversine(latitude,longitude,s.lat,s.long);
+      if(d<bd){bd=d;best=i}}});
+    if(best>=0){const row=$(`#busStops [data-row="${best}"]`);if(row)row.scrollIntoView({block:"center"});
+      announce(t("away")+" "+Math.round(bd)+" "+t("metres"))}else announce(t("locFail"))},
+    ()=>announce(t("locFail")))}
+function favKey(s){return s.op+"|"+s.route+"|"+s.stopId+"|"+(s.serviceType||s.routeSeq||"")}
+function isFav(s){return S.favBus.some(f=>favKey(f)===favKey(s))}
+async function ensureCoords(s){if(s.lat&&s.long)return s;
+  if(s.op==="gmb"){try{const d=await fetchJSON(`https://data.etagmb.gov.hk/stop/${s.stopId}`);
+    const c=d.data&&d.data.coordinates&&d.data.coordinates.wgs84;
+    if(c){s.lat=c.latitude;s.long=c.longitude}}catch(e){}}
+  return s}
+function selectStop(s){busState.selected=s;renderEtaPanel($("#busEta"),s,true);
+  $("#busEta").scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"})}
+function stopEtaTimer(){if(busState.etaTimer){clearInterval(busState.etaTimer);busState.etaTimer=null}}
+async function fetchEta(s){let rows=[],updated="";
+  if(s.op==="kmb"){const d=await fetchJSON(`https://data.etabus.gov.hk/v1/transport/kmb/eta/${s.stopId}/${s.route}/${s.serviceType||1}`);
+    rows=(d.data||[]).map(r=>({eta:r.eta,rmk:nameOf({tc:r.rmk_tc,sc:r.rmk_sc,en:r.rmk_en}),
+      dest:nameOf({tc:r.dest_tc,sc:r.dest_sc,en:r.dest_en})}));updated=d.generated_timestamp}
+  else if(s.op==="ctb"){const d=await fetchJSON(`https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/${s.stopId}/${s.route}`);
+    rows=(d.data||[]).filter(r=>!s.dirCode||r.dir===s.dirCode).map(r=>({eta:r.eta,rmk:nameOf({tc:r.rmk_tc,sc:r.rmk_sc,en:r.rmk_en}),
+      dest:nameOf({tc:r.dest_tc,sc:r.dest_sc,en:r.dest_en})}));updated=d.generated_timestamp}
+  else if(s.op==="gmb"){const d=await fetchJSON(`https://data.etagmb.gov.hk/eta/route-stop/${s.routeId}/${s.routeSeq}/${s.seq}`);
+    rows=(((d.data||{}).eta)||[]).map(r=>({eta:r.timestamp,rmk:nameOf({tc:r.remarks_tc,sc:r.remarks_sc,en:r.remarks_en}),dest:""}));
+    updated=d.generated_timestamp}
+  else return{kind:"nlb",list:[],updated:""};
+  const c=classifyEta(rows);c.list=c.list.map((r,i)=>Object.assign(r,{dest:(rows.find(x=>x.eta===r.eta)||{}).dest||s.destLabel||""}));
+  c.updated=updated;return c}
+function etaHtml(s,c){if(c.kind==="nlb")return `<div class="note">${esc(t("nlbNoEta"))}</div>`;
+  if(c.kind==="suspended")return `<div class="alert">⛔ ${esc(t("suspended"))}</div>`;
+  if(c.kind==="nodata"||!c.list.length)return `<div class="note">${esc(t("noEta"))}</div>`;
+  return c.list.map(r=>`<div class="eta-row"><div class="eta-min">${r.min<=0?esc(t("arriving")):r.min+"<span style='font-size:.35em'> "+esc(t("minutes"))+"</span>"}</div>
+   <div><strong>${esc(fmtTime(r.eta))}</strong> ${esc(r.dest||"")}<br>
+   ${r.rmk?`<span class="tag">${esc(r.rmk)}</span>`:""}${/尾班|last/i.test(r.rmk||"")?`<span class="tag">${esc(t("lastBus"))}</span>`:""}</div></div>`).join("")+
+   (c.updated?`<p class="muted small">${esc(t("updatedAt"))}：${esc(fmtDateTime(c.updated))} · ${esc(t("autoRefresh"))}</p>`:"")}
+function renderEtaPanel(box,s,withActions){stopEtaTimer();
+  box.innerHTML=`<div class="card" style="box-shadow:none;margin-top:16px"><h3>🚏 ${esc(s.route)} · ${esc(nameOf(s.name)||s.stopId)}</h3>
+   <p class="muted">${esc(s.destLabel||"")}</p><div class="eta-body"><p>${esc(t("loading"))}</p></div>
+   <div class="note">♿ ${esc(t("wheelchairNote"))}</div><div class="note">♿ ${esc(t("iconInfo"))} <a href="https://m.kmb.hk/storage/app1933.html" target="_blank" rel="noopener noreferrer">${esc(t("app1933"))} ↗</a></div>
+   ${withActions?`<div class="row"><button type="button" data-act="refresh">↻ ${esc(t("refresh"))}</button>
+    <button type="button" data-act="read">🔊 ${esc(t("readEta"))}</button>
+    <button type="button" data-act="fav" aria-pressed="${isFav(s)}">${isFav(s)?"★ "+esc(t("unfavStop")):"☆ "+esc(t("favStop"))}</button>
+    <button type="button" class="warn" data-act="alight">🔔 ${esc(t("setAlight"))}</button></div>`:""}</div>`;
+  const body=box.querySelector(".eta-body");let last=null;
+  const load=async()=>{try{last=await fetchEta(s);body.innerHTML=etaHtml(s,last)}
+    catch(e){body.innerHTML=`<div class="alert">${esc(t("loadFail"))}</div>`}};
+  load();busState.etaTimer=setInterval(load,60000);
+  if(withActions){box.querySelector('[data-act="refresh"]').onclick=load;
+    box.querySelector('[data-act="read"]').onclick=()=>{if(!last||!last.list.length){speak(t("noEta"));return}
+      speak(s.route+" "+(nameOf(s.name)||"")+"。"+last.list.map(r=>r.min<=0?t("arriving"):r.min+" "+t("minutes")).join("、"))};
+    box.querySelector('[data-act="fav"]').onclick=async e=>{await ensureCoords(s);
+      if(isFav(s))S.favBus=S.favBus.filter(f=>favKey(f)!==favKey(s));else S.favBus.push(s);
+      save();renderEtaPanel(box,s,true);announce(t("saved"))};
+    box.querySelector('[data-act="alight"]').onclick=async()=>{await ensureCoords(s);
+      S.alight.target=s;save();renderAlight();showTab("alight");announce(t("saved"))}}}
+async function renderFavEta(box){box.innerHTML=S.favBus.map((s,i)=>`<div id="favEta${i}"></div>`).join("");
+  /* sequential panels share one refresh timer slot; render first with timer, others static load */
+  for(let i=0;i<S.favBus.length;i++){const s=S.favBus[i],slot=box.querySelector("#favEta"+i);
+    slot.innerHTML=`<div class="card" style="box-shadow:none"><h3>🚏 ${esc(s.route)} · ${esc(nameOf(s.name)||s.stopId)}</h3>
+     <p class="muted">${esc(s.destLabel||"")}</p><div class="eta-body"><p>${esc(t("loading"))}</p></div>
+     <div class="row"><button type="button" data-favrefresh="${i}">↻ ${esc(t("refresh"))}</button>
+     <button type="button" data-favalight="${i}">🔔 ${esc(t("setAlight"))}</button>
+     <button type="button" data-favdel="${i}">${esc(t("unfavStop"))}</button></div></div>`;
+    const load=async()=>{try{slot.querySelector(".eta-body").innerHTML=etaHtml(s,await fetchEta(s))}
+      catch(e){slot.querySelector(".eta-body").innerHTML=`<div class="alert">${esc(t("loadFail"))}</div>`}};
+    load();slot.querySelector("[data-favrefresh]").onclick=load;
+    slot.querySelector("[data-favalight]").onclick=async()=>{await ensureCoords(s);S.alight.target=s;save();renderAlight();showTab("alight")};
+    slot.querySelector("[data-favdel]").onclick=()=>{S.favBus.splice(i,1);save();renderHome()}}}
+async function searchStops(){const q=$("#stopQ").value.trim();if(!q)return;
+  const box=$("#stopResults");box.innerHTML=`<p>${esc(t("loading"))}</p>`;
+  const all=await kmbStops();
+  const hits=all.filter(s=>(s.name_tc&&s.name_tc.includes(q))||(s.name_sc&&s.name_sc.includes(q))||
+    (s.name_en&&s.name_en.toLowerCase().includes(q.toLowerCase()))).slice(0,40);
+  box.innerHTML=`<ul class="clean">`+hits.map((s,i)=>`<li><button type="button" data-hstop="${i}" style="width:100%;justify-content:flex-start;text-align:left;min-height:64px">
+    ${esc(nameOf({tc:s.name_tc,sc:s.name_sc,en:s.name_en}))}</button></li>`).join("")+"</ul>"+(hits.length?"":`<p class="muted">${esc(t("noEta"))}</p>`);
+  $$("#stopResults [data-hstop]").forEach(b=>b.onclick=async()=>{const s=hits[+b.dataset.hstop];
+    /* stop-eta: all routes at this stop */
+    const target={op:"kmb",route:"",stopId:s.stop,name:{tc:s.name_tc,sc:s.name_sc,en:s.name_en},lat:+s.lat,long:+s.long,destLabel:""};
+    box.innerHTML=`<div class="card" style="box-shadow:none"><h3>🚏 ${esc(nameOf(target.name))}</h3><div id="stopEtaBody"><p>${esc(t("loading"))}</p></div>
+     <div class="note">♿ ${esc(t("wheelchairNote"))}</div></div>`;
+    try{const d=await fetchJSON(`https://data.etabus.gov.hk/v1/transport/kmb/stop-eta/${s.stop}`);
+      const rows=(d.data||[]).filter(r=>r.eta).map(r=>({route:r.route,eta:r.eta,
+        dest:nameOf({tc:r.dest_tc,sc:r.dest_sc,en:r.dest_en}),rmk:nameOf({tc:r.rmk_tc,sc:r.rmk_sc,en:r.rmk_en}),
+        min:etaMinutes(r.eta)})).filter(r=>r.min!==null&&r.min>=-2).sort((a,b)=>a.min-b.min);
+      const byRoute={};rows.forEach(r=>{(byRoute[r.route+"|"+r.dest]=byRoute[r.route+"|"+r.dest]||[]).push(r)});
+      $("#stopEtaBody").innerHTML=routeRowsHtml(groupStopEta(rows).slice(0,30))
+        ||`<div class="note">${esc(t("noEta"))}</div>`;
+    }catch(e){$("#stopEtaBody").innerHTML=`<div class="alert">${esc(t("loadFail"))}</div>`}})}
+async function nearbyStops(){const box=$("#stopResults");box.innerHTML=`<p>${esc(t("locating"))}</p>`;
+  Platform.geo.once(async pos=>{try{const all=await kmbStops();
+      const {latitude,longitude}=pos.coords;
+      const hits=all.map(s=>({s,d:haversine(latitude,longitude,+s.lat,+s.long)}))
+        .sort((a,b)=>a.d-b.d).slice(0,15);
+      box.innerHTML=`<ul class="clean">`+hits.map((h,i)=>`<li><button type="button" data-nstop="${i}" style="width:100%;justify-content:space-between;text-align:left;min-height:64px">
+        <span>${esc(nameOf({tc:h.s.name_tc,sc:h.s.name_sc,en:h.s.name_en}))}</span>
+        <span class="tag teal">${esc(t("away"))} ${Math.round(h.d)} ${esc(t("metres"))}</span></button></li>`).join("")+"</ul>";
+      $$("#stopResults [data-nstop]").forEach(b=>b.onclick=()=>{$("#stopQ").value=hits[+b.dataset.nstop].s.name_tc;searchStops().catch(busFail)});
+    }catch(e){busFail(e)}},()=>{box.innerHTML=`<div class="alert">${esc(t("locFail"))}</div>`})}
+
+/* Alighting alert (WebApp/PWA honest design):
+   - Screen Wake Lock while alerting, re-requested on return to foreground, released on stop.
+   - visibilitychange: on return, warn that alerts may have been missed; never pretend
+     background alerting continued. No silent-audio tricks.
+   - GPS stale/lost -> immediate warning screen + voice. */
+let alightRun=null; /* {target,watchId,state,lastFix,stage,staleTimer} */
+function renderAlight(){const el=$("#panel-alight");const target=S.alight.target;
+  el.innerHTML=`<div class="card"><h2>🔔 ${esc(t("alightTitle"))}</h2><p>${esc(t("alightIntro"))}</p>
+  <div class="alert">${esc(t("alightLimits"))}</div>
+  <h3>${esc(t("alightTarget"))}</h3>
+  ${target?`<p style="font-size:1.4em"><strong>${esc(target.route||"")} ${esc(nameOf(target.name)||target.stopId)}</strong><br>
+    <span class="muted">${esc(target.destLabel||"")}</span></p>`:`<p class="muted">${esc(t("noTarget"))}</p>
+    <button type="button" class="primary" id="goBus">${esc(t("tab_bus"))}</button>`}
+  ${S.favBus.length?`<div class="chips">${S.favBus.map((f,i)=>`<button type="button" class="chip" data-favtarget="${i}">⭐ ${esc(f.route)} ${esc(nameOf(f.name)||"")}</button>`).join("")}</div>`:""}
+  <label>${esc(t("advance"))}</label>
+  <div class="chips">${[300,500,800].map(m=>`<button type="button" class="chip" data-adv="${m}" aria-pressed="${S.alight.advance===m}">${m} ${esc(t("metres"))}</button>`).join("")}</div>
+  <p class="muted small">${esc(t("advanceNote"))}</p>
+  <div class="row"><button type="button" id="soundBtn" aria-pressed="${!!S.alight.sound}">🔊 ${esc(t("sound"))}：${esc(S.alight.sound?t("on"):t("off"))}</button>
+  <span class="muted small">${esc(t("vibrateNote"))}</span></div>
+  <div id="alightStage" style="display:none" role="alert"></div>
+  <div id="alightMsg" role="status"></div>
+  ${target?`<button type="button" class="primary" id="startAlightBtn" style="width:100%;min-height:96px;font-size:1.3em;margin-top:14px">▶ ${esc(t("startAlight"))}</button>`:""}
+  <div id="precheck" style="display:none"></div>
+  <div id="stopRow" style="display:none;margin-top:14px">
+    <button type="button" class="danger" id="stopAlightBtn" style="width:100%;min-height:88px;font-size:1.25em">⏹ ${esc(t("stopAlight"))}</button>
+    <div id="confirmStopRow" style="display:none;margin-top:10px" class="row">
+      <span><strong>${esc(t("confirmStop"))}</strong></span>
+      <button type="button" class="danger narrow" id="confirmStopYes">${esc(t("yesStop"))}</button>
+      <button type="button" class="narrow" id="confirmStopNo">${esc(t("cancel"))}</button></div></div></div>
+  <div class="card"><h2>✋ ${esc(t("manualTitle"))}</h2><p>${esc(t("manualIntro"))}</p>
+  <label for="manualStops">${esc(t("stopsLeft"))}</label>
+  <div class="row"><input id="manualStops" type="number" min="0" max="60" value="5" class="narrow" style="max-width:160px">
+  <button type="button" class="primary" id="manualNext" style="min-height:80px;font-size:1.15em">${esc(t("nextStopBtn"))}</button></div>
+  <div id="manualStage" role="alert" style="margin-top:14px"></div>
+  <h3>${esc(t("tab_mtr"))}</h3>
+  <div class="row"><select id="mtrLineSel">${Object.keys(MTR.lines).map(c=>`<option value="${c}">${esc(nameOf(MTR.lineNames[c]))}</option>`).join("")}</select>
+  <select id="mtrStationSel"></select></div>
+  <p class="muted small">${esc(t("manualIntro"))}</p></div>
+  <div class="card"><h2>📱 ${esc(t("installTitle"))}</h2>
+  <p style="font-size:1.1em">🍎 ${esc(t("installIos"))}</p>
+  <p style="font-size:1.1em">🤖 ${esc(t("installAndroid"))}</p>
+  <div class="note">${esc(t("installNote"))}</div></div>`;
+  const goBus=$("#goBus");if(goBus)goBus.onclick=()=>showTab("bus");
+  $$("[data-favtarget]",el).forEach(b=>b.onclick=async()=>{const f=S.favBus[+b.dataset.favtarget];
+    await ensureCoords(f);S.alight.target=f;save();renderAlight()});
+  $$("[data-adv]",el).forEach(b=>b.onclick=()=>{S.alight.advance=+b.dataset.adv;save();renderAlight()});
+  $("#soundBtn").onclick=()=>{S.alight.sound=!S.alight.sound;save();renderAlight()};
+  const startBtn=$("#startAlightBtn");if(startBtn)startBtn.onclick=showPrecheck;
+  const stopBtn=$("#stopAlightBtn");if(stopBtn)stopBtn.onclick=()=>{$("#confirmStopRow").style.display="flex"};
+  const cy=$("#confirmStopYes");if(cy)cy.onclick=()=>stopAlight(true);
+  const cn=$("#confirmStopNo");if(cn)cn.onclick=()=>{$("#confirmStopRow").style.display="none"};
+  /* manual countdown */
+  let manualLeft=null;
+  $("#manualNext").onclick=()=>{if(manualLeft===null)manualLeft=Math.max(0,+$("#manualStops").value||0);
+    else manualLeft=Math.max(0,manualLeft-1);
+    $("#manualStops").value=manualLeft;
+    const stage=manualStage(manualLeft);
+    showStage($("#manualStage"),stage,target?nameOf(target.name):"",null,null,true);
+    if(stage==="prepare")alertUser("prepare",target);else if(stage==="soon")alertUser("soon",target);
+    else if(stage==="now"){alertUser("now",target);manualLeft=null}};
+  /* MTR manual helper: pick line/station, count stops from a chosen boarding station is
+     left to the user via stops-left input; station pick sets the target name. */
+  const lineSel=$("#mtrLineSel"),stSel=$("#mtrStationSel");
+  const fillStations=()=>{stSel.innerHTML=(MTR.lines[lineSel.value]||[]).map(id=>{
+      const s=MTR.stations.find(x=>x.id===id);return s?`<option value="${id}">${esc(nameOf(s))}</option>`:""}).join("")};
+  lineSel.onchange=fillStations;fillStations();
+  stSel.onchange=()=>{const s=MTR.stations.find(x=>x.id===stSel.value);if(!s)return;
+    S.alight.target={op:"mtr",route:nameOf(MTR.lineNames[lineSel.value]),stopId:s.id,
+      name:{tc:s.tc,en:s.en},lat:null,long:null,destLabel:t("manualTitle")};
+    save();renderAlight()}}
+async function showPrecheck(){const box=$("#precheck");box.style.display="block";
+  const lvl=await Platform.battery.level();
+  box.innerHTML=`<div class="card" style="box-shadow:none"><h3>${esc(t("precheck"))}</h3>
+   ${[t("preLoc"),t("preVol"),t("preScreen"),t("preBattery")].map((x,i)=>
+     `<div class="checkitem"><input type="checkbox" id="pre${i}"><label for="pre${i}" style="font-size:1.1em">${esc(x)}</label></div>`).join("")}
+   ${lvl!==null?`<p>${esc(t("batteryLevel"))}：${lvl}%</p>${lvl<20?`<div class="alert">🔋 ${esc(t("batteryLow"))}</div>`:""}`:""}
+   <button type="button" class="primary" id="preStart" style="width:100%;min-height:88px;font-size:1.25em" disabled>▶ ${esc(t("startNow"))}</button></div>`;
+  const checks=$$("#precheck input[type=checkbox]");
+  checks.forEach(c=>c.onchange=()=>{$("#preStart").disabled=!checks.every(x=>x.checked)});
+  $("#preStart").onclick=()=>{box.style.display="none";startAlight()};
+  box.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth"})}
+function beep(freq,dur){if(!S.alight.sound)return;try{
+  const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+  const ctx=beep.ctx||(beep.ctx=new Ctx());const o=ctx.createOscillator(),g=ctx.createGain();
+  o.frequency.value=freq||660;o.type="sine";g.gain.setValueAtTime(0.0001,ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.12,ctx.currentTime+0.05);
+  g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+(dur||0.5));
+  o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+(dur||0.5)+0.05)}catch(e){}}
+function alertUser(stage,target){const stopName=target?nameOf(target.name)||"":"";
+  if(stage==="prepare"){speak(t("speakPrepare")+" "+stopName+"。"+t("pleasePrepare")+"。"+t("tellDriver"));
+    Platform.haptics.vibrate([200,100,200]);beep(587,0.5)}
+  else if(stage==="soon"){speak(t("speakSoon")+" "+stopName+"。"+t("pleasePrepare")+"。"+t("tellDriver"));
+    Platform.haptics.vibrate([300,100,300,100,300]);beep(740,0.6)}
+  else if(stage==="now"){speak(t("speakNow")+" "+stopName);Platform.haptics.vibrate([500,150,500,150,800]);beep(880,0.9)}
+  else if(stage==="over"){speak(t("speakOver"));Platform.haptics.vibrate([400,200,400]);beep(440,0.7)}
+  else if(stage==="lost"){speak(t("gpsLost"));Platform.haptics.vibrate([300,100,300])}}
+function showStage(box,stage,stopName,distM,accuracy,manual){
+  const titles={prepare:t("stagePrepare"),soon:t("stageSoon"),now:t("stageNow"),over:t("stageOver"),wait:t("stageWait"),lost:t("gpsLost")};
+  box.style.display="block";
+  box.className=stage==="soon"?"stage-soon":stage==="now"?"stage-now":stage==="over"||stage==="lost"?"stage-over":"";
+  if(box.id==="manualStage"){box.style.cssText="border-radius:18px;padding:20px;text-align:center;border:4px solid var(--teal);background:#e0f0ec";
+    if(stage==="soon")box.style.background="var(--orangebg)";if(stage==="now"||stage==="over")box.style.background="#fdecea"}
+  box.innerHTML=`<div class="stage-title">${esc(titles[stage]||stage)}</div>
+   ${stopName?`<div class="stage-stop">${esc(stopName)}</div>`:""}
+   ${distM!=null?`<div class="stage-dist">${esc(t("distLeft"))} ${Math.round(distM)} ${esc(t("metres"))}</div>`:""}
+   ${accuracy!=null?`<p class="muted">${esc(t("accuracy"))} ${Math.round(accuracy)} ${esc(t("metres"))}</p>`:""}
+   ${stage==="prepare"||stage==="soon"?`<p style="font-size:1.15em"><strong>${esc(t("tellDriver"))}</strong></p>`:""}
+   ${stage==="lost"?`<p>${esc(t("gpsLostSub"))}</p>`:""}`;
+  announce((titles[stage]||stage)+" "+(stopName||""))}
+async function startAlight(){const target=S.alight.target;if(!target)return;
+  await ensureCoords(target);
+  $("#startAlightBtn").style.display="none";$("#stopRow").style.display="block";
+  const msg=$("#alightMsg");
+  if(!target.lat||!target.long){msg.innerHTML=`<div class="alert">${esc(t("manualIntro"))}</div>`;
+    $("#startAlightBtn").style.display="";$("#stopRow").style.display="none";return}
+  const wakeOk=await Platform.wakeLock.request();
+  msg.innerHTML=`<div class="${wakeOk?"good":"note"}">${esc(wakeOk?t("wakeLockOn"):t("wakeLockOff"))}</div>`;
+  alightRun={target,state:{minDist:Infinity,announced:{}},lastFix:Date.now(),stage:"wait",awayAt:null};
+  const onPos=pos=>{if(!alightRun)return;alightRun.lastFix=Date.now();
+    const d=haversine(pos.coords.latitude,pos.coords.longitude,target.lat,target.long);
+    const r=alightStage(d,S.alight.advance||800,alightRun.state);
+    alightRun.state=r.state;alightRun.stage=r.stage;alightRun.dist=d;
+    showStage($("#alightStage"),r.stage,nameOf(target.name)||"",d,pos.coords.accuracy);
+    if(r.fresh)alertUser(r.stage,target);
+    if(r.stage==="over"&&r.fresh&&busState.stops.length){
+      let best=null,bd=1e12;busState.stops.forEach(s=>{if(s.lat){const dd=haversine(pos.coords.latitude,pos.coords.longitude,s.lat,s.long);
+        if(dd<bd){bd=dd;best=s}}});
+      if(best)$("#alightMsg").innerHTML=`<div class="note">${esc(t("nearestStop"))}：${esc(nameOf(best.name)||"")}（${Math.round(bd)} ${esc(t("metres"))}）</div>`}};
+  const onErr=()=>{if(!alightRun)return;
+    showStage($("#alightStage"),"lost",nameOf(target.name)||"",alightRun.dist??null,null);
+    if(!alightRun.lostAnnounced){alertUser("lost",target);alightRun.lostAnnounced=true}};
+  alightRun.watchId=Platform.geo.watch(onPos,onErr);
+  alightRun.staleTimer=setInterval(()=>{if(alightRun&&Date.now()-alightRun.lastFix>30000)onErr()},5000);
+  speak(t("stageWait")+"。"+(nameOf(target.name)||""))}
+async function stopAlight(user){if(alightRun){Platform.geo.clear(alightRun.watchId);
+    clearInterval(alightRun.staleTimer);alightRun=null}
+  await Platform.wakeLock.release();Platform.speech.stop();
+  const s=$("#startAlightBtn");if(s)s.style.display="";
+  const r=$("#stopRow");if(r)r.style.display="none";
+  const st=$("#alightStage");if(st)st.style.display="none"}
+document.addEventListener("visibilitychange",async()=>{
+  if(!alightRun)return;
+  if(document.visibilityState==="hidden"){alightRun.awayAt=Date.now()}
+  else if(alightRun.awayAt){alightRun.awayAt=null;
+    const msg=$("#alightMsg");
+    if(msg)msg.innerHTML=`<div class="alert">⚠ ${esc(t("backFromAway"))}</div>`;
+    speak(t("backFromAway"));
+    await Platform.wakeLock.request(); /* re-request wake lock on return to foreground */
+    Platform.geo.once(pos=>{if(!alightRun)return;alightRun.lastFix=Date.now();
+      const d=haversine(pos.coords.latitude,pos.coords.longitude,alightRun.target.lat,alightRun.target.long);
+      const r=alightStage(d,S.alight.advance||800,alightRun.state);alightRun.state=r.state;alightRun.dist=d;
+      showStage($("#alightStage"),r.stage,nameOf(alightRun.target.name)||"",d,pos.coords.accuracy);
+      if(r.fresh)alertUser(r.stage,alightRun.target)},
+      ()=>{showStage($("#alightStage"),"lost",nameOf(alightRun.target.name)||"",null,null)})}});
+
+function aiKeys(){try{return JSON.parse(Platform.storage.get(LS_KEYS)||"[]")}catch(e){return[]}}
+function renderMore(){const el=$("#panel-more");const keys=aiKeys();
+  el.innerHTML=`<div class="card"><h2>${esc(t("moreTitle"))}</h2><h3>${esc(t("settings"))}</h3>
+  <div class="row"><button type="button" id="modeBtn2" aria-pressed="${S.mode==="advanced"}">${esc(S.mode==="advanced"?t("modeAdvanced"):t("modeGeneral"))}</button></div>
+  <label>${esc(t("fontSize"))}</label><div class="chips">
+   ${[["normal",t("fontNormal")],["xl",t("fontXL")],["xxl",t("fontXXL")]].map(([k,label])=>
+     `<button type="button" class="chip" data-font="${k}" aria-pressed="${S.font===k}">${esc(label)}</button>`).join("")}</div>
+  <div class="row"><button type="button" id="contrastBtn" aria-pressed="${!!S.contrast}">${esc(t("contrast"))}：${esc(S.contrast?t("on"):t("off"))}</button>
+  <button type="button" id="motionBtn" aria-pressed="${!!S.reduceMotion}">${esc(t("reduceMotion"))}：${esc(S.reduceMotion?t("on"):t("off"))}</button>
+  <button type="button" id="stopReadBtn">⏹ ${esc(t("stopRead"))}</button></div></div>
+  <div class="card"><h2>🤖 ${esc(t("aiTitle"))}</h2><p>${esc(t("aiIntro"))}</p>
+  <div class="tablewrap"><table><tr><th>${esc(t("provider"))}</th><th>${LANG==="en"?"Cost / privacy":"費用／私隱"}</th></tr>
+  <tr><td>Ollama / LM Studio（本地）</td><td>${LANG==="en"?"Free, fully on your computer, nothing uploaded. Needs a capable computer; models are several GB.":"免費，完全喺自己電腦運行，唔上傳。要效能較好嘅電腦；模型幾個 GB 起。"}</td></tr>
+  <tr><td>${LANG==="en"?"Cloud free tiers":"雲端免費額度"}</td><td>${LANG==="en"?"Free quota, no card first where offered. Data leaves your device — never send trip/health/location data.":"免費額度，唔綁卡優先。資料會離開裝置——唔好送行程／健康／位置資料。"}</td></tr>
+  <tr><td>${LANG==="en"?"Cloud paid":"雲端付費"}</td><td>${LANG==="en"?"Paid, at your own cost. Quota exhaustion falls back to on-device features, no upgrade nagging.":"付費，費用自付。額度用完降級本機功能，唔彈付費升級。"}</td></tr></table></div>
+  ${[0,1,2,3,4].map(i=>`<details ${keys[i]?"":""}><summary>${esc(t("aiSlot"))} ${i+1}${keys[i]?" ✓":""}</summary>
+    <label>${esc(t("provider"))}</label>
+    <select id="aiProv${i}">${["Ollama（本地）","LM Studio（本地）","OpenAI","Google Gemini","Anthropic Claude","其他／Other"].map(p=>
+      `<option ${keys[i]&&keys[i].provider===p?"selected":""}>${esc(p)}</option>`).join("")}</select>
+    <label>${esc(t("apiKey"))}</label>
+    <input id="aiKey${i}" type="password" autocomplete="off" placeholder="${keys[i]?"••••••••":""}">
+    <div class="row" style="margin-top:10px"><button type="button" class="primary" data-savekey="${i}">${esc(t("saveKey"))}</button>
+    <button type="button" data-delkey="${i}">${esc(t("deleteKey"))}</button></div></details>`).join("")}
+  <h3>${esc(t("localRule"))}</h3>
+  <div class="row"><input id="ruleQ" placeholder="${esc(t("localRulePh"))}">
+  <button type="button" class="primary narrow" id="ruleAsk">${esc(t("ask"))}</button></div>
+  <div id="ruleAns" role="status" style="margin-top:12px"></div></div>
+  <div class="card"><h2>${esc(t("dataTitle"))}</h2>
+  <div class="row"><button type="button" id="exportBtn">⬇ ${esc(t("exportData"))}</button>
+  <label class="btn" style="cursor:pointer">⬆ ${esc(t("importData"))}<input type="file" id="importFile" accept="application/json" class="sr"></label></div>
+  <div class="row" style="margin-top:14px"><button type="button" class="danger" id="clearBtn">${esc(t("clearAll"))}</button></div>
+  <div id="clearConfirm" style="display:none;margin-top:12px"><p><strong>${esc(t("confirmClear"))}</strong></p>
+  <div class="row"><button type="button" class="danger narrow" id="clearYes">${esc(t("clearAll"))}</button>
+  <button type="button" class="narrow" id="clearNo">${esc(t("cancel"))}</button></div></div></div>
+  <div class="card"><h2>${esc(t("updateTitle"))}</h2>
+  <p class="muted">v${APP_VERSION}</p>
+  <button type="button" id="checkUpdateBtn">${esc(t("checkUpdate"))}</button>
+  <p id="updateMsg" role="status"></p></div>
+  <div class="card"><h2>${esc(t("aboutTitle"))}</h2><p>${esc(t("nameCandidates"))}</p>
+  <p>${esc(t("platformNote"))}</p><p class="muted">${esc(t("noAds"))} · ${esc(t("footerNote"))}</p></div>`;
+  $("#modeBtn2").onclick=()=>{S.mode=S.mode==="advanced"?"general":"advanced";save();renderAll()};
+  $$("[data-font]",el).forEach(b=>b.onclick=()=>{S.font=b.dataset.font;save();applySettings();renderMore()});
+  $("#contrastBtn").onclick=()=>{S.contrast=!S.contrast;save();applySettings();renderMore()};
+  $("#motionBtn").onclick=()=>{S.reduceMotion=!S.reduceMotion;save();applySettings();renderMore()};
+  $("#stopReadBtn").onclick=()=>Platform.speech.stop();
+  $$("[data-savekey]",el).forEach(b=>b.onclick=()=>{const i=+b.dataset.savekey;
+    const arr=aiKeys();const val=$("#aiKey"+i).value.trim();
+    arr[i]={provider:$("#aiProv"+i).value,key:val||(arr[i]&&arr[i].key)||""};
+    Platform.storage.set(LS_KEYS,JSON.stringify(arr));renderMore();announce(t("saved"))});
+  $$("[data-delkey]",el).forEach(b=>b.onclick=()=>{const arr=aiKeys();arr[+b.dataset.delkey]=null;
+    Platform.storage.set(LS_KEYS,JSON.stringify(arr));renderMore();announce(t("deleted"))});
+  $("#ruleAsk").onclick=()=>{const q=$("#ruleQ").value;const ans=localRuleAnswer(q);
+    $("#ruleAns").innerHTML=`<div class="good">${esc(ans.text)} ${ans.tab?`<button type="button" class="small" id="ruleGo">${esc(t("tab_"+ans.tab))}</button>`:""}</div>`;
+    const go=$("#ruleGo");if(go)go.onclick=()=>showTab(ans.tab);speak(ans.text)};
+  $("#exportBtn").onclick=()=>{const data=Object.assign({},S);delete data.update;
+    download("accessmate-backup.json",JSON.stringify({app:"accessmate-hk",version:APP_VERSION,data},null,2),"application/json")};
+  $("#importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
+    f.text().then(txt=>{try{const j=JSON.parse(txt);const d=j.data||j;
+      S=Object.assign(defaultState(),d);LANG=S.lang||LANG;save();renderAll();announce(t("saved"))}
+      catch(err){announce(t("loadFail"))}})};
+  $("#clearBtn").onclick=()=>{$("#clearConfirm").style.display="block"};
+  $("#clearNo").onclick=()=>{$("#clearConfirm").style.display="none"};
+  $("#clearYes").onclick=()=>{Platform.storage.remove(LS_KEY);Platform.storage.remove(LS_KEYS);
+    S=defaultState();save();renderAll();announce(t("deleted"))};
+  $("#checkUpdateBtn").onclick=async()=>{const r=await checkUpdate(true);
+    $("#updateMsg").textContent=r?t("updateAvailable")+" v"+r:t("upToDate")}}
+function localRuleAnswer(q){const s=String(q||"");
+  if(/廁所|厕所|toilet|洗手間|洗手间/i.test(s))return{tab:"places",text:t("placesIntro")};
+  if(/復康|复康|易達|易达|預約|预约|rehabus|book/i.test(s))return{tab:"booking",text:t("bookingIntro")};
+  if(/落車|下车|alight/i.test(s))return{tab:"alight",text:t("alightLimits")};
+  if(/巴士|到站|bus|eta/i.test(s))return{tab:"bus",text:t("wheelchairNote")};
+  if(/港鐵|港铁|升降機|升降机|mtr|lift/i.test(s))return{tab:"mtr",text:t("mtrIntro")};
+  if(/緊急|紧急|999|emergency/i.test(s))return{tab:"emergency",text:t("emergency999")+" · "+t("carerHotline")};
+  return{tab:"route",text:t("routeIntro")}}
+/* Gentle update prompt: check at most daily, offline silent, update / snooze 7d / skip */
+async function checkUpdate(manual){try{
+    const now=Date.now();
+    if(!manual&&now-(S.update.lastCheck||0)<864e5)return null;
+    if(!manual&&now<(S.update.snoozeUntil||0))return null;
+    const d=await fetchJSON("version.json?t="+now,8000);
+    S.update.lastCheck=now;save();
+    if(d&&d.version&&versionNewer(d.version,APP_VERSION)&&d.version!==S.update.skipVersion){
+      showUpdateBar(d);return d.version}
+    return null}catch(e){return null}}
+function showUpdateBar(d){const bar=$("#updateBar");
+  const note=d.notes&&(d.notes[LANG]||d.notes["zh-Hant"])||"";
+  $("#updateText").textContent=t("updateAvailable")+" v"+d.version+(note?" — "+note:"");
+  $("#updateNow").textContent=t("updateNow");$("#updateLater").textContent=t("updateLater");
+  $("#updateSkip").textContent=t("updateSkip");bar.classList.add("show");
+  $("#updateNow").onclick=()=>{if(d.url)window.open(d.url,"_blank","noopener");location.reload()};
+  $("#updateLater").onclick=()=>{S.update.snoozeUntil=Date.now()+7*864e5;save();bar.classList.remove("show")};
+  $("#updateSkip").onclick=()=>{S.update.skipVersion=d.version;save();bar.classList.remove("show")}}
+function renderAll(){applySettings();renderTabs();renderHome();renderRoute();renderBus();
+  renderAlight();renderMtr();renderPlaces();renderBooking();renderChecklist();renderEmergency();renderMore();
+  showTab(currentTab)}
+/* In-page autotest (used by tests/browser_test.py) */
+function runAutotest(){const results=[];const ok=(c,n)=>results.push([!!c,n]);
+  ok(Math.abs(haversine(22.3,114.17,22.3,114.17))<1,"haversine zero");
+  const d1=haversine(22.3193,114.1694,22.2819,114.1588);ok(d1>4000&&d1<4500,"haversine TST-Central "+Math.round(d1));
+  ok(etaMinutes(new Date(Date.now()+5*60000).toISOString())===5,"etaMinutes");
+  ok(classifyEta([{eta:null,rmk:""}]).kind==="nodata","classify nodata");
+  ok(classifyEta([{eta:null,rmk:"服務暫停"}]).kind==="suspended","classify suspended");
+  ok(classifyEta([{eta:new Date(Date.now()+3*60000).toISOString(),rmk:""}]).list[0].min===3,"classify ok");
+  ok(bookingRemindDate("2026-12-25T10:00",7).getDate()===18,"booking remind date");
+  ok(makeICS([{start:"2026-12-20T10:00:00Z",title:"a;b"}]).includes("a\\;b"),"ics escape");
+  /* simulated GPS sequence: 1000 -> 700 -> 250 -> 60 -> 600 (overshoot) */
+  let st={minDist:Infinity,announced:{}};const seq=[];
+  [1000,700,250,60,600].forEach(dist=>{const r=alightStage(dist,800,st);st=r.state;seq.push(r.stage+(r.fresh?"*":""))});
+  ok(seq.join(",")==="wait,prepare*,soon*,now*,over*","gps sequence "+seq.join(","));
+  ok(manualStage(2)==="prepare"&&manualStage(1)==="soon"&&manualStage(0)==="now","manual stages");
+  ok(versionNewer("1.0.1","1.0.0")&&!versionNewer("1.0.0","1.0.0"),"version compare");
+  const langs=Object.keys(I18N);const base=Object.keys(I18N["zh-Hant"]).sort().join(",");
+  ok(langs.every(l=>Object.keys(I18N[l]).sort().join(",")===base),"i18n key parity");
+  ok(MTR.stations.length>=97&&Object.keys(MTR.cats).length===36,"mtr data embedded");
+  ok(document.documentElement.scrollWidth<=window.innerWidth+1,"no horizontal overflow "+document.documentElement.scrollWidth+"/"+window.innerWidth);
+  ok(fareMatch([["甲站","乙站",6.7,"2026-01-01",""],["乙站","甲站",7.8,"2026-01-01",""]],"甲站","乙站").fare===6.7,"fareMatch direction");
+  ok(fareMatch([["甲站","乙站",6.7,"2026-01-01",""],["丙站","丁站",7.8,"2026-01-01",""]],"戊站","己站")===null,"fareMatch no guess");
+  ok(routeMapHtml([{seq:1,name:{tc:"甲"},lat:22.3,long:114.1},{seq:2,name:{tc:"乙"},lat:22.4,long:114.2}],0,null).includes("<svg"),"route schematic svg");
+  ok(typeof Platform.wakeLock.request==="function"&&typeof Platform.haptics.vibrate==="function","platform adapter");
+  /* visibilitychange simulation: alert running, hide then show -> warning shown */
+  alightRun={target:{name:{tc:"測試站"},lat:22.3,long:114.17},state:{minDist:Infinity,announced:{}},
+    lastFix:Date.now(),stage:"wait",awayAt:null,watchId:null,staleTimer:null};
+  Object.defineProperty(document,"visibilityState",{value:"hidden",configurable:true});
+  document.dispatchEvent(new Event("visibilitychange"));
+  Object.defineProperty(document,"visibilityState",{value:"visible",configurable:true});
+  document.dispatchEvent(new Event("visibilitychange"));
+  ok($("#alightMsg")&&$("#alightMsg").textContent.length>0,"visibility return warning");
+  alightRun=null;
+  const passed=results.filter(r=>r[0]).length;
+  const div=document.createElement("div");div.id="autotestResult";
+  div.textContent="AUTOTEST "+passed+"/"+results.length+" :: "+
+    results.map(r=>(r[0]?"ok:":"FAIL:")+r[1]).join(" | ");
+  document.body.appendChild(div)}
+document.addEventListener("DOMContentLoaded",()=>{
+  $$("[data-lang]").forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;save();renderAll()});
+  $("#verLabel").textContent=APP_VERSION;
+  const params=new URLSearchParams(location.search);
+  if(params.get("demo")==="1"&&!S.demo)loadDemo();
+  renderAll();
+  if(params.get("route")){showTab("bus");const inp=$("#busRoute");
+    if(inp){inp.value=params.get("route").toUpperCase();
+      searchRoute().then(()=>{const b=$("#busDirs [data-dir]");if(b)b.click()}).catch(()=>{})}}
+  if("serviceWorker" in navigator&&location.protocol.startsWith("http"))
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  setTimeout(()=>checkUpdate(false),3000);
+  if(params.get("autotest")==="1")setTimeout(runAutotest,300);
+});
+window.__AM={haversine,etaMinutes,classifyEta,bookingRemindDate,makeICS,alightStage,manualStage,versionNewer,normName,fareMatch,routeMapHtml,I18N,MTR,Platform};
+
+</script>
+</body>
+</html>

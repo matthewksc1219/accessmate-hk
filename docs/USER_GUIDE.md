@@ -1,0 +1,111 @@
+# 用戶指南 User Guide — 暢行伴 AccessMate HK
+
+## 繁體中文
+
+### 第一次用
+1. 開程式，主頁揀最需要嗰樣，唔使一次過學晒。
+2. 右上角揀語言（繁／简／EN）；主頁可切換一般模式（特大字）／進階模式。
+3. 加入主畫面：iPhone Safari 撳「分享」→「加入主畫面」；Android Chrome 撳選單→「安裝應用程式」。
+   安裝後全螢幕開啟較穩定，但背景／鎖屏限制唔會消失。
+
+### 巴士到站
+「巴士到站」揀營辦商→入路線號碼→揀方向→撳沿途車站，睇下三班分鐘同時刻。
+撳 ☆ 收藏，之後主頁一撳就睇到。記住：官方數據冇標示輪椅位，上車前向司機確認斜板。
+
+### 提示落車（WebApp 最佳用法）
+1. 先喺「巴士到站」揀好落車站，撳「設為落車站」。
+2. 上車坐定，開「提示落車」，跟開始前檢查：定位權限、音量／耳機、唔好鎖屏、電量。
+3. 撳「開始提示落車」，**保持畫面開住、程式喺前景**；放衫袋前先確認畫面開住，
+   最好戴耳機聽語音。程式會申請保持畫面唔熄（Wake Lock，視裝置支援）。
+4. 預備（預設 800 米）會提你通知司機需要斜板；就快到（300 米）、而家落車（100 米）再提示。
+5. 如果切走程式或鎖屏，返嚟程式會警告可能錯過提示並即時重算距離——唔好靠背景提示。
+6. 定位中斷（隧道／室內）會即刻出警告畫面同語音，請望車外／問司機。
+7. 無 GPS 或搭港鐵：用手動倒數，逐站撳「到咗下一站」。
+限制老實講：呢個係 WebApp，唔係原生 App；背景／鎖屏提示可能中斷，GPS 會漂移，
+提示係輔助唔保證，唔好瞓過站靠晒佢。
+
+### 預約提醒
+「預約提醒」揀服務、入用車日期時間，程式計應該幾時打去預約，可匯出日曆。
+程式唔代預約；打電話前準備日期、地址、輪椅闊度重量、陪同人數。
+
+### 緊急
+「緊急聯絡」999 大掣、照顧者專線 182183、家人一鍵撥號；緊急卡自己填、只存裝置、可列印。
+
+## 简体中文
+
+### 第一次用
+1. 开程式，主页选最需要的那样，不用一次学完。
+2. 右上角选语言（繁／简／EN）；主页可切换一般模式（特大字）／进阶模式。
+3. 加入主画面：iPhone Safari 按「分享」→「加入主画面」；Android Chrome 按选单→「安装应用程式」。
+   安装后全画面开启较稳定，但背景／锁屏限制不会消失。
+
+### 巴士到站
+「巴士到站」选营办商→入路线号码→选方向→按沿途车站，看下三班分钟与时刻。
+按 ☆ 收藏，之后主页一按就看到。官方数据没有标示轮椅位，上车前向司机确认斜板。
+
+### 提示下车（WebApp 最佳用法）
+1. 先在「巴士到站」选好下车站，按「设为下车站」。
+2. 上车坐定，开「提示下车」，跟开始前检查：定位权限、音量／耳机、不要锁屏、电量。
+3. 按「开始提示下车」，**保持画面开着、程式在前景**；放口袋前先确认画面开着，最好戴耳机。
+4. 预备（预设 800 米）会提你通知司机需要斜板；快到（300 米）、现在下车（100 米）再提示。
+5. 切走程式或锁屏，回来会警告可能错过提示并即时重算——不要靠背景提示。
+6. 定位中断会即刻警告，请望车外／问司机。无 GPS 或搭港铁用手动倒数。
+限制：这是 WebApp，不是原生 App；背景／锁屏提示可能中断，GPS 会漂移，提示是辅助不保证。
+
+### 预约提醒／紧急
+「预约提醒」选服务、入用车日期，程式计何时打去预约，可汇出日历；不代预约。
+「紧急联络」999 大按钮、照顾者专线 182183、家人一键拨号、紧急卡列印。
+
+## English
+
+### First use
+1. Open the app and pick the one thing you need on the home screen.
+2. Choose language (繁／简／EN) top-right; switch simple/advanced mode on Home.
+3. Add to Home Screen: iPhone Safari Share → Add to Home Screen; Android Chrome
+   menu → Install app. Full-screen use is steadier, but background/lock limits remain.
+
+### Bus arrivals
+Bus ETA → operator → route number → direction → tap your stop for the next 3
+arrivals. Tap ☆ to favourite for one-tap checks on Home. Official data does not
+mark wheelchair spaces — confirm the ramp with the driver before boarding.
+
+### Alighting alert (best WebApp practice)
+1. Set your alighting stop in Bus ETA first.
+2. After boarding, open Alight alert and complete the pre-start checklist:
+   location permission, volume/earphones, no screen lock, battery.
+3. Tap Start and **keep the screen on with the app in front**; confirm the screen
+   is on before pocketing, earphones recommended. Wake Lock is requested where supported.
+4. Prepare (default 800 m — tell the driver about the ramp), soon (300 m),
+   alight now (100 m).
+5. If you leave the app or lock the screen, returning shows a missed-alert warning
+   and recalculates distance — do not rely on background alerts.
+6. Location loss warns immediately on screen and by voice; look outside / ask the
+   driver. No GPS or MTR: use manual stop countdown.
+Honest limits: this is a WebApp, not a native app; background/lock alerts may
+stop, GPS drifts, and alerts are an aid, not a guarantee.
+
+### Booking reminders / Emergency
+Booking reminders computes when to phone and exports ICS; it does not book for you.
+Emergency: big 999 button, Carer Hotline 182183, one-tap family calls, printable card.
+
+## v1.1.0 巴士時間軸／車資／圖示（繁）
+揀路線方向後，全線車站逐站列：撳「上車」睇下三班到站，撳「落車」直接設定提示落車，
+「更多」入面有收藏同外部地圖。全程車資嚟自運輸署開放數據快照，分段收費以營辦商為準。
+路線示意圖用官方站座標喺裝置畫，唔載入第三方地圖。雙輪椅泊位、車廂載客量、
+太陽能／電動巴士圖示，官方開放數據冇呢啲欄位，程式會講明並連去九巴 APP1933 確認，唔會估。
+主頁可睇天文台天氣同附近路線大行列表。
+
+## v1.1.0 巴士时间轴／车资／图示（简）
+选路线方向后，全线车站逐站列：按「上车」看下三班到站，按「下车」直接设定提示下车，
+「更多」内有收藏与外部地图。全程车资来自运输署开放数据快照，分段收费以营办商为准。
+路线示意图用官方站坐标在装置绘制，不载入第三方地图。双轮椅泊位、车厢载客量、
+太阳能／电动巴士图示，官方开放数据没有这些栏位，程式会说明并连去九巴 APP1933 确认，不会估。
+主页可看天文台天气与附近路线大行列表。
+
+## v1.1.0 Bus timeline / fares / icons (EN)
+After choosing a route direction, all stops are listed as a timeline: tap Board for the next
+three arrivals, tap Alight to set the alighting alert; More holds favourite and external map.
+Full fare comes from a Transport Department open-data snapshot; sectional fares per operator.
+The route schematic is drawn on-device from official stop coordinates, no third-party map tiles.
+Double wheelchair bay, carriage loading and solar/electric icons are not in official open ETA data;
+the app says so and links to KMB APP1933 instead of guessing. Home shows HKO weather and nearby routes.
