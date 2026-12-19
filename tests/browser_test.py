@@ -18,9 +18,9 @@ if not CHROME:
 checks = []
 def ok(cond, name):
     checks.append((bool(cond), name)); print(("  ok - " if cond else "  FAIL - ") + name)
-def run_chrome(args, timeout=90):
+def run_chrome(args, timeout=90, budget=8000):
     return subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-sandbox",
-                           "--hide-scrollbars", "--virtual-time-budget=8000"] + args,
+                           "--hide-scrollbars", f"--virtual-time-budget={budget}"] + args,
                           capture_output=True, text=True, timeout=timeout)
 res = run_chrome(["--dump-dom", "--window-size=390,844", URL + "&autotest=1"])
 dom = res.stdout
@@ -42,6 +42,20 @@ pdf = SHOTS / "print-preview.pdf"
 run_chrome([f"--print-to-pdf={pdf}", "--no-pdf-header-footer", URL])
 ok(pdf.exists() and pdf.stat().st_size > 3000,
    f"print PDF generated ({pdf.stat().st_size if pdf.exists() else 0} bytes)")
+# route detail map screenshot (real tiles if network allows, schematic fallback otherwise)
+map_url = (ROOT / "index.html").as_uri() + "?route=70K&board=16"
+res_map = run_chrome(["--dump-dom", "--window-size=390,844", map_url], timeout=180, budget=45000)
+ok("mapSlot" in res_map.stdout and ("routeMap" in res_map.stdout or "示意圖" in res_map.stdout),
+   "route detail map or fallback rendered")
+ok("OpenStreetMap contributors" in res_map.stdout or "示意圖" in res_map.stdout,
+   "OSM attribution or fallback label present")
+ok("tile.openstreetmap.org" in res_map.stdout or "示意圖" in res_map.stdout,
+   "OSM tile imgs requested or honest fallback")
+out = SHOTS / "mobile-map.png"
+run_chrome(["--window-size=390,844", f"--screenshot={out}", map_url], timeout=180, budget=45000)
+ok(out.exists() and out.stat().st_size > 5000,
+   f"mobile-map screenshot captured ({out.stat().st_size if out.exists() else 0} bytes)")
+
 failed = [n for c, n in checks if not c]
 print(f"\n{len(checks)-len(failed)}/{len(checks)} browser checks passed")
 sys.exit(1 if failed else 0)

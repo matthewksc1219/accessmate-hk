@@ -1,1 +1,10 @@
-{"version": "1.1.0", "released": "2026-12-19", "url": "https://github.com/matthewksc1219/accessmate-hk", "notes": {"zh-Hant": "v1.1.0：巴士路線時間軸（上車／落車大掣）、運輸署全程車資、路線示意圖、附近路線大行列表、天文台天氣；雙輪椅泊位官方開放數據冇欄位，誠實標示加 APP1933 連結。名稱定為暢行伴 AccessMate HK。", "zh-Hans": "v1.1.0：巴士路线时间轴（上车／下车大按钮）、运输署全程车资、路线示意图、附近路线大行列表、天文台天气；双轮椅泊位官方开放数据没有栏位，诚实标示加 APP1933 链接。名称定为畅行伴 AccessMate HK。", "en": "v1.1.0: bus route timeline with Board/Alight buttons, TD full fares, route schematic, nearby-route big rows, HKO weather; double wheelchair bay data is not in official open ETA, honestly labelled with APP1933 link. Name decided: AccessMate HK."}}
+{
+ "version": "1.2.0",
+ "released": "2026-12-19",
+ "url": "https://github.com/matthewksc1219/accessmate-hk",
+ "notes": {
+  "zh-Hant": "v1.2.0：路線詳情真街道地圖（OpenStreetMap 瓦片，© OpenStreetMap contributors），選中站圖釘標籤、沿途站、附近車站、定位藍點、縮放／鎖定／全屏大掣；離線或瓦片失敗退回本機示意圖＋時間軸；瓦片可關閉，快取設上限。WebApp 限制寫清。",
+  "zh-Hans": "v1.2.0：路线详情真街道地图（OpenStreetMap 瓦片，© OpenStreetMap contributors），选中站图钉标签、沿途站、附近车站、定位蓝点、缩放／锁定／全屏大按钮；离线或瓦片失败退回本机示意图＋时间轴；瓦片可关闭，缓存设上限。WebApp 限制写清。",
+  "en": "v1.2.0: real street map on route detail (OpenStreetMap tiles, © OpenStreetMap contributors), selected-stop pin label, route stops, nearby stops, location dot, zoom/lock/fullscreen big buttons; offline or tile failure falls back to on-device schematic + timeline; tiles can be turned off, cache bounded. WebApp limits documented."
+ }
+}

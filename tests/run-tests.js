@@ -20,10 +20,12 @@ function extractFn(src, name) {
 const sandbox = {};
 vm.createContext(sandbox);
 ["haversine","etaMinutes","classifyEta","bookingRemindDate","icsEscape","makeICS",
- "alightStage","manualStage","versionNewer","normName","fareMatch"].forEach(n =>
+ "alightStage","manualStage","versionNewer","normName","fareMatch",
+ "lonToWorldX","latToWorldY","worldXToLon","worldYToLat","tileUrl","fitZoom","bearingDeg"].forEach(n =>
   vm.runInContext(extractFn(html, n), sandbox));
 const { haversine, etaMinutes, classifyEta, bookingRemindDate, makeICS,
-        alightStage, manualStage, versionNewer, fareMatch } = sandbox;
+        alightStage, manualStage, versionNewer, fareMatch,
+        lonToWorldX, latToWorldY, worldXToLon, worldYToLat, tileUrl, fitZoom, bearingDeg } = sandbox;
 
 /* distance */
 ok(haversine(22.3, 114.17, 22.3, 114.17) === 0, "haversine zero");
@@ -66,7 +68,20 @@ const fares=JSON.parse(fs.readFileSync(path.join(ROOT,"data/fares.json"),"utf8")
 ok(fares.snapshot==="2026-12-19"&&fares.routes["KMB|70K"]&&fares.routes["KMB|70K"][0][2]===5.6,"TD fare snapshot 70K full fare");
 ok(Object.keys(fares.routes).length>1500,"TD fare snapshot coverage "+Object.keys(fares.routes).length+" route keys");
 ok(html.includes("雙輪椅泊位")&&html.includes("APP1933")&&html.includes("唔會估邊班有雙輪椅位"),"double wheelchair bay gap honestly labelled");
-ok(!/openstreetmap|tile\.google|maps\.googleapis/i.test(html),"no third-party map tiles / tracking");
+ok(!/tile\.google|maps\.googleapis|leaflet/i.test(html),"no Google tiles / no Leaflet CDN");
+ok(html.includes("tile.openstreetmap.org/{")||html.includes('tile.openstreetmap.org/"+z'),"OSM tile URL per policy");
+ok(html.includes("©")&&html.includes("OpenStreetMap contributors")&&html.includes("openstreetmap.org/copyright"),"OSM attribution + licence link");
+ok(html.includes("mapTilesToggle")&&html.includes("mapLocked")&&html.includes("離線地圖未載入"),"tiles toggle + lock + offline label");
+ok(html.includes("createRouteMap")&&html.includes("data-pin")&&html.includes("map-label"),"real map pins + selected label");
+ok(Math.abs(worldXToLon(lonToWorldX(114.17,16),16)-114.17)<1e-9,"mercator lon roundtrip");
+ok(Math.abs(worldYToLat(latToWorldY(22.3,16),16)-22.3)<1e-9,"mercator lat roundtrip");
+ok(tileUrl(16,53555,28612)==="https://tile.openstreetmap.org/16/53555/28612.png","tileUrl exact policy URL");
+ok(tileUrl(2,0,9)===null&&tileUrl(2,-1,1).includes("/2/3/1.png"),"tileUrl bounds/wrap");
+ok(fitZoom([{lat:22.49,long:114.13},{lat:22.51,long:114.15}],390,380)>=13,"fitZoom close route");
+ok(Math.abs(bearingDeg(22.3,114.17,22.4,114.17))<1,"bearing north ~0");
+const sw=fs.readFileSync(path.join(ROOT,"sw.js"),"utf8");
+ok(sw.includes("TILE_LIMIT = 150")&&sw.includes("tile.openstreetmap.org"),"SW bounded tile cache");
+ok(!/prefetch/i.test(sw.replace(/no[^\n]*prefetch[^\n]*/gi,"")),"SW no tile prefetch/bulk");
 ok(html.includes("timeline")&&html.includes("data-board")&&html.includes("data-alightstop"),"route timeline board/alight buttons");
 /* i18n parity */
 const i18nSrc = html.slice(html.indexOf("const I18N="), html.indexOf("let LANG="));
@@ -106,7 +121,7 @@ ok(!/silent.*audio|無聲音樂.*繞過/.test(html) || html.includes("No silent-
  "assets/icon.svg","README.md","產品比較.md","測試報告.md","data/fares.json"].forEach(f =>
   ok(fs.existsSync(path.join(ROOT, f)), "exists " + f));
 const ver = JSON.parse(fs.readFileSync(path.join(ROOT, "version.json"), "utf8"));
-ok(ver.version === "1.1.0" && ver.notes["zh-Hant"] && ver.notes["zh-Hans"] && ver.notes.en,
+ok(ver.version === "1.2.0" && ver.notes["zh-Hant"] && ver.notes["zh-Hans"] && ver.notes.en,
    "version.json trilingual notes");
 console.log(`\n${pass}/${pass + fail} tests passed`);
 process.exit(fail ? 1 : 0);

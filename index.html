@@ -95,7 +95,30 @@ footer{max-width:1080px;margin:0 auto;padding:20px 14px 60px;color:var(--muted)}
 .tl-main{flex:1;min-width:0}.tl-main strong{font-size:1.18em;overflow-wrap:anywhere}
 .tl-row details{margin:8px 0 0}
 .route-map{width:100%;height:auto;background:#eef6f2;border:2px solid var(--line);border-radius:14px}
-@media(max-width:640px){.timeline:before{left:88px}.tl-actions{width:76px;flex-basis:76px}.route-no{min-width:2.6em;font-size:1.45em}}{.brand p{display:none}.brand h1{font-size:1.15em}.toprow img{width:44px;height:44px}main{padding:14px 10px 110px}.card{padding:16px}.eta-min{font-size:2.1em}}
+@media(max-width:640px){.timeline:before{left:88px}.tl-actions{width:76px;flex-basis:76px}.route-no{min-width:2.6em;font-size:1.45em}.brand p{display:none}.brand h1{font-size:1.15em}.toprow img{width:44px;height:44px}main{padding:14px 10px 110px}.card{padding:16px}.eta-min{font-size:2.1em}}
+
+.map-wrap{position:relative;height:clamp(330px,44vh,520px);border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#e8f0e9;touch-action:none;outline-offset:2px}
+.map-wrap.locked{touch-action:pan-y}
+.map-wrap:fullscreen{height:100%;border-radius:0}
+.map-tiles,.map-overlay{position:absolute;inset:0;overflow:hidden}
+.map-tiles img{position:absolute;width:256px;height:256px;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.map-overlay{pointer-events:none}
+.map-overlay svg{position:absolute;inset:0;width:100%;height:100%}
+.map-pin{position:absolute;transform:translate(-50%,-100%);min-width:34px;min-height:34px;padding:2px 6px;border-radius:999px 999px 999px 4px;background:#fff;border:3px solid var(--teal);color:var(--teal);font-size:.72em;font-weight:900;line-height:1.15;pointer-events:auto;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:3}
+.map-pin.selected{background:var(--orange);border-color:#7a3500;color:#fff;min-width:52px;min-height:52px;font-size:1em;z-index:5}
+.map-pin.nearby-stop{background:#eef3f1;border-color:#5b726c;color:#33473f;min-width:30px;min-height:30px;font-size:.66em;z-index:2}
+.map-label{position:absolute;transform:translate(-50%,calc(-100% - 58px));background:#fff;color:#17302c;border:2px solid var(--teal);border-radius:12px;padding:8px 12px;font-weight:900;white-space:nowrap;max-width:88%;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:6;pointer-events:none}
+.map-label:after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:translateX(-50%) rotate(45deg)}
+.map-mydot{position:absolute;width:24px;height:24px;border-radius:50%;background:#005fcc;border:4px solid #fff;box-shadow:0 0 0 3px #005fcc,0 2px 8px rgba(0,0,0,.35);transform:translate(-50%,-50%);z-index:4;pointer-events:none}
+.map-controls{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px;z-index:8}
+.map-controls button{width:56px;height:56px;min-height:56px;padding:4px;border-radius:50%;font-size:1.15em;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.map-attrib{position:absolute;right:0;bottom:0;z-index:8;background:rgba(255,255,255,.88);color:#222;font-size:.68em;padding:2px 8px;border-radius:8px 0 0 0}
+.map-attrib a{color:#07544c}
+.map-status{position:absolute;left:10px;top:10px;z-index:8;background:rgba(255,255,255,.92);border:2px solid var(--orange);color:#7a3500;border-radius:12px;padding:6px 12px;font-weight:700;max-width:70%}
+.map-toggle{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.map-toggle label{display:flex;gap:10px;align-items:center;margin:0;min-height:56px}
+.map-toggle input[type=checkbox]{width:34px;height:34px;min-height:34px;accent-color:var(--teal)}
+body.contrast .map-pin{border-color:#000}body.contrast .map-pin.selected{background:#000;color:#fff;border-color:#000}
 @media print{header.top,nav.tabs,.updatebar,.no-print{display:none!important}main{padding:0}section.panel{display:none!important}section.panel.printing{display:block!important}.print-only{display:block}.card{box-shadow:none;border:1px solid #999}}
 </style>
 </head>
@@ -127,14 +150,14 @@ footer{max-width:1080px;margin:0 auto;padding:20px 14px 60px;color:var(--muted)}
 <section class="panel" id="panel-more"></section>
 </main>
 <footer><p data-i18n="footerNote">本程式係輔助工具，唔保證路線／設施／班次即時可用。出行前請向營辦商確認。緊急致電 999。</p>
-<p class="small">暢行伴 AccessMate HK v<span id="verLabel">1.1.0</span> · <span data-i18n="noAds">永不賣廣告、無追蹤</span></p></footer>
+<p class="small">暢行伴 AccessMate HK v<span id="verLabel">1.2.0</span> · <span data-i18n="noAds">永不賣廣告、無追蹤</span></p></footer>
 <div class="updatebar" id="updateBar" role="alertdialog" aria-labelledby="updateText">
  <p id="updateText" style="margin:0 0 12px"></p>
  <div class="row"><button type="button" id="updateNow" class="primary"></button><button type="button" id="updateLater"></button><button type="button" id="updateSkip"></button></div>
 </div>
 <script>
 "use strict";
-const APP_VERSION="1.1.0";
+const APP_VERSION="1.2.0";
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 </script>
@@ -146,7 +169,7 @@ modeGeneral:"一般模式（大字大掣）",modeAdvanced:"進階模式（功能
 homeTitle:"今日出行，一步一步嚟",homeSub:"揀一樣最需要嘅，唔使一次過睇晒全部。",homeBus:"巴士幾時到",homeBusSub:"常用站一撳睇到站",homeAlight:"提示我落車",homeAlightSub:"就快到站會大字＋語音提示",homeCheck:"出行清單",homeCheckSub:"出發前逐項勾",homeMtr:"港鐵升降機／廁所",homeMtrSub:"逐站查無障礙設施",homeBook:"復康巴士預約提醒",homeBookSub:"幾時要打去預約",homeEmergency:"緊急聯絡",homeEmergencySub:"999 同家人一鍵撥號",favEtaTitle:"常用站到站",noFavEta:"未有常用站。去「巴士到站」搜尋車站，撳星收藏，之後喺呢度一撳就睇到。",hkDistrict:"港里知服務站",hkDistrictSub:"分區生活資訊（獨立程式，互相配合）",openLink:"開啟",
 routeTitle:"輪椅友善路線逐段核查",routeIntro:"呢度唔會扮有全港無階梯導航引擎。輸入起點同目的地，程式幫你逐段核查：街口→站口升降機→大堂→月台→落車站→目的地入口，每段確認咗先出發。",origin:"起點",destination:"目的地",originPh:"例如：沙田站／屋企樓下",destPh:"例如：威爾斯親王醫院",makePlan:"整逐段核查清單",useLocation:"用我嘅位置做起點",locating:"定位中…",locFail:"攞唔到定位，請手動輸入起點。定位座標只即時用，唔儲存唔上傳。",locOk:"已攞到位置（座標唔會儲存）。請核對起點名稱。",saveRoute:"收藏呢條路線",favRoutes:"常用路線",officialRoute:"官方路線工具（後備）",walkHK:"步行香港（地政總署）",walkHKSub:"無障礙／平坦路線，避開樓梯狹窄路段",hkeMobility:"香港出行易（運輸署）",hkeMobilitySub:"行動輔助路線，睇沿途升降機、斜道、天橋",gmaps:"Google Maps（第三方）",gmapsSub:"公共交通選項揀「輪椅無障礙」；香港覆蓋以 Google 為準，唔保證全程無階梯",accessGuide:"AccessGuide 香港無障礙旅遊指南",accessGuideSub:"香港復康會：景點、酒店、餐飲無障礙資料",
 seg1:"第一段：由起點去到車站／巴士站口——路面有冇梯級、斜道、窄路？",seg2:"第二段：站口入大堂——邊個出口有升降機或斜道？（用「港鐵設施」查）",seg3:"第三段：大堂去月台／上車——闊閘、升降機、活動摺板要唔要職員幫手？",seg4:"第四段：落車站出站——升降機出口喺邊？維修緊嗎？（用關愛共乘 App 查即時維修）",seg5:"第五段：出站去目的地入口——天橋有冇升降機？商場／場館入口有冇斜道同無障礙廁所？",seg6:"後備方案：如果升降機維修或巴士上唔到，改搭邊條線／邊個站／打邊個電話？",
-busTitle:"巴士到站時間",busIntro:"九巴／龍運、城巴、專線小巴接官方開放數據；新大嶼山巴士官方到站端點實測暫時攞唔到資料，誠實標示後備，唔填假時間。",operator:"營辦商",kmb:"九巴／龍運",ctb:"城巴",gmb:"專線小巴",nlb:"新大嶼山巴士",region:"地區",hki:"港島",kln:"九龍",nt:"新界",routeNo:"路線號碼",routePh:"例如：1、968、E11",searchRoute:"搜尋路線",stopSearch:"搜尋車站名（九巴／龍運）",stopPh:"例如：沙田站、尖沙咀碼頭",searchStop:"搜尋車站",nearby:"附近車站（九巴／龍運）",nearbyNote:"定位座標只即時計距離，唔儲存唔上傳。城巴／小巴官方冇全量車站座標清單，請用路線搜尋。",direction:"方向",towards:"往",stopsAlong:"沿途車站（撳車站睇到站）",loading:"載入中…",loadFail:"攞唔到官方數據，可能網絡問題或端點暫停。唔會用舊資料扮即時，請稍後再試或打營辦商熱線。",etaTitle:"預計到站",minutes:"分鐘",arriving:"就快到／已到站",scheduled:"原定班次",updatedAt:"數據更新時間",refresh:"立即刷新",autoRefresh:"每 60 秒自動刷新",noEta:"暫無到站數據（可能未開車、尾班已過或服務暫停，官方數據未有分辨）。請向營辦商確認，唔好靠估。",lastBus:"尾班車",suspended:"服務暫停／改道（以營辦商公佈為準）",wheelchairNote:"官方到站數據未有標示低地台／輪椅位，上車前向司機／營辦商確認斜板同輪椅位，唔好假設每班都上到輪椅。",favStop:"收藏常用站",unfavStop:"取消收藏",setAlight:"設為落車站",readEta:"朗讀到站",nlbNoEta:"嶼巴官方到站端點實測（2026-12-19）回傳 404，暫時攞唔到即時到站。以下只列路線同車站，時間請向嶼巴查詢，唔填假時間。",metres:"米",away:"距離約",board:"上車",alightBtn:"落車",moreActions:"更多",fullFare:"全程車資",fareNote:"運輸署公共交通路線及收費開放數據快照（2026-12-19 擷取，數據集 2026-12-09 更新）。只係全程車資，分段收費、優惠同實際收費以營辦商為準。",fareNoData:"官方收費數據暫時配對唔到呢條路線／方向，唔填假價，請向營辦商查詢。",iconInfo:"雙輪椅泊位、車廂載客量、太陽能／電動巴士圖示：官方開放到站數據（九巴／龍運、城巴、專線小巴）實測冇呢啲欄位，備註欄只有原定班次等文字，所以呢度唔會估邊班有雙輪椅位。九巴 APP1933 有此資料，輪椅使用者可先喺嗰度確認邊班有雙輪椅泊位。",app1933:"九巴 APP1933 官方說明",mapTitle:"路線示意圖（官方車站座標）",mapNote:"示意圖用官方車站座標喺你部機即時畫，唔載入第三方地圖、唔追蹤；唔係街道地圖。撳外部地圖先會去 Google Maps，嗰邊私隱政策適用。定位藍點唔儲存唔上傳。",openMap:"外部地圖睇呢站",showMyLoc:"顯示我位置",weather:"今日天氣（天文台）",nearbyRoutes:"附近路線",nearbyRoutesNote:"定位只即時搵最近九巴／龍運車站，座標唔儲存唔上傳。",humidity:"濕度",
+busTitle:"巴士到站時間",busIntro:"九巴／龍運、城巴、專線小巴接官方開放數據；新大嶼山巴士官方到站端點實測暫時攞唔到資料，誠實標示後備，唔填假時間。",operator:"營辦商",kmb:"九巴／龍運",ctb:"城巴",gmb:"專線小巴",nlb:"新大嶼山巴士",region:"地區",hki:"港島",kln:"九龍",nt:"新界",routeNo:"路線號碼",routePh:"例如：1、968、E11",searchRoute:"搜尋路線",stopSearch:"搜尋車站名（九巴／龍運）",stopPh:"例如：沙田站、尖沙咀碼頭",searchStop:"搜尋車站",nearby:"附近車站（九巴／龍運）",nearbyNote:"定位座標只即時計距離，唔儲存唔上傳。城巴／小巴官方冇全量車站座標清單，請用路線搜尋。",direction:"方向",towards:"往",stopsAlong:"沿途車站（撳車站睇到站）",loading:"載入中…",loadFail:"攞唔到官方數據，可能網絡問題或端點暫停。唔會用舊資料扮即時，請稍後再試或打營辦商熱線。",etaTitle:"預計到站",minutes:"分鐘",arriving:"就快到／已到站",scheduled:"原定班次",updatedAt:"數據更新時間",refresh:"立即刷新",autoRefresh:"每 60 秒自動刷新",noEta:"暫無到站數據（可能未開車、尾班已過或服務暫停，官方數據未有分辨）。請向營辦商確認，唔好靠估。",lastBus:"尾班車",suspended:"服務暫停／改道（以營辦商公佈為準）",wheelchairNote:"官方到站數據未有標示低地台／輪椅位，上車前向司機／營辦商確認斜板同輪椅位，唔好假設每班都上到輪椅。",favStop:"收藏常用站",unfavStop:"取消收藏",setAlight:"設為落車站",readEta:"朗讀到站",nlbNoEta:"嶼巴官方到站端點實測（2026-12-19）回傳 404，暫時攞唔到即時到站。以下只列路線同車站，時間請向嶼巴查詢，唔填假時間。",metres:"米",away:"距離約",board:"上車",alightBtn:"落車",moreActions:"更多",fullFare:"全程車資",fareNote:"運輸署公共交通路線及收費開放數據快照（2026-12-19 擷取，數據集 2026-12-09 更新）。只係全程車資，分段收費、優惠同實際收費以營辦商為準。",fareNoData:"官方收費數據暫時配對唔到呢條路線／方向，唔填假價，請向營辦商查詢。",iconInfo:"雙輪椅泊位、車廂載客量、太陽能／電動巴士圖示：官方開放到站數據（九巴／龍運、城巴、專線小巴）實測冇呢啲欄位，備註欄只有原定班次等文字，所以呢度唔會估邊班有雙輪椅位。九巴 APP1933 有此資料，輪椅使用者可先喺嗰度確認邊班有雙輪椅泊位。",app1933:"九巴 APP1933 官方說明",mapTitle:"路線地圖（真街道地圖）",mapNote:"地圖底圖 © OpenStreetMap contributors（ODbL），瓦片要網絡先載入得到；瓦片請求會俾底圖伺服器知你大概睇緊邊區，但唔會夾帶你嘅精確定位座標。定位藍點只喺前景更新、唔儲存唔上傳。唔想載入瓦片可關閉開關，用返本機示意圖。路線連線係直線示意，唔係行車路線。",openMap:"外部地圖睇呢站",showMyLoc:"顯示我位置",weather:"今日天氣（天文台）",nearbyRoutes:"附近路線",nearbyRoutesNote:"定位只即時搵最近九巴／龍運車站，座標唔儲存唔上傳。",humidity:"濕度",mapTiles:"載入真地圖瓦片（OpenStreetMap）",mapOffline:"離線地圖未載入，已退回本機示意圖＋時間軸",mapLoadFail:"地圖瓦片載入唔到，已退回本機示意圖＋時間軸",mapZoomIn:"地圖放大",mapZoomOut:"地圖縮小",mapLocate:"返去我位置",mapFullscreen:"地圖全屏",mapLock:"鎖定地圖（方便捲頁）",mapUnlock:"解鎖地圖（可拖動）",mapSelected:"選中車站",mapNearbyStop:"附近其他車站",mapAltStops:"沿途共",mapAltUnit:"站，時間軸列表同步可達，地圖唔係唯一資訊來源",mapDistFromMe:"距離我約",mapBearing:"方向約",mapReturn:"返到程式，定位已重新計算；鎖屏／切走期間藍點唔會更新",mapSchematic:"本機示意圖（後備）",
 alightTitle:"提示落車",alightIntro:"揀好落車站，撳「開始提示落車」。就快到會特大字＋廣東話語音＋震動提示。呢個係 WebApp，唔係原生 App：要開住畫面、唔好鎖屏，背景／鎖屏時提示可能中斷。",alightTarget:"落車站",noTarget:"未揀落車站。先去「巴士到站」揀路線同車站，撳「設為落車站」；或者用下面手動倒數。",advance:"提前提示距離",advanceNote:"輪椅使用者預設 800 米，提早通知司機需要斜板。",startAlight:"開始提示落車",stopAlight:"停止提示",confirmStop:"真係停止提示？",yesStop:"係，停止",cancel:"取消",precheck:"開始前檢查",preLoc:"定位權限已開（瀏覽器問嗰陣揀「允許」）",preVol:"音量開大，或者戴耳機聽語音",preScreen:"唔好鎖屏，程式保持喺前景；放衫袋前先開住畫面",preBattery:"電量足夠（GPS 會用電）",batteryLow:"電量偏低，建議充電或帶尿袋。",batteryLevel:"電量",startNow:"檢查好，開始",manualTitle:"手動倒數後備（無 GPS／港鐵都得）",manualIntro:"上車後逐站撳「到咗下一站」。剩 2 站開始提示，剩 1 站就快到，0 站而家落車。港鐵官方設施數據冇車站座標，所以港鐵用手動倒數，唔扮 GPS。",stopsLeft:"仲有幾多站",nextStopBtn:"到咗下一站",stagePrepare:"預備落車",stageSoon:"就快到",stageNow:"而家落車",stageOver:"可能已過站",stageWait:"提示進行中",distLeft:"仲有約",accuracy:"定位準確度約",gpsLost:"定位中斷！請即刻望住車外／問司機，唔好靠程式。",gpsLostSub:"可能入咗隧道、室內或高樓遮擋。程式會繼續嘗試定位。",backFromAway:"剛才離開咗程式，期間可能錯過提示。距離已即時重算，請核對而家去到邊。",wakeLockOn:"已申請保持畫面開住（Wake Lock）",wakeLockOff:"呢部裝置／瀏覽器唔支援保持畫面，請喺系統設定調較自動鎖屏時間，唔好鎖屏。",sound:"提示音",vibrateNote:"震動視裝置支援，唔支援會靜默降級。",alightLimits:"誠實限制：要開定位權限；保持程式喺前景／唔好鎖屏（PWA 背景定位 iPhone 受限）；GPS 喺隧道、室內、高樓會漂移；提示係輔助，唔保證，唔好瞓過站靠晒佢。",tellDriver:"請通知司機需要斜板",speakPrepare:"預備落車，就快到",speakSoon:"就快到",speakNow:"而家落車，呢度係",speakOver:"可能已過站，請問司機或者喺下一站落車",pleasePrepare:"請預備落車",nearestStop:"最近嘅沿途站可能係",installTitle:"加入主畫面（PWA）",installIos:"iPhone Safari：撳「分享」→「加入主畫面」→「加入」。",installAndroid:"Android Chrome：撳選單「⋮」→「安裝應用程式／加入主畫面」。",installNote:"安裝後全螢幕開啟，提示落車較穩定；但背景／鎖屏限制唔會因安裝消失，仍然要開住畫面。",
 mtrTitle:"港鐵無障礙設施",mtrIntro:"資料來源：港鐵開放數據（data.gov.hk），設施檔標示 2023-06-25，2026-12-19 實測抓取。靜態資料唔反映維修，出行前向車站確認。",mtrSearch:"搜尋車站",mtrPh:"例如：金鐘、沙田、Admiralty",filterLift:"有升降機出口",filterRamp:"有斜道／同一層",filterToilet:"有無障礙洗手間",filterAll:"全部車站",facilities:"設施",notListed:"官方數據未列出（唔等於一定冇）",careApp:"關愛共乘 App（港鐵官方）",careAppSub:"升降機即時維修、輪椅活動摺板預約",mtrHotline:"港鐵熱線",stationNoName:"車站編號 70（官方路線檔未列站名，唔估）",lines:"路線",
 placesTitle:"無障礙廁所／升降機／斜道",placesIntro:"全港未有單一官方無障礙廁所綜合名單（政府 2025 年立法會答覆）。呢度整合已核實嘅官方來源，取唔到嘅誠實標示，唔填假位置。",mtrToilets:"港鐵站無障礙洗手間",mtrLifts:"港鐵站升降機／斜道出口",seeMtr:"去「港鐵設施」逐站查",fehdTitle:"食環署公廁",fehdNote:"食環署有公廁位置開放數據，但無障礙標記唔完整；政府表示冇備存綜合名單。去之前建議用 AccessGuide／步行香港核對，或者打 1823 查詢。唔會喺呢度列未核實嘅廁所位置。",footbridgeTitle:"行人天橋升降機",footbridgeNote:"路政署「人人暢道通行」計劃為天橋加裝升降機；邊條天橋有升降機、係咪維修緊，請用步行香港／香港出行易行動輔助路線即時核對。",myPlaces:"我收藏嘅無障礙地點",placeName:"地點名",placeNote:"備註（例如：商場 B1 有無障礙廁所，入口斜道喺後門）",addPlace:"加入收藏地點",
@@ -161,7 +184,7 @@ modeGeneral:"一般模式（大字大按钮）",modeAdvanced:"进阶模式（功
 homeTitle:"今日出行，一步一步来",homeSub:"选一样最需要的，不用一次看完全部。",homeBus:"巴士何时到",homeBusSub:"常用站一按看到站",homeAlight:"提示我下车",homeAlightSub:"快到站会大字＋语音提示",homeCheck:"出行清单",homeCheckSub:"出发前逐项勾选",homeMtr:"港铁升降机／厕所",homeMtrSub:"逐站查无障碍设施",homeBook:"复康巴士预约提醒",homeBookSub:"何时要打去预约",homeEmergency:"紧急联络",homeEmergencySub:"999 与家人一键拨号",favEtaTitle:"常用站到站",noFavEta:"未有常用站。去「巴士到站」搜寻车站，按星收藏，之后在这里一按就看到。",hkDistrict:"港里知服务站",hkDistrictSub:"分区生活资讯（独立程式，互相配合）",openLink:"开启",
 routeTitle:"轮椅友善路线逐段核查",routeIntro:"这里不会假装有全港无梯级导航引擎。输入起点与目的地，程式帮你逐段核查：街口→站口升降机→大堂→月台→下车站→目的地入口，每段确认后才出发。",origin:"起点",destination:"目的地",originPh:"例如：沙田站／家楼下",destPh:"例如：威尔斯亲王医院",makePlan:"做逐段核查清单",useLocation:"用我的位置做起点",locating:"定位中…",locFail:"取不到定位，请手动输入起点。定位坐标只即时使用，不储存不上载。",locOk:"已取到位置（坐标不会储存）。请核对起点名称。",saveRoute:"收藏这条路线",favRoutes:"常用路线",officialRoute:"官方路线工具（后备）",walkHK:"步行香港（地政总署）",walkHKSub:"无障碍／平坦路线，避开楼梯狭窄路段",hkeMobility:"香港出行易（运输署）",hkeMobilitySub:"行动辅助路线，看沿途升降机、斜道、天桥",gmaps:"Google Maps（第三方）",gmapsSub:"公共交通选项选「轮椅无障碍」；香港覆盖以 Google 为准，不保证全程无梯级",accessGuide:"AccessGuide 香港无障碍旅游指南",accessGuideSub:"香港复康会：景点、酒店、餐饮无障碍资料",
 seg1:"第一段：由起点到车站／巴士站口——路面有没有梯级、斜道、窄路？",seg2:"第二段：站口入大堂——哪个出口有升降机或斜道？（用「港铁设施」查）",seg3:"第三段：大堂去月台／上车——宽闸、升降机、活动折板要不要职员帮忙？",seg4:"第四段：下车站出站——升降机出口在哪里？维修中吗？（用关爱共乘 App 查即时维修）",seg5:"第五段：出站去目的地入口——天桥有没有升降机？商场／场馆入口有没有斜道与无障碍厕所？",seg6:"后备方案：如果升降机维修或巴士上不到，改搭哪条线／哪个站／打哪个电话？",
-busTitle:"巴士到站时间",busIntro:"九巴／龙运、城巴、专线小巴接官方开放数据；新大屿山巴士官方到站端点实测暂时取不到资料，诚实标示后备，不填假时间。",operator:"营办商",kmb:"九巴／龙运",ctb:"城巴",gmb:"专线小巴",nlb:"新大屿山巴士",region:"地区",hki:"港岛",kln:"九龙",nt:"新界",routeNo:"路线号码",routePh:"例如：1、968、E11",searchRoute:"搜寻路线",stopSearch:"搜寻车站名（九巴／龙运）",stopPh:"例如：沙田站、尖沙咀码头",searchStop:"搜寻车站",nearby:"附近车站（九巴／龙运）",nearbyNote:"定位坐标只即时计距离，不储存不上载。城巴／小巴官方没有全量车站坐标清单，请用路线搜寻。",direction:"方向",towards:"往",stopsAlong:"沿途车站（按车站看到站）",loading:"载入中…",loadFail:"取不到官方数据，可能网络问题或端点暂停。不会用旧资料假装即时，请稍后再试或打营办商热线。",etaTitle:"预计到站",minutes:"分钟",arriving:"快到／已到站",scheduled:"原定班次",updatedAt:"数据更新时间",refresh:"立即刷新",autoRefresh:"每 60 秒自动刷新",noEta:"暂无到站数据（可能未开车、尾班已过或服务暂停，官方数据未有分辨）。请向营办商确认，不要靠估。",lastBus:"尾班车",suspended:"服务暂停／改道（以营办商公布为准）",wheelchairNote:"官方到站数据未有标示低地台／轮椅位，上车前向司机／营办商确认斜板与轮椅位，不要假设每班都上到轮椅。",favStop:"收藏常用站",unfavStop:"取消收藏",setAlight:"设为下车站",readEta:"朗读到站",nlbNoEta:"屿巴官方到站端点实测（2026-12-19）回传 404，暂时取不到即时到站。以下只列路线与车站，时间请向屿巴查询，不填假时间。",metres:"米",away:"距离约",board:"上车",alightBtn:"下车",moreActions:"更多",fullFare:"全程车资",fareNote:"运输署公共交通路线及收费开放数据快照（2026-12-19 撷取，数据集 2026-12-09 更新）。只是全程车资，分段收费、优惠与实际收费以营办商为准。",fareNoData:"官方收费数据暂时配对不到这条路线／方向，不填假价，请向营办商查询。",iconInfo:"双轮椅泊位、车厢载客量、太阳能／电动巴士图示：官方开放到站数据（九巴／龙运、城巴、专线小巴）实测没有这些栏位，备注栏只有原定班次等文字，所以这里不会估哪班有双轮椅位。九巴 APP1933 有此资料，轮椅使用者可先在那里确认哪班有双轮椅泊位。",app1933:"九巴 APP1933 官方说明",mapTitle:"路线示意图（官方车站坐标）",mapNote:"示意图用官方车站坐标在你的装置即时绘制，不载入第三方地图、不追踪；不是街道地图。按外部地图才会去 Google Maps，那边私隐政策适用。定位蓝点不储存不上载。",openMap:"外部地图看这站",showMyLoc:"显示我的位置",weather:"今日天气（天文台）",nearbyRoutes:"附近路线",nearbyRoutesNote:"定位只即时找最近九巴／龙运车站，坐标不储存不上载。",humidity:"湿度",
+busTitle:"巴士到站时间",busIntro:"九巴／龙运、城巴、专线小巴接官方开放数据；新大屿山巴士官方到站端点实测暂时取不到资料，诚实标示后备，不填假时间。",operator:"营办商",kmb:"九巴／龙运",ctb:"城巴",gmb:"专线小巴",nlb:"新大屿山巴士",region:"地区",hki:"港岛",kln:"九龙",nt:"新界",routeNo:"路线号码",routePh:"例如：1、968、E11",searchRoute:"搜寻路线",stopSearch:"搜寻车站名（九巴／龙运）",stopPh:"例如：沙田站、尖沙咀码头",searchStop:"搜寻车站",nearby:"附近车站（九巴／龙运）",nearbyNote:"定位坐标只即时计距离，不储存不上载。城巴／小巴官方没有全量车站坐标清单，请用路线搜寻。",direction:"方向",towards:"往",stopsAlong:"沿途车站（按车站看到站）",loading:"载入中…",loadFail:"取不到官方数据，可能网络问题或端点暂停。不会用旧资料假装即时，请稍后再试或打营办商热线。",etaTitle:"预计到站",minutes:"分钟",arriving:"快到／已到站",scheduled:"原定班次",updatedAt:"数据更新时间",refresh:"立即刷新",autoRefresh:"每 60 秒自动刷新",noEta:"暂无到站数据（可能未开车、尾班已过或服务暂停，官方数据未有分辨）。请向营办商确认，不要靠估。",lastBus:"尾班车",suspended:"服务暂停／改道（以营办商公布为准）",wheelchairNote:"官方到站数据未有标示低地台／轮椅位，上车前向司机／营办商确认斜板与轮椅位，不要假设每班都上到轮椅。",favStop:"收藏常用站",unfavStop:"取消收藏",setAlight:"设为下车站",readEta:"朗读到站",nlbNoEta:"屿巴官方到站端点实测（2026-12-19）回传 404，暂时取不到即时到站。以下只列路线与车站，时间请向屿巴查询，不填假时间。",metres:"米",away:"距离约",board:"上车",alightBtn:"下车",moreActions:"更多",fullFare:"全程车资",fareNote:"运输署公共交通路线及收费开放数据快照（2026-12-19 撷取，数据集 2026-12-09 更新）。只是全程车资，分段收费、优惠与实际收费以营办商为准。",fareNoData:"官方收费数据暂时配对不到这条路线／方向，不填假价，请向营办商查询。",iconInfo:"双轮椅泊位、车厢载客量、太阳能／电动巴士图示：官方开放到站数据（九巴／龙运、城巴、专线小巴）实测没有这些栏位，备注栏只有原定班次等文字，所以这里不会估哪班有双轮椅位。九巴 APP1933 有此资料，轮椅使用者可先在那里确认哪班有双轮椅泊位。",app1933:"九巴 APP1933 官方说明",mapTitle:"路线地图（真街道地图）",mapNote:"地图底图 © OpenStreetMap contributors（ODbL），瓦片需要网络才载入；瓦片请求会让底图服务器知道你大概在看哪一区，但不会夹带你的精确位置坐标。定位蓝点只在前景更新、不储存不上载。不想载入瓦片可关闭开关，用回本机示意图。路线连线是直线示意，不是行车路线。",openMap:"外部地图看这站",showMyLoc:"显示我的位置",weather:"今日天气（天文台）",nearbyRoutes:"附近路线",nearbyRoutesNote:"定位只即时找最近九巴／龙运车站，坐标不储存不上载。",humidity:"湿度",mapTiles:"载入真地图瓦片（OpenStreetMap）",mapOffline:"离线地图未载入，已退回本机示意图＋时间轴",mapLoadFail:"地图瓦片载入不到，已退回本机示意图＋时间轴",mapZoomIn:"地图放大",mapZoomOut:"地图缩小",mapLocate:"回到我的位置",mapFullscreen:"地图全屏",mapLock:"锁定地图（方便卷页）",mapUnlock:"解锁地图（可拖动）",mapSelected:"选中车站",mapNearbyStop:"附近其他车站",mapAltStops:"沿途共",mapAltUnit:"站，时间轴列表同步可达，地图不是唯一信息来源",mapDistFromMe:"距离我约",mapBearing:"方向约",mapReturn:"回到程式，定位已重新计算；锁屏／切走期间蓝点不会更新",mapSchematic:"本机示意图（后备）",
 alightTitle:"提示下车",alightIntro:"选好下车站，按「开始提示下车」。快到会特大字＋广东话语音＋震动提示。这是 WebApp，不是原生 App：要开着画面、不要锁屏，背景／锁屏时提示可能中断。",alightTarget:"下车站",noTarget:"未选下车站。先去「巴士到站」选路线与车站，按「设为下车站」；或者用下面手动倒数。",advance:"提前提示距离",advanceNote:"轮椅使用者预设 800 米，提早通知司机需要斜板。",startAlight:"开始提示下车",stopAlight:"停止提示",confirmStop:"真的停止提示？",yesStop:"是，停止",cancel:"取消",precheck:"开始前检查",preLoc:"定位权限已开（浏览器问时选「允许」）",preVol:"音量开大，或者戴耳机听语音",preScreen:"不要锁屏，程式保持在前景；放口袋前先开着画面",preBattery:"电量足够（GPS 会用电）",batteryLow:"电量偏低，建议充电或带移动电源。",batteryLevel:"电量",startNow:"检查好，开始",manualTitle:"手动倒数后备（无 GPS／港铁也行）",manualIntro:"上车后逐站按「到下一站」。剩 2 站开始提示，剩 1 站快到，0 站现在下车。港铁官方设施数据没有车站坐标，所以港铁用手动倒数，不假装 GPS。",stopsLeft:"还有多少站",nextStopBtn:"到下一站",stagePrepare:"预备下车",stageSoon:"快到",stageNow:"现在下车",stageOver:"可能已过站",stageWait:"提示进行中",distLeft:"还有约",accuracy:"定位准确度约",gpsLost:"定位中断！请即刻望车外／问司机，不要靠程式。",gpsLostSub:"可能入隧道、室内或高楼遮挡。程式会继续尝试定位。",backFromAway:"刚才离开了程式，期间可能错过提示。距离已即时重算，请核对现在到哪里。",wakeLockOn:"已申请保持画面开着（Wake Lock）",wakeLockOff:"这部装置／浏览器不支持保持画面，请在系统设定调校自动锁屏时间，不要锁屏。",sound:"提示音",vibrateNote:"震动视装置支援，不支援会静默降级。",alightLimits:"诚实限制：要开定位权限；保持程式在前景／不要锁屏（PWA 背景定位 iPhone 受限）；GPS 在隧道、室内、高楼会漂移；提示是辅助，不保证，不要睡过站全靠它。",tellDriver:"请通知司机需要斜板",speakPrepare:"预备下车，快到",speakSoon:"快到",speakNow:"现在下车，这里是",speakOver:"可能已过站，请问司机或在下一站下车",pleasePrepare:"请预备下车",nearestStop:"最近的沿途站可能是",installTitle:"加入主画面（PWA）",installIos:"iPhone Safari：按「分享」→「加入主画面」→「加入」。",installAndroid:"Android Chrome：按选单「⋮」→「安装应用程式／加入主画面」。",installNote:"安装后全画面开启，提示下车较稳定；但背景／锁屏限制不会因安装消失，仍要开着画面。",
 mtrTitle:"港铁无障碍设施",mtrIntro:"资料来源：港铁开放数据（data.gov.hk），设施档标示 2023-06-25，2026-12-19 实测抓取。静态资料不反映维修，出行前向车站确认。",mtrSearch:"搜寻车站",mtrPh:"例如：金钟、沙田、Admiralty",filterLift:"有升降机出口",filterRamp:"有斜道／同一层",filterToilet:"有无障碍洗手间",filterAll:"全部车站",facilities:"设施",notListed:"官方数据未列出（不等于一定没有）",careApp:"关爱共乘 App（港铁官方）",careAppSub:"升降机即时维修、轮椅活动折板预约",mtrHotline:"港铁热线",stationNoName:"车站编号 70（官方路线档未列站名，不估）",lines:"路线",
 placesTitle:"无障碍厕所／升降机／斜道",placesIntro:"全港未有单一官方无障碍厕所综合名单（政府 2025 年立法会答覆）。这里整合已核实的官方来源，取不到的诚实标示，不填假位置。",mtrToilets:"港铁站无障碍洗手间",mtrLifts:"港铁站升降机／斜道出口",seeMtr:"去「港铁设施」逐站查",fehdTitle:"食环署公厕",fehdNote:"食环署有公厕位置开放数据，但无障碍标记不完整；政府表示没有备存综合名单。去之前建议用 AccessGuide／步行香港核对，或打 1823 查询。不会在这里列未核实的厕所位置。",footbridgeTitle:"行人天桥升降机",footbridgeNote:"路政署「人人畅道通行」计划为天桥加装升降机；哪条天桥有升降机、是否维修中，请用步行香港／香港出行易行动辅助路线即时核对。",myPlaces:"我收藏的无障碍地点",placeName:"地点名",placeNote:"备注（例如：商场 B1 有无障碍厕所，入口斜道在后门）",addPlace:"加入收藏地点",
@@ -176,7 +199,7 @@ modeGeneral:"Simple mode (big text & buttons)",modeAdvanced:"Advanced mode (full
 homeTitle:"Today's trip, one step at a time",homeSub:"Pick the one thing you need. No need to read everything.",homeBus:"When is my bus?",homeBusSub:"One tap for favourite stops",homeAlight:"Alert me to alight",homeAlightSub:"Big text + voice near your stop",homeCheck:"Trip checklist",homeCheckSub:"Tick items before leaving",homeMtr:"MTR lifts / toilets",homeMtrSub:"Station-by-station facilities",homeBook:"Rehabus booking reminders",homeBookSub:"When to phone and book",homeEmergency:"Emergency contacts",homeEmergencySub:"999 and family, one tap",favEtaTitle:"Favourite stop arrivals",noFavEta:"No favourite stops yet. Search in Bus ETA and tap the star; then check arrivals here in one tap.",hkDistrict:"HK District Service Station",hkDistrictSub:"District life information (separate app, works alongside)",openLink:"Open",
 routeTitle:"Wheelchair-friendly route, segment by segment",routeIntro:"This app does not pretend to be a territory-wide step-free navigation engine. Enter origin and destination and check each segment: street → station lift → concourse → platform → alighting station → destination entrance.",origin:"Origin",destination:"Destination",originPh:"e.g. Sha Tin Station / home",destPh:"e.g. Prince of Wales Hospital",makePlan:"Make segment checklist",useLocation:"Use my location as origin",locating:"Locating…",locFail:"Could not get location; type the origin manually. Coordinates are used instantly only, never stored or uploaded.",locOk:"Location obtained (coordinates are not stored). Please check the origin name.",saveRoute:"Save this route",favRoutes:"Saved routes",officialRoute:"Official route tools (fallback)",walkHK:"Walkin' HK (Lands Department)",walkHKSub:"Accessible / flatter routes avoiding stairs and narrow paths",hkeMobility:"HKeMobility (Transport Department)",hkeMobilitySub:"Mobility-assisted routes with lifts, ramps and footbridges",gmaps:"Google Maps (third party)",gmapsSub:"Choose Wheelchair-accessible under transit options; HK coverage is up to Google and step-free travel is not guaranteed",accessGuide:"AccessGuide Hong Kong",accessGuideSub:"HK Society for Rehabilitation: attractions, hotels, dining access info",
 seg1:"Segment 1: Origin to station / bus stop — any steps, ramps or narrow paths?",seg2:"Segment 2: Street to concourse — which exit has a lift or ramp? (Check MTR facilities)",seg3:"Segment 3: Concourse to platform / boarding — wide gate, lift, portable ramp help needed?",seg4:"Segment 4: Alighting station exit — where is the lift exit? Under maintenance? (Check MTR Care app)",seg5:"Segment 5: Exit to destination entrance — footbridge lift? Mall/venue ramp and accessible toilet?",seg6:"Backup plan: if a lift is down or a bus cannot board you, which route / station / phone number instead?",
-busTitle:"Bus arrival times",busIntro:"KMB/Long Win, Citybus and green minibuses use official open data. The NLB official ETA endpoint returned no data in testing, so it is honestly labelled with a fallback — no invented times.",operator:"Operator",kmb:"KMB / Long Win",ctb:"Citybus",gmb:"Green minibus",nlb:"New Lantao Bus",region:"Region",hki:"Hong Kong Island",kln:"Kowloon",nt:"New Territories",routeNo:"Route number",routePh:"e.g. 1, 968, E11",searchRoute:"Search route",stopSearch:"Search stop name (KMB/Long Win)",stopPh:"e.g. Sha Tin Station, Star Ferry",searchStop:"Search stops",nearby:"Nearby stops (KMB/Long Win)",nearbyNote:"Coordinates are used instantly for distance only, never stored or uploaded. Citybus/minibus have no official full stop-coordinate list; use route search.",direction:"Direction",towards:"to",stopsAlong:"Stops along route (tap a stop for ETA)",loading:"Loading…",loadFail:"Could not load official data (network or endpoint issue). Old data will not be shown as live. Try again later or call the operator.",etaTitle:"Estimated arrivals",minutes:"min",arriving:"Arriving / at stop",scheduled:"Scheduled",updatedAt:"Data updated",refresh:"Refresh now",autoRefresh:"Auto-refresh every 60 seconds",noEta:"No arrival data right now (not yet departed, last bus gone, or service suspended — official data does not distinguish). Confirm with the operator; do not guess.",lastBus:"Last bus",suspended:"Service suspended / diverted (operator announcements prevail)",wheelchairNote:"Official ETA data does not mark low-floor / wheelchair spaces. Confirm the ramp and wheelchair space with the driver/operator before boarding; do not assume every bus can take a wheelchair.",favStop:"Save favourite stop",unfavStop:"Remove favourite",setAlight:"Set as alighting stop",readEta:"Read arrivals aloud",nlbNoEta:"The NLB official ETA endpoint returned 404 in testing (2026-12-19), so live arrivals are unavailable. Routes and stops only below; ask NLB for times. No invented times.",metres:"m",away:"about",board:"Board",alightBtn:"Alight",moreActions:"More",fullFare:"Full fare",fareNote:"Transport Department routes-and-fares open data snapshot (captured 2026-12-19; dataset updated 2026-12-09). Full fare only; sectional fares, concessions and actual charges per operator.",fareNoData:"Official fare data could not be matched to this route/direction. No invented price — ask the operator.",iconInfo:"Double wheelchair bay, carriage loading and solar/electric bus icons: official open ETA data (KMB/Long Win, Citybus, green minibuses) was tested and has no such fields — remarks only carry text like Scheduled — so this app will not guess which bus has a double wheelchair bay. KMB APP1933 has that data; wheelchair users can check there first.",app1933:"KMB APP1933 official guide",mapTitle:"Route schematic (official stop coordinates)",mapNote:"Drawn on your device from official stop coordinates; no third-party map tiles, no tracking; not a street map. External map opens Google Maps under its privacy policy. Your location dot is never stored or uploaded.",openMap:"View stop in external map",showMyLoc:"Show my location",weather:"Today weather (HKO)",nearbyRoutes:"Nearby routes",nearbyRoutesNote:"Location is used instantly to find the nearest KMB/Long Win stop only; never stored or uploaded.",humidity:"Humidity",
+busTitle:"Bus arrival times",busIntro:"KMB/Long Win, Citybus and green minibuses use official open data. The NLB official ETA endpoint returned no data in testing, so it is honestly labelled with a fallback — no invented times.",operator:"Operator",kmb:"KMB / Long Win",ctb:"Citybus",gmb:"Green minibus",nlb:"New Lantao Bus",region:"Region",hki:"Hong Kong Island",kln:"Kowloon",nt:"New Territories",routeNo:"Route number",routePh:"e.g. 1, 968, E11",searchRoute:"Search route",stopSearch:"Search stop name (KMB/Long Win)",stopPh:"e.g. Sha Tin Station, Star Ferry",searchStop:"Search stops",nearby:"Nearby stops (KMB/Long Win)",nearbyNote:"Coordinates are used instantly for distance only, never stored or uploaded. Citybus/minibus have no official full stop-coordinate list; use route search.",direction:"Direction",towards:"to",stopsAlong:"Stops along route (tap a stop for ETA)",loading:"Loading…",loadFail:"Could not load official data (network or endpoint issue). Old data will not be shown as live. Try again later or call the operator.",etaTitle:"Estimated arrivals",minutes:"min",arriving:"Arriving / at stop",scheduled:"Scheduled",updatedAt:"Data updated",refresh:"Refresh now",autoRefresh:"Auto-refresh every 60 seconds",noEta:"No arrival data right now (not yet departed, last bus gone, or service suspended — official data does not distinguish). Confirm with the operator; do not guess.",lastBus:"Last bus",suspended:"Service suspended / diverted (operator announcements prevail)",wheelchairNote:"Official ETA data does not mark low-floor / wheelchair spaces. Confirm the ramp and wheelchair space with the driver/operator before boarding; do not assume every bus can take a wheelchair.",favStop:"Save favourite stop",unfavStop:"Remove favourite",setAlight:"Set as alighting stop",readEta:"Read arrivals aloud",nlbNoEta:"The NLB official ETA endpoint returned 404 in testing (2026-12-19), so live arrivals are unavailable. Routes and stops only below; ask NLB for times. No invented times.",metres:"m",away:"about",board:"Board",alightBtn:"Alight",moreActions:"More",fullFare:"Full fare",fareNote:"Transport Department routes-and-fares open data snapshot (captured 2026-12-19; dataset updated 2026-12-09). Full fare only; sectional fares, concessions and actual charges per operator.",fareNoData:"Official fare data could not be matched to this route/direction. No invented price — ask the operator.",iconInfo:"Double wheelchair bay, carriage loading and solar/electric bus icons: official open ETA data (KMB/Long Win, Citybus, green minibuses) was tested and has no such fields — remarks only carry text like Scheduled — so this app will not guess which bus has a double wheelchair bay. KMB APP1933 has that data; wheelchair users can check there first.",app1933:"KMB APP1933 official guide",mapTitle:"Route map (real street map)",mapNote:"Basemap © OpenStreetMap contributors (ODbL); tiles need a network connection. Tile requests tell the tile server roughly which area you are viewing, but never carry your precise GPS coordinates. Your location dot updates in the foreground only and is never stored or uploaded. Turn tiles off to use the on-device schematic instead. The route line joins stops with straight lines — it is not the driving route.",openMap:"View stop in external map",showMyLoc:"Show my location",weather:"Today weather (HKO)",nearbyRoutes:"Nearby routes",nearbyRoutesNote:"Location is used instantly to find the nearest KMB/Long Win stop only; never stored or uploaded.",humidity:"Humidity",mapTiles:"Load real map tiles (OpenStreetMap)",mapOffline:"Offline — map not loaded; showing on-device schematic + timeline",mapLoadFail:"Map tiles failed to load; showing on-device schematic + timeline",mapZoomIn:"Zoom map in",mapZoomOut:"Zoom map out",mapLocate:"Back to my location",mapFullscreen:"Map fullscreen",mapLock:"Lock map (easier page scrolling)",mapUnlock:"Unlock map (drag to pan)",mapSelected:"Selected stop",mapNearbyStop:"Other nearby stop",mapAltStops:"stops along route:",mapAltUnit:"timeline list stays in sync; the map is never the only source",mapDistFromMe:"about from me",mapBearing:"bearing about",mapReturn:"Back in the app; location recalculated. The blue dot does not update while locked or away",mapSchematic:"On-device schematic (fallback)",
 alightTitle:"Alighting alert",alightIntro:"Choose your alighting stop and tap Start. Near the stop you get extra-large text, Cantonese voice and vibration. This is a WebApp, not a native app: keep the screen on and the app in front; alerts may stop in background / when locked.",alightTarget:"Alighting stop",noTarget:"No alighting stop chosen. Pick a route and stop in Bus ETA and tap Set as alighting stop, or use manual countdown below.",advance:"Advance alert distance",advanceNote:"Wheelchair users default to 800 m, to tell the driver early about the ramp.",startAlight:"Start alighting alert",stopAlight:"Stop alert",confirmStop:"Really stop the alert?",yesStop:"Yes, stop",cancel:"Cancel",precheck:"Pre-start checklist",preLoc:"Location permission allowed (tap Allow when asked)",preVol:"Volume up, or earphones for voice",preScreen:"Do not lock the screen; keep the app in front, screen on before pocketing",preBattery:"Enough battery (GPS uses power)",batteryLow:"Battery is low; charge or bring a power bank.",batteryLevel:"Battery",startNow:"Checked — start",manualTitle:"Manual countdown fallback (no GPS / works for MTR)",manualIntro:"After boarding, tap Next stop each station. Alerts start at 2 stops left, soon at 1, alight now at 0. MTR official facility data has no station coordinates, so MTR uses manual countdown, not pretend GPS.",stopsLeft:"Stops remaining",nextStopBtn:"Next stop reached",stagePrepare:"Get ready to alight",stageSoon:"Almost there",stageNow:"Alight now",stageOver:"You may have passed your stop",stageWait:"Alert running",distLeft:"About",accuracy:"GPS accuracy about",gpsLost:"Location lost! Look outside / ask the driver now; do not rely on the app.",gpsLostSub:"Tunnel, indoors or tall buildings may block GPS. The app keeps trying.",backFromAway:"You left the app; alerts may have been missed. Distance recalculated now — check where you are.",wakeLockOn:"Screen wake lock requested",wakeLockOff:"This device/browser does not support keeping the screen on. Adjust auto-lock in system settings and do not lock the screen.",sound:"Alert sound",vibrateNote:"Vibration depends on device support; unsupported devices degrade silently.",alightLimits:"Honest limits: location permission required; keep app in front / screen unlocked (iPhone PWA background location is limited); GPS drifts in tunnels, indoors and among tall buildings; alerts are an aid, not a guarantee — do not sleep relying on them.",tellDriver:"Tell the driver you need the ramp",speakPrepare:"Get ready to alight, almost at",speakSoon:"Almost at",speakNow:"Alight now, this is",speakOver:"You may have passed your stop. Ask the driver or alight at the next stop",pleasePrepare:"Please get ready to alight",nearestStop:"Nearest stop on this route may be",installTitle:"Add to Home Screen (PWA)",installIos:"iPhone Safari: tap Share → Add to Home Screen → Add.",installAndroid:"Android Chrome: tap menu ⋮ → Install app / Add to Home Screen.",installNote:"Installed full-screen use is steadier for alerts, but background/lock limits do not disappear; keep the screen on.",
 mtrTitle:"MTR barrier-free facilities",mtrIntro:"Source: MTR open data (data.gov.hk), facility file dated 2023-06-25, fetched and tested 2026-12-19. Static data does not show maintenance; confirm with the station before travelling.",mtrSearch:"Search station",mtrPh:"e.g. Admiralty, Sha Tin, 金鐘",filterLift:"Lift exit",filterRamp:"Ramp / same level",filterToilet:"Accessible toilet",filterAll:"All stations",facilities:"Facilities",notListed:"Not listed in official data (does not prove absence)",careApp:"MTR Care app (official)",careAppSub:"Real-time lift maintenance, portable ramp booking",mtrHotline:"MTR hotline",stationNoName:"Station no. 70 (not named in official line file; not guessed)",lines:"Lines",
 placesTitle:"Accessible toilets / lifts / ramps",placesIntro:"Hong Kong has no single official combined accessible-toilet list (government LegCo reply, 2025). Verified official sources are combined here; gaps are labelled honestly, with no invented locations.",mtrToilets:"MTR station accessible toilets",mtrLifts:"MTR station lift / ramp exits",seeMtr:"Check station by station in MTR facilities",fehdTitle:"FEHD public toilets",fehdNote:"FEHD publishes public toilet locations, but accessible marking is incomplete and the government keeps no combined list. Verify with AccessGuide / Walkin' HK or call 1823 before going. Unverified toilet locations are not listed here.",footbridgeTitle:"Footbridge lifts",footbridgeNote:"The Highways Department Universal Accessibility Programme retrofits footbridge lifts. Check which footbridge has a lift and its status live via Walkin' HK / HKeMobility mobility-assisted routes.",myPlaces:"My saved accessible places",placeName:"Place name",placeNote:"Note (e.g. mall B1 accessible toilet, ramp at rear entrance)",addPlace:"Save place",
@@ -221,6 +244,27 @@ const Platform={
 function haversine(lat1,lon1,lat2,lon2){const R=6371000,d=Math.PI/180;
   const a=Math.sin((lat2-lat1)*d/2)**2+Math.cos(lat1*d)*Math.cos(lat2*d)*Math.sin((lon2-lon1)*d/2)**2;
   return 2*R*Math.asin(Math.sqrt(a))}
+
+/* Slippy-map maths (Web Mercator), unit-tested. Own tiny engine: no map
+   library CDN, no Google tiles. Tiles: tile.openstreetmap.org per OSMF
+   tile usage policy (attribution shown, browser Referer/UA, HTTP cache
+   honoured, no bulk/offline download, bounded SW cache). */
+function lonToWorldX(lon,z){return (lon+180)/360*256*Math.pow(2,z)}
+function latToWorldY(lat,z){const s=Math.sin(Math.max(-85.0511,Math.min(85.0511,lat))*Math.PI/180);
+  return (0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*256*Math.pow(2,z)}
+function worldXToLon(x,z){return x/(256*Math.pow(2,z))*360-180}
+function worldYToLat(y,z){const n=Math.PI-2*Math.PI*y/(256*Math.pow(2,z));
+  return 180/Math.PI*Math.atan(0.5*(Math.exp(n)-Math.exp(-n)))}
+function tileUrl(z,x,y){const n=Math.pow(2,z);x=((x%n)+n)%n;
+  if(y<0||y>=n)return null;return "https://tile.openstreetmap.org/"+z+"/"+x+"/"+y+".png"}
+function fitZoom(pts,w,h){for(let z=17;z>=11;z--){
+    const xs=pts.map(s=>lonToWorldX(s.long,z)),ys=pts.map(s=>latToWorldY(s.lat,z));
+    if(Math.max(...xs)-Math.min(...xs)<=Math.max(200,w-90)&&
+       Math.max(...ys)-Math.min(...ys)<=Math.max(200,h-110))return z}return 11}
+function bearingDeg(lat1,lon1,lat2,lon2){const d=Math.PI/180;
+  const y=Math.sin((lon2-lon1)*d)*Math.cos(lat2*d);
+  const x=Math.cos(lat1*d)*Math.sin(lat2*d)-Math.sin(lat1*d)*Math.cos(lat2*d)*Math.cos((lon2-lon1)*d);
+  return (Math.atan2(y,x)/d+360)%360}
 function etaMinutes(etaIso,nowMs){if(!etaIso)return null;const ms=new Date(etaIso).getTime();
   if(isNaN(ms))return null;return Math.round((ms-(nowMs??Date.now()))/60000)}
 function classifyEta(rows,nowMs){ /* rows:[{eta,rmk}] -> {kind, list} */
@@ -271,7 +315,7 @@ ch2:{tc:"記低今次邊度唔方便，下次避開",sc:"记下今次哪里不�
 ch3:{tc:"藥物／覆診跟進",sc:"药物／覆诊跟进",en:"Medicine / follow-up appointment"}};
 function defaultState(){return{lang:"zh-Hant",mode:"general",font:"xl",contrast:false,reduceMotion:false,
   checklist:{done:{},custom:[]},bookings:[],contacts:[],favBus:[],favRoutes:[],places:[],
-  card:{name:"",note:""},alight:{advance:800,sound:true,target:null},demo:false,
+  card:{name:"",note:""},alight:{advance:800,sound:true,target:null},demo:false,mapTiles:true,mapLocked:false,
   update:{lastCheck:0,skipVersion:"",snoozeUntil:0}}}
 let S=defaultState();
 try{const raw=Platform.storage.get(LS_KEY);if(raw)S=Object.assign(defaultState(),JSON.parse(raw))}catch(e){}
@@ -683,6 +727,151 @@ function routeMapHtml(stops,boardIdx,myPos){const pts=stops.filter(s=>s.lat&&s.l
    ${boardIdx>=0?label(stops[boardIdx]):""}
    ${myPos?`<circle cx="${X(myPos.long).toFixed(1)}" cy="${Y(myPos.lat).toFixed(1)}" r="10" fill="#005fcc" stroke="#fff" stroke-width="3"><title>${esc(t("showMyLoc"))}</title></circle>`:""}
    </svg>`}
+/* Real street map (own slippy engine, OSM tiles) with schematic fallback.
+   WebApp reality: tiles need network; offline/failure -> schematic+timeline;
+   blue dot foreground only; no background tracking promise. */
+let routeMapCtl=null;
+function createRouteMap(container,stops,opts){
+  opts=opts||{};const pts=stops.filter(s=>s.lat&&s.long);
+  if(!container||!pts.length)return null;
+  let selected=opts.selected!=null?opts.selected:-1,myPos=opts.myPos||null;
+  let zoom=15,center={lat:pts[0].lat,long:pts[0].long},destroyed=false,failed=false;
+  let tileOk=0,tileErr=0;const tileEls=new Map();let animId=null;
+  container.innerHTML=`<div class="map-wrap${S.mapLocked?" locked":""}" id="routeMap" tabindex="0" role="application"
+    aria-label="${esc(t("mapTitle"))}">
+    <div class="map-tiles" aria-hidden="true"></div><div class="map-overlay"></div>
+    <div class="map-controls">
+     <button type="button" data-mapctl="zin" aria-label="${esc(t("mapZoomIn"))}">＋</button>
+     <button type="button" data-mapctl="zout" aria-label="${esc(t("mapZoomOut"))}">－</button>
+     <button type="button" data-mapctl="locate" aria-label="${esc(t("mapLocate"))}">◎</button>
+     <button type="button" data-mapctl="lock" aria-label="${esc(S.mapLocked?t("mapUnlock"):t("mapLock"))}" aria-pressed="${!!S.mapLocked}">${S.mapLocked?"🔒":"🔓"}</button>
+     <button type="button" data-mapctl="full" aria-label="${esc(t("mapFullscreen"))}">⛶</button>
+    </div>
+    <div class="map-attrib">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></div>
+   </div>`;
+  const wrap=container.querySelector(".map-wrap"),tilesEl=container.querySelector(".map-tiles"),
+        overEl=container.querySelector(".map-overlay");
+  function size(){return{w:wrap.clientWidth||360,h:wrap.clientHeight||380}}
+  function project(lat,long){const{w,h}=size();
+    return{x:lonToWorldX(long,zoom)-lonToWorldX(center.long,zoom)+w/2,
+           y:latToWorldY(lat,zoom)-latToWorldY(center.lat,zoom)+h/2}}
+  function altText(){const el=document.querySelector("#mapAlt");if(!el)return;
+    const s=selected>=0?stops[selected]:null;let txt=t("mapAltStops")+" "+stops.length+" "+t("mapAltUnit")+"。";
+    if(s)txt=t("mapSelected")+"："+s.seq+". "+(nameOf(s.name)||s.stopId)+"（"+s.stopId+"）。"+txt;
+    if(s&&myPos&&s.lat)txt+=t("mapDistFromMe")+" "+Math.round(haversine(myPos.lat,myPos.long,s.lat,s.long))+" "+t("metres")+
+      "，"+t("mapBearing")+" "+Math.round(bearingDeg(myPos.lat,myPos.long,s.lat,s.long))+"°。";
+    el.textContent=txt}
+  function renderTiles(){const{w,h}=size();const cx=lonToWorldX(center.long,zoom),cy=latToWorldY(center.lat,zoom);
+    const x0=Math.floor((cx-w/2)/256),x1=Math.floor((cx+w/2)/256),
+          y0=Math.floor((cy-h/2)/256),y1=Math.floor((cy+h/2)/256),want=new Set();
+    for(let tx=x0;tx<=x1;tx++)for(let ty=y0;ty<=y1;ty++){const url=(opts.tileUrlFor||tileUrl)(zoom,tx,ty);
+      if(!url)continue;const key=zoom+"/"+tx+"/"+ty;want.add(key);
+      let img=tileEls.get(key);
+      if(!img){img=document.createElement("img");img.alt="";img.loading="lazy";img.decoding="async";
+        img.referrerPolicy="strict-origin-when-cross-origin";img.src=url;
+        img.onload=()=>{tileOk++};img.onerror=()=>{tileErr++;img.style.display="none";
+          if(tileOk===0&&tileErr>=3&&!failed)fallback(t("mapLoadFail"))};
+        tileEls.set(key,img);tilesEl.appendChild(img)}
+      img.style.left=(tx*256-(cx-w/2))+"px";img.style.top=(ty*256-(cy-h/2))+"px"}
+    tileEls.forEach((img,key)=>{if(!want.has(key)){img.remove();tileEls.delete(key)}})}
+  function renderOverlay(){const{w,h}=size();let html="";
+    const line=pts.map(s=>{const p=project(s.lat,s.long);return p.x.toFixed(1)+","+p.y.toFixed(1)}).join(" ");
+    html+=`<svg aria-hidden="true"><polyline points="${line}" fill="none" stroke="#07544c" stroke-width="6" stroke-linejoin="round" opacity=".85"/>
+      <polyline points="${line}" fill="none" stroke="#f28c28" stroke-width="2.5" stroke-dasharray="10 7" stroke-linejoin="round"/></svg>`;
+    const near=opts.nearbyFor&&selected>=0?opts.nearbyFor(stops[selected]):[];
+    (near||[]).slice(0,12).forEach(s=>{const p=project(+s.lat,+s.long);
+      if(p.x<-40||p.y<-40||p.x>w+40||p.y>h+40)return;
+      html+=`<button type="button" class="map-pin nearby-stop" data-near="${esc(s.name_tc||s.name||"")}"
+        style="left:${p.x}px;top:${p.y}px" aria-label="${esc(t("mapNearbyStop"))} ${esc(s.name_tc||s.name||"")}">🚌</button>`});
+    stops.forEach((s,i)=>{if(!s.lat||!s.long)return;const p=project(s.lat,s.long);
+      if(p.x<-60||p.y<-60||p.x>w+60||p.y>h+60)return;const sel=i===selected;
+      html+=`<button type="button" class="map-pin${sel?" selected":""}" data-pin="${i}"
+        style="left:${p.x}px;top:${p.y}px" aria-label="${esc(t("mapSelected"))} ${s.seq}. ${esc(nameOf(s.name)||s.stopId)}">${sel?"📍":""}${s.seq}</button>`});
+    if(selected>=0&&stops[selected]&&stops[selected].lat){const s=stops[selected],p=project(s.lat,s.long);
+      html+=`<div class="map-label" style="left:${Math.max(90,Math.min(w-90,p.x))}px;top:${Math.max(76,p.y)}px">${esc(nameOf(s.name)||s.stopId)} (${esc(String(s.stopId))})</div>`}
+    if(myPos){const p=project(myPos.lat,myPos.long);
+      if(p.x>=-30&&p.y>=-30&&p.x<=w+30&&p.y<=h+30)
+        html+=`<div class="map-mydot" style="left:${p.x}px;top:${p.y}px" title="${esc(t("showMyLoc"))}"></div>`}
+    overEl.innerHTML=html;
+    overEl.querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>{const i=+b.dataset.pin;
+      select(i,false);if(opts.onSelect)opts.onSelect(i)});
+    overEl.querySelectorAll("[data-near]").forEach(b=>b.onclick=()=>announce(t("mapNearbyStop")+"："+b.dataset.near));
+    altText()}
+  function render(){if(destroyed||failed)return;renderTiles();renderOverlay()}
+  function fallback(msg){if(failed||destroyed)return;failed=true;
+    container.innerHTML=`<div class="note" role="status">🗺 ${esc(msg)}</div>`+
+      (routeMapHtml(stops,selected,myPos)||"")+`<p class="muted small">${esc(t("mapSchematic"))}</p>`;altText();
+    if(opts.onFallback)opts.onFallback(msg)}
+  function flyTo(lat,long,z){const target={lat,long};if(z)zoom=Math.max(11,Math.min(18,z));
+    if(S.reduceMotion||!window.requestAnimationFrame){center=target;render();return}
+    const from={lat:center.lat,long:center.long},t0=performance.now();
+    if(animId)cancelAnimationFrame(animId);
+    const step=now=>{const k=Math.min(1,(now-t0)/380),e=1-Math.pow(1-k,3);
+      center={lat:from.lat+(target.lat-from.lat)*e,long:from.long+(target.long-from.long)*e};render();
+      if(k<1&&!destroyed)animId=requestAnimationFrame(step)};animId=requestAnimationFrame(step)}
+  function select(i,fly){selected=i;const s=stops[i];
+    if(failed){fallbackRefresh();return}
+    if(fly&&s&&s.lat)flyTo(s.lat,s.long,Math.max(zoom,16));else render()}
+  function fallbackRefresh(){const keep=failed;failed=false;
+    container.innerHTML=`<div class="note" role="status">🗺 ${esc(opts.fallbackMsg||t("mapLoadFail"))}</div>`+
+      (routeMapHtml(stops,selected,myPos)||"");failed=keep;altText()}
+  function setMyPos(pos,fly){myPos=pos;if(failed){fallbackRefresh();return}
+    if(fly)flyTo(pos.lat,pos.long,Math.max(zoom,16));else render()}
+  /* initial view: selected stop close-up (like reference), else fit route */
+  const{w,h}=size();
+  if(selected>=0&&stops[selected]&&stops[selected].lat){center={lat:stops[selected].lat,long:stops[selected].long};zoom=16}
+  else{const lats=pts.map(s=>s.lat),lons=pts.map(s=>s.long);
+    center={lat:(Math.min(...lats)+Math.max(...lats))/2,long:(Math.min(...lons)+Math.max(...lons))/2};
+    zoom=fitZoom(pts,w,h)}
+  if(opts.tiles===false){fallback(opts.fallbackMsg||t("mapOffline"))}
+  else if(typeof navigator!=="undefined"&&navigator.onLine===false){fallback(t("mapOffline"))}
+  else render();
+  /* controls */
+  wrap.querySelectorAll("[data-mapctl]").forEach(b=>b.onclick=()=>{
+    const a=b.dataset.mapctl;
+    if(a==="zin"){zoom=Math.min(18,zoom+1);render()}
+    else if(a==="zout"){zoom=Math.max(11,zoom-1);render()}
+    else if(a==="locate"){if(opts.onLocate)opts.onLocate()}
+    else if(a==="lock"){S.mapLocked=!S.mapLocked;save();wrap.classList.toggle("locked",S.mapLocked);
+      b.textContent=S.mapLocked?"🔒":"🔓";b.setAttribute("aria-pressed",String(S.mapLocked));
+      b.setAttribute("aria-label",S.mapLocked?t("mapUnlock"):t("mapLock"))}
+    else if(a==="full"){try{if(document.fullscreenElement)document.exitFullscreen();
+      else if(wrap.requestFullscreen)wrap.requestFullscreen()}catch(e){}}});
+  document.addEventListener("fullscreenchange",()=>setTimeout(render,60));
+  /* drag pan + pinch zoom; locked map lets page scroll (touch-action pan-y,
+     and we ignore single-pointer drags) so elders can scroll the timeline */
+  const pointers=new Map();let lastPinch=0;
+  wrap.addEventListener("pointerdown",e=>{if(e.target.closest("button,a"))return;
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    try{wrap.setPointerCapture(e.pointerId)}catch(err){}});
+  wrap.addEventListener("pointermove",e=>{if(!pointers.has(e.pointerId))return;
+    const prev=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pointers.size===2){const ps=[...pointers.values()];
+      const dist=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);
+      if(lastPinch&&Math.abs(dist-lastPinch)>42){zoom=Math.max(11,Math.min(18,zoom+(dist>lastPinch?1:-1)));
+        lastPinch=dist;render()}else if(!lastPinch)lastPinch=dist;return}
+    if(S.mapLocked)return;
+    const dx=e.clientX-prev.x,dy=e.clientY-prev.y;if(!dx&&!dy)return;
+    center={lat:worldYToLat(latToWorldY(center.lat,zoom)-dy,zoom),
+            long:worldXToLon(lonToWorldX(center.long,zoom)-dx,zoom)};render()});
+  const endPointer=e=>{pointers.delete(e.pointerId);if(pointers.size<2)lastPinch=0};
+  wrap.addEventListener("pointerup",endPointer);wrap.addEventListener("pointercancel",endPointer);
+  wrap.addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault();
+    zoom=Math.max(11,Math.min(18,zoom+(e.deltaY<0?1:-1)));render()},{passive:false});
+  wrap.addEventListener("keydown",e=>{const step=90;let used=true;
+    if(e.key==="+"||e.key==="=")zoom=Math.min(18,zoom+1);
+    else if(e.key==="-")zoom=Math.max(11,zoom-1);
+    else if(e.key==="ArrowLeft")center.long=worldXToLon(lonToWorldX(center.long,zoom)-step,zoom);
+    else if(e.key==="ArrowRight")center.long=worldXToLon(lonToWorldX(center.long,zoom)+step,zoom);
+    else if(e.key==="ArrowUp")center.lat=worldYToLat(latToWorldY(center.lat,zoom)-step,zoom);
+    else if(e.key==="ArrowDown")center.lat=worldYToLat(latToWorldY(center.lat,zoom)+step,zoom);
+    else used=false;
+    if(used){e.preventDefault();render()}});
+  const onResize=()=>render();window.addEventListener("resize",onResize);
+  return{select,setMyPos,render,fallbackNow:msg=>fallback(msg||t("mapLoadFail")),
+    isFallback:()=>failed,getSelected:()=>selected,
+    destroy(){destroyed=true;if(animId)cancelAnimationFrame(animId);
+      window.removeEventListener("resize",onResize)}}}
 async function loadStops(dir){busState.dir=dir;const box=$("#busStops");
   box.innerHTML=`<p>${esc(t("loading"))}</p>`;let stops=[];
   if(busState.op==="kmb"){const [rs,all]=await Promise.all([
@@ -708,7 +897,9 @@ async function loadStops(dir){busState.dir=dir;const box=$("#busStops");
       name:{tc:r.stopName_c,sc:r.stopName_s,en:r.stopName_e},lat:+r.latitude,long:+r.longitude,destLabel:dir.label}));}
   busState.stops=stops;busState.boardIdx=-1;
   box.innerHTML=`<h3>${esc(busState.route)} ${esc(dir.label)}</h3><div id="fareSlot"><p class="muted">${esc(t("loading"))}</p></div>
-   <h3>🗺 ${esc(t("mapTitle"))}</h3><div id="mapSlot">${routeMapHtml(stops,-1,null)||`<p class="muted">${esc(t("mapNote"))}</p>`}</div>
+   <h3>🗺 ${esc(t("mapTitle"))}</h3>
+   <div class="map-toggle"><label><input type="checkbox" id="mapTilesToggle" ${S.mapTiles?"checked":""}> ${esc(t("mapTiles"))}</label></div>
+   <div id="mapSlot"></div><p id="mapAlt" class="small" aria-live="polite"></p>
    <div class="row" style="margin:10px 0"><button type="button" id="mapMyLoc">📍 ${esc(t("showMyLoc"))}</button>
    <button type="button" id="nearBoard">📍 ${esc(t("nearby"))}</button></div>
    <p class="muted small">${esc(t("mapNote"))}</p>
@@ -726,20 +917,49 @@ async function loadStops(dir){busState.dir=dir;const box=$("#busStops");
         ${s.lat&&s.long?`<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.long}" target="_blank" rel="noopener noreferrer">${esc(t("openMap"))} ↗</a>`:""}
        </div></details></div></li>`).join("")+"</ol>";
   fareHtml(dir).then(html=>{const f=$("#fareSlot");if(f)f.innerHTML=html});
-  const redrawMap=myPos=>{const m=$("#mapSlot");if(m)m.innerHTML=routeMapHtml(stops,busState.boardIdx,myPos)||`<p class="muted">${esc(t("mapNote"))}</p>`};
+  const nearbyFor=s=>{if(busState.op!=="kmb"||!BusCache.kmbStops||!s||!s.lat)return[];
+    const ids=new Set(stops.map(x=>x.stopId));
+    return BusCache.kmbStops.filter(x=>!ids.has(x.stop)&&x.lat&&x.long&&
+      haversine(s.lat,s.long,+x.lat,+x.long)<=700)
+      .sort((a,b)=>haversine(s.lat,s.long,+a.lat,+a.long)-haversine(s.lat,s.long,+b.lat,+b.long))
+      .slice(0,12).map(x=>({name_tc:x.name_tc,name:nameOf({tc:x.name_tc,sc:x.name_sc,en:x.name_en}),lat:+x.lat,long:+x.long}))};
+  const initMap=()=>{const slot=$("#mapSlot");if(!slot)return;
+    if(routeMapCtl){routeMapCtl.destroy();routeMapCtl=null}
+    if(!stops.some(s=>s.lat&&s.long)){slot.innerHTML=`<div class="note" role="status">🗺 ${esc(t("mapLoadFail"))}</div><p class="muted small">${esc(t("mapNote"))}</p>`;return}
+    routeMapCtl=createRouteMap(slot,stops,{selected:busState.boardIdx,tiles:!!S.mapTiles,
+      fallbackMsg:S.mapTiles?t("mapOffline"):t("mapSchematic"),nearbyFor,
+      onSelect:i=>{busState.boardIdx=i;
+        $$("#busStops .tl-row").forEach((r,j)=>r.classList.toggle("board",j===i));
+        const row=$(`#busStops [data-row="${i}"]`);if(row)row.scrollIntoView({block:"nearest"});
+        selectStop(stops[i])},
+      onLocate:()=>locateOnMap()})};
+  const locateOnMap=()=>Platform.geo.once(pos=>{
+      const my={lat:pos.coords.latitude,long:pos.coords.longitude};busState.myPos=my;
+      if(routeMapCtl)routeMapCtl.setMyPos(my,true)},
+    ()=>announce(t("locFail")));
+  initMap();
+  const tilesToggle=$("#mapTilesToggle");
+  if(tilesToggle)tilesToggle.onchange=()=>{S.mapTiles=tilesToggle.checked;save();initMap()};
+  if(!busState.mapVisBound){busState.mapVisBound=true;let wasHidden=false;
+    document.addEventListener("visibilitychange",()=>{
+      if(document.visibilityState==="hidden")wasHidden=true;
+      else if(wasHidden){wasHidden=false;
+        if(busState.myPos&&routeMapCtl){announce(t("mapReturn"));locateOnMap()}}})}
   $$("#busStops [data-board]").forEach(b=>b.onclick=()=>{const i=+b.dataset.board;busState.boardIdx=i;
-    $$("#busStops .tl-row").forEach((r,j)=>r.classList.toggle("board",j===i));redrawMap(null);selectStop(stops[i])});
+    $$("#busStops .tl-row").forEach((r,j)=>r.classList.toggle("board",j===i));
+    if(routeMapCtl)routeMapCtl.select(i,true);selectStop(stops[i])});
   $$("#busStops [data-alightstop]").forEach(b=>b.onclick=async()=>{const s=stops[+b.dataset.alightstop];
     await ensureCoords(s);S.alight.target=s;save();renderAlight();showTab("alight");announce(t("saved"))});
   $$("#busStops [data-favstop]").forEach(b=>b.onclick=async()=>{const s=stops[+b.dataset.favstop];await ensureCoords(s);
     if(isFav(s))S.favBus=S.favBus.filter(f=>favKey(f)!==favKey(s));else S.favBus.push(s);
     save();b.setAttribute("aria-pressed",String(isFav(s)));b.textContent=(isFav(s)?"★ ":"☆ ")+t("favStop");announce(t("saved"))});
-  $("#mapMyLoc").onclick=()=>Platform.geo.once(pos=>redrawMap({lat:pos.coords.latitude,long:pos.coords.longitude}),
-    ()=>announce(t("locFail")));
+  $("#mapMyLoc").onclick=locateOnMap;
   $("#nearBoard").onclick=()=>Platform.geo.once(pos=>{const {latitude,longitude}=pos.coords;
     let best=-1,bd=Infinity;stops.forEach((s,i)=>{if(s.lat&&s.long){const d=haversine(latitude,longitude,s.lat,s.long);
       if(d<bd){bd=d;best=i}}});
-    if(best>=0){const row=$(`#busStops [data-row="${best}"]`);if(row)row.scrollIntoView({block:"center"});
+    if(best>=0){busState.myPos={lat:latitude,long:longitude};
+      if(routeMapCtl){routeMapCtl.setMyPos(busState.myPos,false);routeMapCtl.select(best,true)}
+      const row=$(`#busStops [data-row="${best}"]`);if(row)row.scrollIntoView({block:"center"});
       announce(t("away")+" "+Math.round(bd)+" "+t("metres"))}else announce(t("locFail"))},
     ()=>announce(t("locFail")))}
 function favKey(s){return s.op+"|"+s.route+"|"+s.stopId+"|"+(s.serviceType||s.routeSeq||"")}
@@ -1108,7 +1328,31 @@ function runAutotest(){const results=[];const ok=(c,n)=>results.push([!!c,n]);
   ok(document.documentElement.scrollWidth<=window.innerWidth+1,"no horizontal overflow "+document.documentElement.scrollWidth+"/"+window.innerWidth);
   ok(fareMatch([["甲站","乙站",6.7,"2026-01-01",""],["乙站","甲站",7.8,"2026-01-01",""]],"甲站","乙站").fare===6.7,"fareMatch direction");
   ok(fareMatch([["甲站","乙站",6.7,"2026-01-01",""],["丙站","丁站",7.8,"2026-01-01",""]],"戊站","己站")===null,"fareMatch no guess");
-  ok(routeMapHtml([{seq:1,name:{tc:"甲"},lat:22.3,long:114.1},{seq:2,name:{tc:"乙"},lat:22.4,long:114.2}],0,null).includes("<svg"),"route schematic svg");
+  ok(routeMapHtml([{seq:1,name:{tc:"甲"},lat:22.3,long:114.1},{seq:2,name:{tc:"乙"},lat:22.4,long:114.2}],0,null).includes("<svg"),"route schematic svg fallback");
+  ok(tileUrl(16,53555,28612)==="https://tile.openstreetmap.org/16/53555/28612.png"&&tileUrl(2,0,9)===null,"osm tile url + bounds");
+  ok(Math.abs(worldXToLon(lonToWorldX(114.17,16),16)-114.17)<1e-9&&Math.abs(worldYToLat(latToWorldY(22.3,16),16)-22.3)<1e-9,"mercator roundtrip");
+  ok(fitZoom([{lat:22.49,long:114.13},{lat:22.51,long:114.15}],390,380)>=13,"fitZoom route");
+  /* real map: pin click syncs selection; tiles-off falls back to schematic */
+  const mapStops=[{seq:17,stopId:"ND241",name:{tc:"翠麗花園",en:"Greenpark Villa"},lat:22.5019,long:114.1277},
+    {seq:18,stopId:"ND336",name:{tc:"龍豐花園",en:"Lung Fung Garden"},lat:22.5035,long:114.1295},
+    {seq:19,stopId:"ND176",name:{tc:"掃管埔村",en:"So Kwun Po"},lat:22.5055,long:114.1315}];
+  const mapBox=document.createElement("div");mapBox.innerHTML='<div id="mapSlotT"></div><p id="mapAlt"></p>';
+  document.body.appendChild(mapBox);let pinPicked=-1;
+  const ctl=createRouteMap(mapBox.querySelector("#mapSlotT"),mapStops,
+    {selected:0,onSelect:i=>{pinPicked=i}});
+  ok(!!ctl&&mapBox.querySelector(".map-wrap")&&mapBox.textContent.includes("OpenStreetMap contributors"),"real map + attribution");
+  ok(mapBox.querySelector(".map-label")&&mapBox.querySelector(".map-label").textContent.includes("ND241"),"selected pin label ND241");
+  const pin2=mapBox.querySelector('[data-pin="1"]');if(pin2)pin2.click();
+  ok(pinPicked===1&&ctl.getSelected()===1,"map pin click syncs timeline selection");
+  ctl.select(2,false);
+  ok(mapBox.querySelector(".map-label").textContent.includes("ND176"),"timeline select syncs map label");
+  ctl.fallbackNow("test offline");
+  ok(ctl.isFallback()&&mapBox.querySelector("svg.route-map"),"tile failure fallback schematic");
+  ctl.destroy();
+  const offBox=document.createElement("div");document.body.appendChild(offBox);
+  const ctl2=createRouteMap(offBox,mapStops,{selected:0,tiles:false,fallbackMsg:"off"});
+  ok(ctl2.isFallback()&&offBox.querySelector("svg.route-map"),"tiles toggle off fallback");
+  ctl2.destroy();mapBox.remove();offBox.remove();
   ok(typeof Platform.wakeLock.request==="function"&&typeof Platform.haptics.vibrate==="function","platform adapter");
   /* visibilitychange simulation: alert running, hide then show -> warning shown */
   alightRun={target:{name:{tc:"測試站"},lat:22.3,long:114.17},state:{minDist:Infinity,announced:{}},
@@ -1132,13 +1376,19 @@ document.addEventListener("DOMContentLoaded",()=>{
   renderAll();
   if(params.get("route")){showTab("bus");const inp=$("#busRoute");
     if(inp){inp.value=params.get("route").toUpperCase();
-      searchRoute().then(()=>{const b=$("#busDirs [data-dir]");if(b)b.click()}).catch(()=>{})}}
+      searchRoute().then(()=>{const b=$("#busDirs [data-dir]");if(b)b.click();
+        const board=params.get("board");
+        if(board!=null){let tries=0;const iv=setInterval(()=>{tries++;
+          const btn=$(`#busStops [data-board="${board}"]`);
+          if(btn){clearInterval(iv);btn.click();
+            const slot=$("#mapSlot");if(slot)setTimeout(()=>slot.scrollIntoView({block:"start"}),450)}
+          else if(tries>40)clearInterval(iv)},250)}}).catch(()=>{})}}
   if("serviceWorker" in navigator&&location.protocol.startsWith("http"))
     navigator.serviceWorker.register("sw.js").catch(()=>{});
   setTimeout(()=>checkUpdate(false),3000);
   if(params.get("autotest")==="1")setTimeout(runAutotest,300);
 });
-window.__AM={haversine,etaMinutes,classifyEta,bookingRemindDate,makeICS,alightStage,manualStage,versionNewer,normName,fareMatch,routeMapHtml,I18N,MTR,Platform};
+window.__AM={haversine,etaMinutes,classifyEta,bookingRemindDate,makeICS,alightStage,manualStage,versionNewer,normName,fareMatch,routeMapHtml,createRouteMap,tileUrl,fitZoom,bearingDeg,I18N,MTR,Platform};
 
 </script>
 </body>

@@ -109,3 +109,39 @@ Full fare comes from a Transport Department open-data snapshot; sectional fares 
 The route schematic is drawn on-device from official stop coordinates, no third-party map tiles.
 Double wheelchair bay, carriage loading and solar/electric icons are not in official open ETA data;
 the app says so and links to KMB APP1933 instead of guessing. Home shows HKO weather and nearby routes.
+
+## v1.2.0 真地圖（WebApp 限制同最佳用法，繁）
+揀路線方向後，上方係真街道地圖（OpenStreetMap © contributors）：選中站有大圖釘同
+站名編號標籤，撳地圖圖釘同步時間軸同到站卡，撳時間軸「上車」地圖飛去嗰站。
+右邊大掣：放大、縮小、返去我位置、鎖定地圖、全屏。
+呢個係 WebApp，唔係原生地圖：開連結即用、可加入主畫面全螢幕；地圖瓦片要網絡先
+載入，首次開啟需要網絡，離線時會標示「離線地圖未載入」並退回本機示意圖＋時間軸，
+到站同清單照用。唔會預先下載全港離線瓦片，快取只留最近睇過範圍（上限 150 張）。
+定位藍點前景先更新，鎖屏／切走會停，返嚟會重算並提示，唔好當背景追蹤。
+手勢：地圖區單指拖動、雙指縮放；想捲頁撳「鎖定地圖」，之後喺地圖上上下掃就係捲頁，
+時間軸區永遠捲頁。唔想俾底圖伺服器知大概瀏覽範圍，可關閉「載入真地圖瓦片」開關。
+
+## v1.2.0 真地图（WebApp 限制与最佳用法，简）
+选路线方向后，上方是真街道地图（OpenStreetMap © contributors）：选中站有大图钉与
+站名编号标签，按地图图钉同步时间轴与到站卡，按时间轴「上车」地图飞到该站。
+右边大按钮：放大、缩小、回到我的位置、锁定地图、全屏。
+这是 WebApp，不是原生地图：开连结即用、可加入主画面全屏；地图瓦片需要网络，
+首次开启需要网络，离线时会标示「离线地图未载入」并退回本机示意图＋时间轴。
+不会预先下载全港离线瓦片，缓存只留最近看过范围（上限 150 张）。
+定位蓝点只在前景更新，锁屏／切走会停，回来会重算并提示，不要当背景追踪。
+手势：地图区单指拖动、双指缩放；想卷页按「锁定地图」，之后在地图上上下扫就是卷页。
+不想让底图服务器知道大概浏览范围，可关闭「载入真地图瓦片」开关。
+
+## v1.2.0 Real map (WebApp limits & best practice, EN)
+After choosing a direction, a real street map sits on top (OpenStreetMap © contributors):
+the selected stop has a big pin and name/number label; tapping a pin syncs the timeline
+and ETA card, tapping Board in the timeline flies the map to that stop. Big buttons on
+the right: zoom in/out, back to my location, lock map, fullscreen.
+This is a WebApp, not a native map SDK: open the link and use it, or add to home screen
+for fullscreen. Tiles need a network connection (first open needs network); offline it
+says so and falls back to the on-device schematic + timeline. No whole-Hong-Kong offline
+tile download; cache keeps only recently viewed tiles (max 150). The blue dot updates in
+the foreground only — it stops when locked/away and recalculates on return; do not treat
+it as background tracking. Gestures: drag/pinch on the map; tap Lock map to scroll the
+page over the map; the timeline always scrolls the page. Turn off "Load real map tiles"
+if you do not want the tile server to know roughly which area you are viewing.
