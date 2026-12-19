@@ -157,7 +157,7 @@ body.contrast .map-pin{border-color:#000}body.contrast .map-pin.selected{backgro
 </div>
 <script>
 "use strict";
-const APP_VERSION="1.2.0";
+const APP_VERSION="1.3.0";
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 </script>
@@ -359,7 +359,7 @@ let currentTab="home";
 function renderTabs(){$("#tabBar").innerHTML=TABS.filter(x=>S.mode==="advanced"||!["places","more"].includes(x)||x===currentTab)
   .map(x=>`<button type="button" data-tab="${x}" aria-pressed="${x===currentTab}">${esc(t("tab_"+x))}</button>`).join("");
   $$("#tabBar [data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab))}
-function showTab(x){currentTab=x;TABS.forEach(k=>$("#panel-"+k).classList.toggle("active",k===x));
+function showTab(x){currentTab=x;if(x!=="mtr"&&typeof mtrTimer!=="undefined"&&mtrTimer){clearInterval(mtrTimer);mtrTimer=null}TABS.forEach(k=>$("#panel-"+k).classList.toggle("active",k===x));
   renderTabs();window.scrollTo({top:0});announce(t("tab_"+x))}
 function applySettings(){document.documentElement.lang=LANG==="en"?"en":LANG==="zh-Hans"?"zh-Hans-HK":"zh-Hant-HK";
   document.body.classList.toggle("font-xl",S.font==="xl");document.body.classList.toggle("font-xxl",S.font==="xxl");
@@ -473,7 +473,7 @@ function renderRoute(){const el=$("#panel-route");
 let mtrFilter="all",mtrQuery="";
 function stationFac(id){return (MTR.fac[id]||[])}
 function hasFac(id,keys){return stationFac(id).some(f=>keys.includes(f.k))}
-function renderMtr(){const el=$("#panel-mtr");
+function renderMtrFacilities(el){
   const counts={lift:MTR.stations.filter(s=>hasFac(s.id,["AJ3","AJ4"])).length,
     ramp:MTR.stations.filter(s=>hasFac(s.id,["AJ1","AJ2"])).length,
     toilet:MTR.stations.filter(s=>hasFac(s.id,["MJ4","MJ5","MJ6"])).length};
@@ -508,6 +508,466 @@ function renderMtr(){const el=$("#panel-mtr");
   $("#mtrQ").oninput=e=>{mtrQuery=e.target.value;draw()};
   $$("[data-mf]",el).forEach(b=>b.onclick=()=>{mtrFilter=b.dataset.mf;renderMtr()});
   draw()}
+
+/* ===== v1.3.0 MTR borrowed-pattern features (MTR Mobile / MTR Care patterns,
+   own design, no MTR branding, no ads, no login, WebApp limits honest) ===== */
+Object.assign(I18N["zh-Hant"],{homeMtr:"港鐵簡易行程",homeMtrSub:"揀站查路線、車費、升降機出口",
+tab_mtr:"港鐵出行",
+mjTitle:"港鐵簡易行程指南",mjIntro:"揀起點同終點站，一步睇建議路線、轉車、車費同升降機出口。路線用官方站序計算；時間係估算（每站約2.2分鐘、轉車約5分鐘），唔係官方時間。車費嚟自港鐵開放數據快照。",
+mjFrom:"起點站",mjTo:"終點站",mjSwap:"⇅ 調轉起訖",mjGo:"查行程",mjFav:"常用站",mjAddFav:"⭐ 收藏起點站",mjPick:"揀車站",
+mjStops:"站",mjTransfers:"次轉車",mjEst:"估計約",mjMins:"分鐘（估算）",mjFare:"八達通成人",mjFarePwd:"殘疾人士八達通",mjFareSingle:"單程成人",
+mjFareNote:"車費快照日期見下；配對唔到唔會填假價。機場快綫車費分開列，跨綫組合價以港鐵為準。",
+mjNoFare:"開放數據未有呢個組合嘅車費，請向港鐵查詢，唔會估價。",
+mjFirstLast:"首班／尾班車（港鐵官方服務時間頁）",mjNoFirstLast:"首尾班車未有開放數據集，唔會估時間；撳官方連結查嗰站。",
+mjSame:"起點同終點一樣，請揀唔同車站。",mjLoading:"載入港鐵數據快照…",mjLoadFail:"載入唔到港鐵數據快照（可能離線未快取）。設施查詢照用；行程請稍後再試。",
+mjDataNote:"數據：港鐵開放數據 CSV（無 CORS，2026-12-19 擷取快照）；路線檔 2023-11-21、重鐵車費檔 2026-04-02、機場快綫車費 2025-06-21、輕鐵路線 2026-07-04、輕鐵車費 2024-06-29。馬場站未列入路線檔。",
+mjExitAt:"出口無障礙設施",mjLiftExit:"升降機出口",mjRampExit:"斜道／同一層",mjStaffExit:"輪椅升降台／輔助車（要職員）",mjPaidLift:"閘內升降機（大堂↔月台）",mjToiletAt:"無障礙洗手間",
+fxTitle:"快捷出站反推（輪椅版）",fxIntro:"先揀目的地站有升降機嘅出口，再去 MTR Mobile「快捷出站」查邊卡邊門上車。開放數據冇車卡／車門欄位，呢度唔會估。",
+fxDest:"目的地站",fxPickExit:"揀出口（按優先次序）",fxChecklist:"上車核查清單",fxStep1:"喺 MTR Mobile 行程指南入起訖站，揀建議路線",fxStep2:"撳「快捷出站」，揀返上面嗰個升降機出口",fxStep3:"跟建議車卡／車門上車；落車後跟升降機標示出站",fxStep4:"出發前查升降機維修（關愛共乘），有維修就改出口／改站",
+fxOfficial:"MTR Mobile 快捷出站官方說明",fxNone:"官方設施數據未列出呢站嘅出口設施，請打港鐵熱線或問職員，唔好靠估。",
+ntTitle:"Next Train 下一班車",ntIntro:"港鐵／輕鐵官方實時到站（data.gov.hk，2026-12-19 實測 CORS 直連）。開住程式先更新，唔係背景推送。",
+ntLine:"路線",ntStation:"車站",ntCheck:"查下一班車",ntPlatform:"月台",ntTowards:"往",ntDelay:"官方標示延誤／服務受阻，請留意車站廣播",ntNormal:"官方未標示延誤",
+ntNoData:"暫無班次數據（可能尾班已過或服務暫停）。唔填假時間，請向港鐵查詢。",ntCrowd:"車廂載客：官方開放 API 未有呢個欄位，唔會估；MTR Mobile 先有。",
+ntLrt:"輕鐵下一班車",ntLrtStop:"輕鐵站",ntCars:"卡車",ntRead:"朗讀班次",
+rampTitle:"輪椅活動摺板預約提醒",rampDesc:"經港鐵「關愛共乘」App 預約（要登記），出行前30至90分鐘內提交，職員確認先算預約成功；亦可最少1小時前致電車站。呢度只做提醒，唔代預約。提前時間以港鐵最新公佈為準。",
+rampWhen:"到站時間",rampAdvance:"提前提醒（分鐘）",rampAdd:"加摺板預約提醒",rampNote:"提醒會入「預約提醒」清單，可匯出日曆。",
+helpTitle:"非緊急求助大字卡",helpIntro:"撳一句，特大字全屏展示俾職員睇。WebApp 唔會直達職員；緊急打999。離線都用到。",
+helpCustom:"自己寫一句",helpShow:"特大字展示",helpClose:"✕ 關閉",helpLang:"展示語言",
+liftCheckTitle:"出發前查升降機維修",liftCheckNote:"實時升降機維修唔係開放數據，呢度攞唔到；出發前用關愛共乘 App 或打熱線確認，維修就改出口／改站。出行清單已自動加呢一步。",
+voiceBtn:"🎤 語音講站名",voiceListening:"聆聽中…講完會顯示文字，你改好先搜尋",voiceNo:"呢部裝置／瀏覽器唔支援語音輸入，請打字或揀常用站。錄音唔會儲存。",
+trafficTitle:"交通消息",trafficIntro:"撳掣即時查各綫官方延誤標示（Next Train API isdelay）。WebApp 唔扮背景推送，開程式先更新。",
+trafficCheck:"查各綫延誤標示",trafficOk:"未標示延誤",trafficBad:"標示延誤／受阻",trafficFail:"查唔到（網絡／端點問題），唔會扮正常。",tdNotices:"運輸署公共交通通告（官方）",
+mtrFacTitle:"車站無障礙設施逐站查"});
+Object.assign(I18N["zh-Hans"],{homeMtr:"港铁简易行程",homeMtrSub:"选站查路线、车费、升降机出口",
+tab_mtr:"港铁出行",
+mjTitle:"港铁简易行程指南",mjIntro:"选起点与终点站，一步看建议路线、转车、车费与升降机出口。路线用官方站序计算；时间是估算（每站约2.2分钟、转车约5分钟），不是官方时间。车费来自港铁开放数据快照。",
+mjFrom:"起点站",mjTo:"终点站",mjSwap:"⇅ 调转起讫",mjGo:"查行程",mjFav:"常用站",mjAddFav:"⭐ 收藏起点站",mjPick:"选车站",
+mjStops:"站",mjTransfers:"次转车",mjEst:"估计约",mjMins:"分钟（估算）",mjFare:"八达通成人",mjFarePwd:"残疾人士八达通",mjFareSingle:"单程成人",
+mjFareNote:"车费快照日期见下；配对不到不会填假价。机场快线车费分开列，跨线组合价以港铁为准。",
+mjNoFare:"开放数据未有这个组合的车费，请向港铁查询，不会估价。",
+mjFirstLast:"首班／尾班车（港铁官方服务时间页）",mjNoFirstLast:"首尾班车未有开放数据集，不会估时间；按官方连结查该站。",
+mjSame:"起点与终点一样，请选不同车站。",mjLoading:"载入港铁数据快照…",mjLoadFail:"载入不到港铁数据快照（可能离线未缓存）。设施查询照用；行程请稍后再试。",
+mjDataNote:"数据：港铁开放数据 CSV（无 CORS，2026-12-19 撷取快照）；路线档 2023-11-21、重铁车费档 2026-04-02、机场快线车费 2025-06-21、轻铁路线 2026-07-04、轻铁车费 2024-06-29。马场站未列入路线档。",
+mjExitAt:"出口无障碍设施",mjLiftExit:"升降机出口",mjRampExit:"斜道／同一层",mjStaffExit:"轮椅升降台／辅助车（要职员）",mjPaidLift:"闸内升降机（大堂↔月台）",mjToiletAt:"无障碍洗手间",
+fxTitle:"快捷出站反推（轮椅版）",fxIntro:"先选目的地站有升降机的出口，再去 MTR Mobile「快捷出站」查哪卡哪门上车。开放数据没有车卡／车门栏位，这里不会估。",
+fxDest:"目的地站",fxPickExit:"选出口（按优先次序）",fxChecklist:"上车核查清单",fxStep1:"在 MTR Mobile 行程指南输入起讫站，选建议路线",fxStep2:"按「快捷出站」，选回上面那个升降机出口",fxStep3:"跟建议车卡／车门上车；下车后跟升降机标示出站",fxStep4:"出发前查升降机维修（关爱共乘），有维修就改出口／改站",
+fxOfficial:"MTR Mobile 快捷出站官方说明",fxNone:"官方设施数据未列出这站的出口设施，请打港铁热线或问职员，不要靠估。",
+ntTitle:"Next Train 下一班车",ntIntro:"港铁／轻铁官方实时到站（data.gov.hk，2026-12-19 实测 CORS 直连）。开着程式才更新，不是背景推送。",
+ntLine:"路线",ntStation:"车站",ntCheck:"查下一班车",ntPlatform:"月台",ntTowards:"往",ntDelay:"官方标示延误／服务受阻，请留意车站广播",ntNormal:"官方未标示延误",
+ntNoData:"暂无班次数据（可能尾班已过或服务暂停）。不填假时间，请向港铁查询。",ntCrowd:"车厢载客：官方开放 API 未有这个栏位，不会估；MTR Mobile 才有。",
+ntLrt:"轻铁下一班车",ntLrtStop:"轻铁站",ntCars:"卡车",ntRead:"朗读班次",
+rampTitle:"轮椅活动折板预约提醒",rampDesc:"经港铁「关爱共乘」App 预约（要登记），出行前30至90分钟内提交，职员确认才算预约成功；亦可最少1小时前致电车站。这里只做提醒，不代预约。提前时间以港铁最新公布为准。",
+rampWhen:"到站时间",rampAdvance:"提前提醒（分钟）",rampAdd:"加折板预约提醒",rampNote:"提醒会入「预约提醒」清单，可汇出日历。",
+helpTitle:"非紧急求助大字卡",helpIntro:"按一句，特大字全屏展示给职员看。WebApp 不会直达职员；紧急打999。离线都用到。",
+helpCustom:"自己写一句",helpShow:"特大字展示",helpClose:"✕ 关闭",helpLang:"展示语言",
+liftCheckTitle:"出发前查升降机维修",liftCheckNote:"实时升降机维修不是开放数据，这里取不到；出发前用关爱共乘 App 或打热线确认，维修就改出口／改站。出行清单已自动加这一步。",
+voiceBtn:"🎤 语音讲站名",voiceListening:"聆听中…讲完会显示文字，你改好才搜寻",voiceNo:"这部装置／浏览器不支持语音输入，请打字或选常用站。录音不会储存。",
+trafficTitle:"交通消息",trafficIntro:"按键即时查各线官方延误标示（Next Train API isdelay）。WebApp 不扮背景推送，开程式才更新。",
+trafficCheck:"查各线延误标示",trafficOk:"未标示延误",trafficBad:"标示延误／受阻",trafficFail:"查不到（网络／端点问题），不会扮正常。",tdNotices:"运输署公共交通通告（官方）",
+mtrFacTitle:"车站无障碍设施逐站查"});
+Object.assign(I18N.en,{homeMtr:"MTR simple journey",homeMtrSub:"Pick stations: route, fare, lift exits",
+tab_mtr:"MTR travel",
+mjTitle:"MTR simple journey planner",mjIntro:"Pick origin and destination to see suggested route, interchanges, fare and lift exits in one step. Routes use official station order; time is an estimate (about 2.2 min per stop, 5 min per interchange), not official. Fares from MTR open-data snapshot.",
+mjFrom:"Origin station",mjTo:"Destination station",mjSwap:"⇅ Swap origin/destination",mjGo:"Plan journey",mjFav:"Favourite stations",mjAddFav:"⭐ Save origin station",mjPick:"Pick a station",
+mjStops:"stops",mjTransfers:"interchanges",mjEst:"About",mjMins:"min (estimate)",mjFare:"Octopus adult",mjFarePwd:"Octopus (persons with disabilities)",mjFareSingle:"Single journey adult",
+mjFareNote:"Fare snapshot dates below; no fare is invented when unmatched. Airport Express fares listed separately; combined fares per MTR.",
+mjNoFare:"Open data has no fare for this combination; ask MTR. No fare is guessed.",
+mjFirstLast:"First / last train (official MTR service hours page)",mjNoFirstLast:"No open dataset for first/last trains; no time is guessed. Use the official link for that station.",
+mjSame:"Origin and destination are the same; pick different stations.",mjLoading:"Loading MTR data snapshot…",mjLoadFail:"Could not load the MTR snapshot (maybe offline, not cached). Facilities still work; try the planner later.",
+mjDataNote:"Data: MTR open-data CSVs (no CORS, snapshot fetched 2026-12-19); lines file 2023-11-21, heavy-rail fares 2026-04-02, Airport Express fares 2025-06-21, Light Rail routes 2026-07-04, Light Rail fares 2024-06-29. Racecourse is not in the lines file.",
+mjExitAt:"Exit accessibility",mjLiftExit:"Lift exits",mjRampExit:"Ramp / same level",mjStaffExit:"Stair lift / wheelchair aid (staff needed)",mjPaidLift:"Paid-area lift (concourse ↔ platform)",mjToiletAt:"Accessible toilets",
+fxTitle:"Fast-exit reverse plan (wheelchair)",fxIntro:"First pick a destination exit with a lift, then use MTR Mobile Fast Exit for which car and door to board. Open data has no car/door field; nothing is guessed here.",
+fxDest:"Destination station",fxPickExit:"Pick an exit (priority order)",fxChecklist:"Boarding checklist",fxStep1:"In MTR Mobile Trip Planner enter origin/destination and pick a suggested route",fxStep2:"Tap Fast Exit and choose the lift exit above",fxStep3:"Board at the suggested car/door; follow lift signs after alighting",fxStep4:"Check lift maintenance before leaving (MTR Care); if under maintenance, change exit/station",
+fxOfficial:"MTR Mobile Fast Exit official guide",fxNone:"Official facility data does not list exit facilities for this station; call the MTR hotline or ask staff. Do not guess.",
+ntTitle:"Next Train",ntIntro:"Official MTR / Light Rail real-time arrivals (data.gov.hk, CORS tested 2026-12-19). Updates only while the app is open; no background push.",
+ntLine:"Line",ntStation:"Station",ntCheck:"Check next trains",ntPlatform:"Platform",ntTowards:"to",ntDelay:"Official delay / disruption flag; listen to station announcements",ntNormal:"No official delay flag",
+ntNoData:"No departure data (last train may have left, or service suspended). No time is invented; ask MTR.",ntCrowd:"Carriage loading: the open API has no such field; nothing is guessed. MTR Mobile has it.",
+ntLrt:"Light Rail next trains",ntLrtStop:"Light Rail stop",ntCars:"-car train",ntRead:"Read departures aloud",
+rampTitle:"Wheelchair portable ramp booking reminder",rampDesc:"Book via the MTR Care app (registration required), submit 30–90 minutes before travel; booking counts only after staff confirmation. You can also phone the station at least 1 hour ahead. This app only reminds; it does not book. Advance window per MTR's latest announcement.",
+rampWhen:"Arrival time at station",rampAdvance:"Remind me before (minutes)",rampAdd:"Add ramp booking reminder",rampNote:"The reminder goes into Booking reminders and can be exported to calendar.",
+helpTitle:"Non-emergency help card (big text)",helpIntro:"Tap a sentence to show staff in extra-large full-screen text. This WebApp does not reach staff directly; emergency call 999. Works offline.",
+helpCustom:"Write your own sentence",helpShow:"Show in big text",helpClose:"✕ Close",helpLang:"Display language",
+liftCheckTitle:"Check lift maintenance before leaving",liftCheckNote:"Real-time lift maintenance is not open data and cannot be fetched here; check via MTR Care or hotline before leaving. If under maintenance, change exit/station. This step is auto-added to your checklist.",
+voiceBtn:"🎤 Say station name",voiceListening:"Listening… text will appear for you to edit before searching",voiceNo:"Voice input is not supported on this device/browser; type or pick a favourite. Recordings are not stored.",
+trafficTitle:"Traffic news",trafficIntro:"Tap to check each line's official delay flag now (Next Train API isdelay). No fake background push; updates when you open the app.",
+trafficCheck:"Check line delay flags",trafficOk:"No delay flag",trafficBad:"Delay / disruption flagged",trafficFail:"Could not check (network/endpoint); will not pretend all is normal.",tdNotices:"Transport Department public transport notices (official)",
+mtrFacTitle:"Station accessibility, station by station"});
+
+LINKS.fastExit="http://www.mtr.com.hk/mtrmobile/ch/transport/fast-exit/";
+LINKS.tdNotices="https://www.td.gov.hk/en/traffic_notices/index_type_3.html";
+LINKS.mtrHours=id=>"https://www.mtr.com.hk/ch/customer/services/service_hours_search.php?query_type=search&station="+id;
+if(!S.favMtr)S.favMtr=[];
+if(S.helpCustom==null)S.helpCustom="";
+CHECK_TEXT.cb7={tc:"出發前查升降機維修（關愛共乘／港鐵熱線）",sc:"出发前查升降机维修（关爱共乘／港铁热线）",en:"Check lift maintenance before leaving (MTR Care / hotline)"};
+if(!CHECK_TEMPLATE.before.includes("cb7"))CHECK_TEMPLATE.before.push("cb7");
+SERVICES.push({id:"mtrRamp",phone:"28818888",phoneLabel:"2881 8888",defaultAdvance:0,
+ name:{tc:"港鐵輪椅活動摺板預約",sc:"港铁轮椅活动折板预约",en:"MTR wheelchair portable ramp booking"},
+ desc:{tc:"經「關愛共乘」App 預約（要登記），出行前30至90分鐘內提交，職員確認先算成功；亦可最少1小時前致電車站。呢度只做提醒，唔代預約。",sc:"经「关爱共乘」App 预约（要登记），出行前30至90分钟内提交，职员确认才算成功；亦可最少1小时前致电车站。这里只做提醒，不代预约。",en:"Book via MTR Care (registration required), submit 30–90 minutes before travel; confirmed only after staff reply. Or phone the station at least 1 hour ahead. Reminder only, no booking here."}});
+
+const HELP_SENTENCES=[
+ {tc:"我需要輪椅活動摺板，請幫我安排。",sc:"我需要轮椅活动折板，请帮我安排。",en:"I need the wheelchair portable ramp, please."},
+ {tc:"升降機壞咗，請問點樣去月台／出口？",sc:"升降机坏了，请问怎样去月台／出口？",en:"The lift is not working. How do I reach the platform / exit?"},
+ {tc:"有物件跌入路軌，請幫手。",sc:"有物件跌入路轨，请帮忙。",en:"Something has fallen onto the track. Please help."},
+ {tc:"我身體不適，需要職員協助。",sc:"我身体不适，需要职员协助。",en:"I feel unwell and need staff assistance."},
+ {tc:"我聽唔到廣播，請寫低俾我睇。",sc:"我听不到广播，请写下来给我看。",en:"I cannot hear announcements. Please write it down for me."},
+ {tc:"請問無障礙洗手間喺邊？",sc:"请问无障碍洗手间在哪里？",en:"Where is the accessible toilet, please?"}];
+function showHelpCard(text,lang){
+  let ov=$("#helpOverlay");
+  if(!ov){ov=document.createElement("div");ov.id="helpOverlay";ov.setAttribute("role","alertdialog");
+    ov.style.cssText="position:fixed;inset:0;z-index:999;background:#fff;color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center";
+    document.body.appendChild(ov)}
+  const L=lang||LANG;
+  ov.innerHTML=`<p style="font-size:clamp(2.2rem,9vw,4.5rem);font-weight:900;line-height:1.35;margin:0 0 32px">${esc(text)}</p>
+   <button type="button" class="primary" id="helpCloseBtn" style="min-height:72px;font-size:1.3em;padding:0 40px">${esc(I18N[L].helpClose)}</button>`;
+  ov.style.display="flex";
+  try{if(ov.requestFullscreen)ov.requestFullscreen().catch(()=>{})}catch(e){}
+  $("#helpCloseBtn").onclick=()=>{ov.style.display="none";
+    try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}};
+  $("#helpCloseBtn").focus()}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-help]");if(!b)return;
+  const i=+b.dataset.help;
+  const langSel=$("#helpLangSel");const L=langSel?langSel.value:LANG;
+  const text=i>=0?nameOfLang(HELP_SENTENCES[i],L):($("#helpCustomText")?$("#helpCustomText").value.trim():"");
+  if(text)showHelpCard(text,L)});
+function nameOfLang(o,L){return L==="en"?(o.en||o.tc):L==="zh-Hans"?(o.sc||o.tc):o.tc}
+function helpCardHtml(){return `<div class="card"><h2>🪧 ${esc(t("helpTitle"))}</h2><p>${esc(t("helpIntro"))}</p>
+ <label for="helpLangSel">${esc(t("helpLang"))}</label>
+ <select id="helpLangSel"><option value="zh-Hant" ${LANG==="zh-Hant"?"selected":""}>繁體中文</option>
+ <option value="zh-Hans" ${LANG==="zh-Hans"?"selected":""}>简体中文</option>
+ <option value="en" ${LANG==="en"?"selected":""}>English</option></select>
+ <div class="grid" style="margin-top:12px">${HELP_SENTENCES.map((s,i)=>
+  `<button type="button" class="bigbtn" data-help="${i}" style="text-align:left">${esc(nameOf(s))}</button>`).join("")}</div>
+ <label for="helpCustomText">${esc(t("helpCustom"))}</label>
+ <input id="helpCustomText" value="${esc(S.helpCustom||"")}">
+ <button type="button" class="primary" data-help="-1" style="margin-top:12px;min-height:64px">${esc(t("helpShow"))}</button></div>`}
+
+/* voice station search: recognition text shown editable before searching */
+function voiceFill(input,msgEl){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){if(msgEl)msgEl.textContent=t("voiceNo");announce(t("voiceNo"));return false}
+  try{const rec=new SR();rec.lang=LANG==="en"?"en-HK":"zh-HK";rec.interimResults=false;rec.maxAlternatives=1;
+    if(msgEl)msgEl.textContent=t("voiceListening");
+    rec.onresult=ev=>{const txt=ev.results[0][0].transcript||"";
+      input.value=txt;input.focus();input.dispatchEvent(new Event("input",{bubbles:true}));
+      if(msgEl)msgEl.textContent="🎤 "+txt};
+    rec.onerror=()=>{if(msgEl)msgEl.textContent=t("voiceNo")};
+    rec.start();return true}catch(e){if(msgEl)msgEl.textContent=t("voiceNo");return false}}
+
+/* pure: exit priority groups from facility list */
+function exitPriority(facs){
+  const g={lift:[],ramp:[],staff:[],paidLift:[],toilet:[]};
+  (facs||[]).forEach(f=>{
+    if(f.k==="AJ3"||f.k==="AJ4")g.lift.push(f);
+    else if(f.k==="AJ1"||f.k==="AJ2")g.ramp.push(f);
+    else if(f.k==="AJ5"||f.k==="AJ6"||f.k==="AJ7"||f.k==="AJ9")g.staff.push(f);
+    else if(f.k==="AJ8")g.paidLift.push(f);
+    else if(f.k==="MJ4"||f.k==="MJ5"||f.k==="MJ6")g.toilet.push(f)});
+  return g}
+/* pure: route search on station graph, transfer penalty 3 stops */
+function mtrRoute(data,fromId,toId){
+  if(!data||fromId===toId)return null;
+  const adj={};
+  const add=(a,b,line)=>{(adj[a]=adj[a]||[]).push({to:b,line})};
+  Object.entries(data.lines).forEach(([line,ids])=>{
+    for(let i=0;i+1<ids.length;i++){add(ids[i],ids[i+1],line);add(ids[i+1],ids[i],line)}});
+  (data.branchEdges||[]).forEach(([a,b,line])=>{add(a,b,line);add(b,a,line)});
+  /* same station, different official IDs per line (e.g. Hong Kong TCL 39 / AEL 44):
+     interchange edge, counts as transfer not a stop */
+  const byName={};data.stations.forEach(s=>{(byName[s.tc]=byName[s.tc]||[]).push(s.id)});
+  Object.values(byName).forEach(ids=>{if(ids.length>1)for(let i=0;i<ids.length;i++)
+    for(let j=0;j<ids.length;j++)if(i!==j)(adj[ids[i]]=adj[ids[i]]||[]).push({to:ids[j],line:null,xfer:true})});
+  const dist={},prev={},pq=[[0,fromId,null]];
+  dist[fromId+"|"]=0;
+  while(pq.length){
+    pq.sort((a,b)=>a[0]-b[0]);const [cost,node,line]=pq.shift();
+    const key=node+"|"+(line||"");
+    if(cost>(dist[key]??Infinity))continue;
+    if(node===toId){
+      const path=[];let cur=key;
+      while(cur){const [st,ln]=cur.split("|");path.unshift({station:st,line:ln||null});cur=prev[cur]}
+      const legs=[];let stops=0;
+      for(let i=1;i<path.length;i++){if(!path[i].line)continue;stops++;
+        const ln=path[i].line;
+        if(legs.length&&legs[legs.length-1].line===ln){legs[legs.length-1].to=path[i].station;legs[legs.length-1].stops++}
+        else legs.push({line:ln,from:path[i-1].station,to:path[i].station,stops:1})}
+      return{legs,stops,transfers:Math.max(0,legs.length-1),
+        estMins:Math.round(stops*2.2+Math.max(0,legs.length-1)*5)}}
+    (adj[node]||[]).forEach(e=>{
+      const nc=cost+(e.xfer?3:1)+(line&&e.line&&line!==e.line?3:0),nk=e.to+"|"+(e.line||line||"");
+      if(nc<(dist[nk]??Infinity)){dist[nk]=nc;prev[nk]=key;pq.push([nc,e.to,e.line])}})}
+  return null}
+function mtrFare(data,fromId,toId){
+  if(!data)return null;
+  const variants=id=>{const s=data.stations.find(x=>x.id===id);
+    return s?data.stations.filter(x=>x.tc===s.tc).map(x=>x.id):[id]};
+  for(const a of variants(fromId))for(const b of variants(toId)){
+    const ael=data.aelFares&&data.aelFares[a]&&data.aelFares[a][b];
+    if(ael)return{adult:ael[0],pwd:ael[1],single:ael[2],ael:true};
+    const f=data.fares&&data.fares[a]&&data.fares[a][b];
+    if(f)return{adult:f[0],pwd:f[1],single:f[2],ael:false}}
+  return null}
+/* pure: parse Next Train API payload */
+function parseNextTrain(json,line,code){
+  const d=json&&json.data&&json.data[line+"-"+code];
+  const dirs=[];
+  ["UP","DOWN"].forEach(dir=>{
+    const list=((d&&d[dir])||[]).filter(r=>r.valid!=="N").slice(0,4)
+      .map(r=>({dest:r.dest,plat:r.plat,time:r.time,ttnt:r.ttnt}));
+    if(list.length)dirs.push({dir,list})});
+  return{dirs,isdelay:!!json&&json.isdelay==="Y",status:json?json.status:null,
+    currTime:d?d.curr_time:(json?json.curr_time:"")}}
+function parseLrt(json){
+  const out=[];
+  ((json&&json.platform_list)||[]).forEach(p=>{
+    (p.route_list||[]).forEach(r=>out.push({platform:p.platform_id,route:r.route_no,
+      destTc:r.dest_ch,destEn:r.dest_en,timeTc:r.time_ch,timeEn:r.time_en,
+      cars:r.train_length,remarkTc:r.routeRemarkChi2||"",remarkEn:r.routeRemarkEng2||""}))});
+  const seen={},res=[];
+  out.forEach(r=>{const k=r.route+"|"+r.destTc+"|"+r.platform;
+    seen[k]=(seen[k]||0)+1;if(seen[k]<=2)res.push(r)});
+  return res}
+
+let MTRDATA=null,mtrDataPromise=null,mtrTimer=null;
+function loadMtrData(){
+  if(MTRDATA)return Promise.resolve(MTRDATA);
+  if(!mtrDataPromise)mtrDataPromise=fetchJSON("data/mtr.json",20000)
+    .then(d=>{MTRDATA=d;return d}).catch(e=>{mtrDataPromise=null;throw e});
+  return mtrDataPromise}
+function stName(id){const s=MTRDATA&&MTRDATA.stations.find(x=>x.id===id);
+  if(s)return nameOf(s);const e=MTR.stations.find(x=>x.id===id);return e?nameOf(e):id}
+function exitHtml(id){
+  const g=exitPriority(stationFac(id));
+  const fmt=list=>list.map(f=>esc(nameOf(MTR.cats[f.k]))+((LANG==="en"?f.e:f.z)?"（"+esc(LANG==="en"?f.e:f.z)+"）":"")).join("、");
+  const rows=[[t("mjLiftExit"),g.lift],[t("mjRampExit"),g.ramp],[t("mjStaffExit"),g.staff],
+    [t("mjPaidLift"),g.paidLift],[t("mjToiletAt"),g.toilet]].filter(([,v])=>v.length);
+  return rows.length?rows.map(([label,v])=>`<p style="margin:6px 0"><strong>${esc(label)}：</strong>${fmt(v)}</p>`).join("")
+    :`<p class="muted">${esc(t("fxNone"))}</p>`}
+function stationOptions(sel){
+  return MTRDATA.stations.map(s=>`<option value="${s.id}" ${s.id===sel?"selected":""}>${esc(nameOf(s))} (${esc(s.code)})</option>`).join("")}
+
+function renderMtr(){
+  const el=$("#panel-mtr");
+  el.innerHTML=`
+  <div class="card"><h2>🚇 ${esc(t("mjTitle"))}</h2><p>${esc(t("mjIntro"))}</p>
+   <div id="mjBody"><p class="muted">${esc(t("mjLoading"))}</p></div>
+   <p class="small muted">${esc(t("mjDataNote"))}</p></div>
+  <div class="card"><h2>⏱ ${esc(t("ntTitle"))}</h2><p>${esc(t("ntIntro"))}</p>
+   <div id="ntBody"><p class="muted">${esc(t("mjLoading"))}</p></div>
+   <div class="note">♿ ${esc(t("ntCrowd"))}</div></div>
+  <div class="card"><h2>🚪 ${esc(t("fxTitle"))}</h2><p>${esc(t("fxIntro"))}</p>
+   <div id="fxBody"><p class="muted">${esc(t("mjLoading"))}</p></div>
+   <div class="grid">${linkCard(LINKS.fastExit,t("fxOfficial"),"MTR Mobile")}</div></div>
+  <div class="card"><h2>♿ ${esc(t("rampTitle"))}</h2><p>${esc(t("rampDesc"))}</p>
+   <label for="rampWhen">${esc(t("rampWhen"))}</label><input id="rampWhen" type="datetime-local">
+   <label for="rampAdvance">${esc(t("rampAdvance"))}</label>
+   <input id="rampAdvance" type="number" min="30" max="90" value="90">
+   <p class="muted small">${esc(t("rampNote"))}</p>
+   <div class="row"><button type="button" class="primary" id="rampAdd" style="min-height:64px">${esc(t("rampAdd"))}</button>
+   <a class="btn" href="tel:+85228818888">📞 ${esc(t("mtrHotline"))} 2881 8888</a></div>
+   <div class="grid" style="margin-top:12px">${linkCard(LINKS.mtrCare,t("careApp"),t("careAppSub"))}</div></div>
+  <div class="card"><h2>🛗 ${esc(t("liftCheckTitle"))}</h2><div class="note">${esc(t("liftCheckNote"))}</div>
+   <div class="grid">${linkCard(LINKS.mtrCare,t("careApp"),t("careAppSub"))}
+   <a class="btn primary" style="min-height:76px" href="tel:+85228818888">📞 ${esc(t("mtrHotline"))} 2881 8888</a></div></div>
+  <div class="card"><h2>📢 ${esc(t("trafficTitle"))}</h2><p>${esc(t("trafficIntro"))}</p>
+   <button type="button" class="primary" id="trafficCheck" style="min-height:64px">${esc(t("trafficCheck"))}</button>
+   <div id="trafficBody" role="status"></div>
+   <div class="grid" style="margin-top:12px">${linkCard(LINKS.tdNotices,t("tdNotices"),"Transport Department")}</div></div>
+  <div id="helpSlot"></div>
+  <h2 style="margin:20px 4px 8px">♿ ${esc(t("mtrFacTitle"))}</h2>
+  <div id="mtrFacSlot"></div>`;
+  $("#helpSlot").innerHTML=helpCardHtml();
+  renderMtrFacilities($("#mtrFacSlot"));
+  $("#rampAdd").onclick=()=>{const when=$("#rampWhen").value;if(!when)return;
+    const adv=Math.min(90,Math.max(30,+$("#rampAdvance").value||90));
+    S.bookings.push({id:"r"+Date.now(),service:"mtrRamp",ride:when,advance:0,advanceMinutes:adv});
+    save();renderBooking();announce(t("saved"))};
+  $("#trafficCheck").onclick=checkTraffic;
+  loadMtrData().then(()=>{renderJourney();renderNextTrain();renderFastExit()})
+    .catch(()=>{["#mjBody","#ntBody","#fxBody"].forEach(s=>{
+      const b=$(s);if(b)b.innerHTML=`<div class="alert">${esc(t("mjLoadFail"))}</div>`})});
+}
+let mjFrom="2",mjTo="67";
+function renderJourney(){
+  const box=$("#mjBody");if(!box||!MTRDATA)return;
+  box.innerHTML=`
+   ${S.favMtr.length?`<p><strong>${esc(t("mjFav"))}：</strong>${S.favMtr.map(id=>
+     `<button type="button" class="chip" data-favmtr="${id}">${esc(stName(id))}</button>`).join("")}</p>`:""}
+   <label for="mjFrom">${esc(t("mjFrom"))}</label>
+   <div class="row"><select id="mjFrom" style="flex:1;min-width:0">${stationOptions(mjFrom)}</select>
+   <button type="button" class="narrow" id="mjVoiceFrom">${esc(t("voiceBtn"))}</button></div>
+   <input id="mjFromQ" placeholder="${esc(t("mtrSearch"))}" autocomplete="off" aria-label="${esc(t("mtrSearch"))}">
+   <label for="mjTo">${esc(t("mjTo"))}</label>
+   <div class="row"><select id="mjTo" style="flex:1;min-width:0">${stationOptions(mjTo)}</select>
+   <button type="button" class="narrow" id="mjVoiceTo">${esc(t("voiceBtn"))}</button></div>
+   <input id="mjToQ" placeholder="${esc(t("mtrSearch"))}" autocomplete="off" aria-label="${esc(t("mtrSearch"))}">
+   <p id="mjVoiceMsg" class="muted" role="status"></p>
+   <div class="row" style="margin-top:14px">
+    <button type="button" class="primary" id="mjGo" style="min-height:72px;flex:1;font-size:1.15em">${esc(t("mjGo"))}</button>
+    <button type="button" id="mjSwap" style="min-height:72px">${esc(t("mjSwap"))}</button>
+    <button type="button" id="mjFavAdd" style="min-height:72px">${esc(t("mjAddFav"))}</button></div>
+   <div id="mjResult" role="status"></div>`;
+  const filter=(q,sel)=>{const v=q.trim().toLowerCase();
+    const list=MTRDATA.stations.filter(s=>!v||s.tc.includes(v)||s.en.toLowerCase().includes(v)||s.code.toLowerCase()===v);
+    const cur=sel.value;
+    sel.innerHTML=list.map(s=>`<option value="${s.id}">${esc(nameOf(s))}</option>`).join("");
+    if(list.some(s=>s.id===cur))sel.value=cur};
+  $("#mjFromQ").oninput=e=>filter(e.target.value,$("#mjFrom"));
+  $("#mjToQ").oninput=e=>filter(e.target.value,$("#mjTo"));
+  $("#mjVoiceFrom").onclick=()=>voiceFill($("#mjFromQ"),$("#mjVoiceMsg"));
+  $("#mjVoiceTo").onclick=()=>voiceFill($("#mjToQ"),$("#mjVoiceMsg"));
+  $$("[data-favmtr]",box).forEach(b=>b.onclick=()=>{mjFrom=b.dataset.favmtr;renderJourney()});
+  $("#mjSwap").onclick=()=>{const a=$("#mjFrom").value;mjFrom=$("#mjTo").value;mjTo=a;renderJourney();planJourney()};
+  $("#mjFavAdd").onclick=()=>{const id=$("#mjFrom").value;
+    if(id&&!S.favMtr.includes(id)){S.favMtr.push(id);save()}mjFrom=id;renderJourney()};
+  $("#mjGo").onclick=planJourney;
+  planJourney();
+}
+function planJourney(){
+  const out=$("#mjResult");if(!out||!MTRDATA)return;
+  mjFrom=$("#mjFrom").value;mjTo=$("#mjTo").value;
+  if(mjFrom===mjTo){out.innerHTML=`<div class="note">${esc(t("mjSame"))}</div>`;return}
+  const r=mtrRoute(MTRDATA,mjFrom,mjTo);
+  if(!r){out.innerHTML=`<div class="alert">${esc(t("mjNoFare"))}</div>`;return}
+  const fare=mtrFare(MTRDATA,mjFrom,mjTo);
+  const legs=r.legs.map(l=>`<p style="margin:8px 0"><span class="tag teal">${esc(nameOf(MTR.lineNames[l.line]||{tc:l.line,en:l.line}))}</span>
+    <strong>${esc(stName(l.from))} → ${esc(stName(l.to))}</strong>
+    <span class="muted">(${l.stops} ${esc(t("mjStops"))})</span></p>`).join("");
+  out.innerHTML=`<div class="card" style="box-shadow:none;margin-top:16px">
+   <p style="font-size:1.35em;margin:.2em 0"><strong>${esc(stName(mjFrom))} → ${esc(stName(mjTo))}</strong></p>
+   ${legs}
+   <p><span class="tag">${r.stops} ${esc(t("mjStops"))}</span>
+   <span class="tag">${r.transfers} ${esc(t("mjTransfers"))}</span>
+   <span class="tag teal">${esc(t("mjEst"))} ${r.estMins} ${esc(t("mjMins"))}</span></p>
+   ${fare?`<p style="font-size:1.2em"><strong>${esc(t("mjFare"))}：HK$${fare.adult.toFixed(1)}</strong>
+     ${fare.pwd!=null?` · ${esc(t("mjFarePwd"))}：HK$${fare.pwd.toFixed(1)}`:""}
+     · ${esc(t("mjFareSingle"))}：HK$${fare.single.toFixed(1)}</p>`
+     :`<div class="note">${esc(t("mjNoFare"))}</div>`}
+   <p class="small muted">${esc(t("mjFareNote"))}</p>
+   <h3>${esc(stName(mjFrom))} — ${esc(t("mjExitAt"))}</h3>${exitHtml(mjFrom)}
+   <h3>${esc(stName(mjTo))} — ${esc(t("mjExitAt"))}</h3>${exitHtml(mjTo)}
+   <div class="note">🛗 ${esc(t("liftCheckNote"))}</div>
+   <p class="small muted">${esc(t("mjNoFirstLast"))}</p>
+   <div class="grid grid2">
+    ${linkCard(LINKS.mtrHours(mjFrom),t("mjFirstLast")+"："+stName(mjFrom),"mtr.com.hk")}
+    ${linkCard(LINKS.mtrHours(mjTo),t("mjFirstLast")+"："+stName(mjTo),"mtr.com.hk")}
+   </div>
+   <button type="button" id="mjRead" style="margin-top:12px">🔊 ${esc(t("readAloud"))}</button></div>`;
+  $("#mjRead").onclick=()=>speak(stName(mjFrom)+"。"+stName(mjTo)+"。"+
+    r.legs.map(l=>nameOf(MTR.lineNames[l.line]||{tc:l.line})+"，"+stName(l.from)+"，"+stName(l.to)).join("。")+
+    "。"+t("mjEst")+r.estMins+t("mjMins")+(fare?"。"+t("mjFare")+" "+fare.adult:""));
+}
+let ntLine="TWL",ntStation="1",lrtStop="600";
+function renderNextTrain(){
+  const box=$("#ntBody");if(!box||!MTRDATA)return;
+  const lineStations=(MTRDATA.lines[ntLine]||[]);
+  if(!lineStations.includes(ntStation))ntStation=lineStations[0];
+  box.innerHTML=`
+   <div class="row"><div style="flex:1"><label for="ntLine">${esc(t("ntLine"))}</label>
+   <select id="ntLine">${Object.keys(MTRDATA.lines).map(c=>
+     `<option value="${c}" ${c===ntLine?"selected":""}>${esc(nameOf(MTR.lineNames[c]))}</option>`).join("")}</select></div>
+   <div style="flex:1"><label for="ntStation">${esc(t("ntStation"))}</label>
+   <select id="ntStation">${lineStations.map(id=>
+     `<option value="${id}" ${id===ntStation?"selected":""}>${esc(stName(id))}</option>`).join("")}</select></div></div>
+   <button type="button" class="primary" id="ntCheck" style="min-height:64px;margin-top:12px">${esc(t("ntCheck"))}</button>
+   <div id="ntResult" role="status"></div>
+   <h3>🚊 ${esc(t("ntLrt"))}</h3>
+   <label for="lrtStop">${esc(t("ntLrtStop"))}</label>
+   <select id="lrtStop">${MTRDATA.lrStops.map(s=>
+     `<option value="${s.id}" ${s.id===lrtStop?"selected":""}>${esc(nameOf(s))} (${esc(s.code)})</option>`).join("")}</select>
+   <button type="button" class="primary" id="lrtCheck" style="min-height:64px;margin-top:12px">${esc(t("ntCheck"))}</button>
+   <div id="lrtResult" role="status"></div>`;
+  $("#ntLine").onchange=e=>{ntLine=e.target.value;renderNextTrain()};
+  $("#ntStation").onchange=e=>{ntStation=e.target.value};
+  $("#ntCheck").onclick=()=>{loadNextTrain();
+    clearInterval(mtrTimer);mtrTimer=setInterval(loadNextTrain,60000)};
+  $("#lrtStop").onchange=e=>{lrtStop=e.target.value};
+  $("#lrtCheck").onclick=loadLrt;
+}
+function codeName(code){const s=MTRDATA&&MTRDATA.stations.find(x=>x.code===code);
+  return s?nameOf(s):code}
+async function loadNextTrain(){
+  const out=$("#ntResult");if(!out)return;
+  const st=MTRDATA.stations.find(x=>x.id===ntStation);if(!st)return;
+  out.innerHTML=`<p class="muted">${esc(t("loading"))}</p>`;
+  try{
+    const lang=LANG==="en"?"EN":"TC";
+    const j=await fetchJSON(`https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=${ntLine}&sta=${st.code}&lang=${lang}`,15000);
+    const p=parseNextTrain(j,ntLine,st.code);
+    if(!p.dirs.length){out.innerHTML=`<div class="note">${esc(t("ntNoData"))}</div>`;return}
+    const speakText=[];
+    out.innerHTML=(p.isdelay?`<div class="alert">⚠ ${esc(t("ntDelay"))}</div>`
+      :`<p><span class="tag teal">${esc(t("ntNormal"))}</span></p>`)+
+     p.dirs.map(d=>`<h3>${esc(nameOf(MTR.lineNames[ntLine]))} · ${esc(stName(ntStation))}</h3>`+
+      d.list.map(r=>{speakText.push(t("ntTowards")+codeName(r.dest)+","+r.ttnt+t("minutes"));
+        return `<div class="eta-row"><div class="eta-min">${esc(r.ttnt)}<span style="font-size:.35em"> ${esc(t("minutes"))}</span></div>
+        <div><strong>${esc(t("ntTowards"))} ${esc(codeName(r.dest))}</strong><br>
+        <span class="muted">${esc(fmtTime(r.time.replace(" ","T")))} · ${esc(t("ntPlatform"))} ${esc(r.plat)}</span></div></div>`}).join("")).join("")+
+     `<p class="muted small">${esc(t("updatedAt"))}：${esc(p.currTime)} · ${esc(t("autoRefresh"))}</p>
+      <button type="button" id="ntRead">🔊 ${esc(t("ntRead"))}</button>`;
+    $("#ntRead").onclick=()=>speak(speakText.join("。"));
+  }catch(e){out.innerHTML=`<div class="alert">${esc(t("loadFail"))}</div>`}
+}
+async function loadLrt(){
+  const out=$("#lrtResult");if(!out)return;
+  out.innerHTML=`<p class="muted">${esc(t("loading"))}</p>`;
+  try{
+    const j=await fetchJSON(`https://rt.data.gov.hk/v1/transport/mtr/lrt/getSchedule?station_id=${lrtStop}&with_special=1`,15000);
+    const rows=parseLrt(j);
+    if(!rows.length){out.innerHTML=`<div class="note">${esc(t("ntNoData"))}</div>`;return}
+    out.innerHTML=rows.map(r=>`<div class="eta-row">
+      <div class="eta-min" style="font-size:1.6em">${esc(LANG==="en"?r.timeEn:r.timeTc)}</div>
+      <div><strong>${esc(r.route)} ${esc(t("ntTowards"))} ${esc(LANG==="en"?r.destEn:r.destTc)}</strong><br>
+      <span class="muted">${esc(t("ntPlatform"))} ${esc(r.platform)} · ${esc(r.cars)} ${esc(t("ntCars"))}
+      ${(LANG==="en"?r.remarkEn:r.remarkTc)?" · "+esc(LANG==="en"?r.remarkEn:r.remarkTc):""}</span></div></div>`).join("")+
+     `<p class="muted small">${esc(t("updatedAt"))}：${esc(fmtDateTime(new Date().toISOString()))}</p>`;
+  }catch(e){out.innerHTML=`<div class="alert">${esc(t("loadFail"))}</div>`}
+}
+let fxDest="67",fxExit="";
+function renderFastExit(){
+  const box=$("#fxBody");if(!box||!MTRDATA)return;
+  const g=exitPriority(stationFac(fxDest));
+  const opts=[...g.lift.map(f=>({f,rank:t("mjLiftExit")})),
+    ...g.ramp.map(f=>({f,rank:t("mjRampExit")})),
+    ...g.staff.map(f=>({f,rank:t("mjStaffExit")}))];
+  box.innerHTML=`
+   <label for="fxDest">${esc(t("fxDest"))}</label>
+   <select id="fxDest">${stationOptions(fxDest)}</select>
+   <h3>${esc(t("fxPickExit"))}</h3>
+   ${opts.length?`<div class="grid">${opts.map((o,i)=>{
+      const label=(LANG==="en"?o.f.e:o.f.z)||nameOf(MTR.cats[o.f.k]);
+      return `<button type="button" class="bigbtn ${i===0?"primary":""}" data-fxexit="${esc(label)}" style="text-align:left">
+        ${i===0?"🛗":"•"} ${esc(label)}<span>${esc(o.rank)} · ${esc(nameOf(MTR.cats[o.f.k]))}</span></button>`}).join("")}</div>`
+     :`<div class="note">${esc(t("fxNone"))}</div>`}
+   <div id="fxPlan">${fxExit?fxPlanHtml():""}</div>`;
+  $("#fxDest").onchange=e=>{fxDest=e.target.value;fxExit="";renderFastExit()};
+  $$("[data-fxexit]",box).forEach(b=>b.onclick=()=>{fxExit=b.dataset.fxexit;
+    $("#fxPlan").innerHTML=fxPlanHtml();announce(fxExit)});
+}
+function fxPlanHtml(){
+  return `<div class="card" style="box-shadow:none;margin-top:14px">
+   <h3>${esc(t("fxChecklist"))}：${esc(stName(fxDest))} ${esc(fxExit)}</h3>
+   <ol style="font-size:1.1em;line-height:1.7">
+    <li>${esc(t("fxStep1"))}</li><li>${esc(t("fxStep2"))}</li>
+    <li>${esc(t("fxStep3"))}</li><li>${esc(t("fxStep4"))}</li></ol>
+   <div class="grid">${linkCard(LINKS.fastExit,t("fxOfficial"),"MTR Mobile")}
+   ${linkCard(LINKS.mtrCare,t("careApp"),t("careAppSub"))}</div></div>`}
+async function checkTraffic(){
+  const out=$("#trafficBody");if(!out)return;
+  out.innerHTML=`<p class="muted">${esc(t("loading"))}</p>`;
+  try{await loadMtrData();
+    const reps={AEL:"HOK",DRL:"DIS",EAL:"SHT",ISL:"CEN",KTL:"KOT",SIL:"ADM",TCL:"HOK",TKL:"TKO",TML:"TAW",TWL:"CEN"};
+    const rows=await Promise.all(Object.entries(reps).map(async([line,code])=>{
+      try{const j=await fetchJSON(`https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=${line}&sta=${code}&lang=TC`,12000);
+        return{line,delay:j.isdelay==="Y"||j.status===0,ok:true}}
+      catch(e){return{line,ok:false}}}));
+    out.innerHTML=rows.map(r=>`<p style="margin:6px 0"><span class="tag ${r.ok&&!r.delay?"teal":""}">
+      ${esc(nameOf(MTR.lineNames[r.line]))}</span> ${r.ok?esc(r.delay?t("trafficBad"):t("trafficOk")):esc(t("trafficFail"))}</p>`).join("")+
+     `<p class="muted small">${esc(t("updatedAt"))}：${esc(fmtDateTime(new Date().toISOString()))}</p>`;
+  }catch(e){out.innerHTML=`<div class="alert">${esc(t("trafficFail"))}</div>`}
+}
+
+
 function renderPlaces(){const el=$("#panel-places");
   el.innerHTML=`<div class="card"><h2>${esc(t("placesTitle"))}</h2><p>${esc(t("placesIntro"))}</p>
   <h3>🚻 ${esc(t("mtrToilets"))}</h3><p>${esc(t("seeMtr"))}（${MTR.stations.filter(s=>hasFac(s.id,["MJ4","MJ5","MJ6"])).length} / ${MTR.stations.length}）</p>
@@ -553,7 +1013,7 @@ function renderBooking(){const el=$("#panel-booking");
     save();renderBooking();announce(t("saved"))};
   const now=Date.now();
   $("#bkList").innerHTML=S.bookings.slice().sort((a,b)=>a.ride<b.ride?-1:1).map(b=>{
-    const s=SERVICES.find(x=>x.id===b.service);const rd=bookingRemindDate(b.ride,b.advance);
+    const s=SERVICES.find(x=>x.id===b.service);const rd=b.advanceMinutes?new Date(new Date(b.ride)-b.advanceMinutes*60000):bookingRemindDate(b.ride,b.advance);
     const due=rd&&rd.getTime()<=now&&new Date(b.ride).getTime()>now;
     return `<li><strong>${esc(s?nameOf(s.name):b.service)}</strong><br>${esc(t("rideDate"))}：${esc(fmtDateTime(b.ride))}<br>
      ${esc(t("remindOn"))}：${esc(rd?fmtDateTime(rd.toISOString()):"")} ${due?`<span class="tag">${esc(t("dueSoon"))}</span>`:""}
@@ -561,7 +1021,7 @@ function renderBooking(){const el=$("#panel-booking");
      <button type="button" class="small" data-delbk="${esc(b.id)}">${esc(t("delete"))}</button></div></li>`}).join("")||'<li class="muted">—</li>';
   $$("[data-delbk]",el).forEach(b=>b.onclick=()=>{S.bookings=S.bookings.filter(x=>x.id!==b.dataset.delbk);save();renderBooking()});
   $("#bkIcs").onclick=()=>{const ev=S.bookings.map(b=>{const s=SERVICES.find(x=>x.id===b.service);
-      const rd=bookingRemindDate(b.ride,b.advance);
+      const rd=b.advanceMinutes?new Date(new Date(b.ride)-b.advanceMinutes*60000):bookingRemindDate(b.ride,b.advance);
       return{start:rd?rd.toISOString():b.ride,title:(s?nameOf(s.name):b.service)+" — "+t("addReminder"),
         desc:t("rideDate")+": "+b.ride+" "+(s?s.phoneLabel:"")}});
     download("accessmate-reminders.ics",makeICS(ev),"text/calendar")}}
@@ -600,6 +1060,7 @@ function renderEmergency(){const el=$("#panel-emergency");
   <a class="btn primary" style="min-height:80px" href="tel:182183">📞 ${esc(t("carerHotline"))}</a>
   <div class="row"><a class="btn" href="tel:1823">📞 ${esc(t("gov1823"))}</a>
   <a class="btn" href="tel:+85228818888">📞 ${esc(t("mtrHotline"))} 2881 8888</a></div></div></div>
+  <div id="helpSlotE"></div>
   <div class="card"><h2>${esc(t("myContacts"))}</h2>
   <div class="grid grid2">${S.contacts.map((c,i)=>`<div><a class="btn primary" style="width:100%;min-height:84px;flex-direction:column" href="tel:${esc(c.phone.replace(/[^0-9+]/g,""))}">📞 ${esc(c.name)}<span>${esc(c.phone)}</span></a>
    <button type="button" class="small" data-delcontact="${i}" style="margin-top:8px">${esc(t("delete"))}</button></div>`).join("")}</div>
@@ -1304,7 +1765,7 @@ function showUpdateBar(d){const bar=$("#updateBar");
   $("#updateLater").onclick=()=>{S.update.snoozeUntil=Date.now()+7*864e5;save();bar.classList.remove("show")};
   $("#updateSkip").onclick=()=>{S.update.skipVersion=d.version;save();bar.classList.remove("show")}}
 function renderAll(){applySettings();renderTabs();renderHome();renderRoute();renderBus();
-  renderAlight();renderMtr();renderPlaces();renderBooking();renderChecklist();renderEmergency();renderMore();
+  renderAlight();renderMtr();renderPlaces();renderBooking();renderChecklist();renderEmergency();{const hs=$("#helpSlotE");if(hs)hs.innerHTML=helpCardHtml()}renderMore();
   showTab(currentTab)}
 /* In-page autotest (used by tests/browser_test.py) */
 function runAutotest(){const results=[];const ok=(c,n)=>results.push([!!c,n]);
@@ -1363,6 +1824,11 @@ function runAutotest(){const results=[];const ok=(c,n)=>results.push([!!c,n]);
   document.dispatchEvent(new Event("visibilitychange"));
   ok($("#alightMsg")&&$("#alightMsg").textContent.length>0,"visibility return warning");
   alightRun=null;
+  ok(exitPriority([{k:"AJ3",z:"A出口"},{k:"AJ1",z:"B"},{k:"AJ5",z:"C"},{k:"MJ4",z:"D"}]).lift.length===1,"exit priority lift first");
+  ok(parseNextTrain({isdelay:"Y",data:{"TWL-CEN":{curr_time:"2026-12-19 16:30:54",UP:[{dest:"TSW",plat:"1",time:"2026-12-19 16:32:00",ttnt:"2",valid:"Y"}]}}},"TWL","CEN").isdelay===true,"next train parse delay");
+  ok(parseLrt({platform_list:[{platform_id:1,route_list:[{route_no:"614",dest_ch:"屯門碼頭",dest_en:"Tuen Mun Ferry Pier",time_ch:"18 分鐘",time_en:"18 min",train_length:2}]}]}).length===1,"lrt parse");
+  ok(HELP_SENTENCES.length>=5&&CHECK_TEMPLATE.before.includes("cb7"),"help sentences + lift checklist step");
+  ok(document.querySelectorAll("[data-help]").length>=5,"help card buttons rendered");
   const passed=results.filter(r=>r[0]).length;
   const div=document.createElement("div");div.id="autotestResult";
   div.textContent="AUTOTEST "+passed+"/"+results.length+" :: "+
@@ -1374,6 +1840,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const params=new URLSearchParams(location.search);
   if(params.get("demo")==="1"&&!S.demo)loadDemo();
   renderAll();
+  if(params.get("tab"))showTab(params.get("tab"));
   if(params.get("route")){showTab("bus");const inp=$("#busRoute");
     if(inp){inp.value=params.get("route").toUpperCase();
       searchRoute().then(()=>{const b=$("#busDirs [data-dir]");if(b)b.click();
@@ -1388,7 +1855,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   setTimeout(()=>checkUpdate(false),3000);
   if(params.get("autotest")==="1")setTimeout(runAutotest,300);
 });
-window.__AM={haversine,etaMinutes,classifyEta,bookingRemindDate,makeICS,alightStage,manualStage,versionNewer,normName,fareMatch,routeMapHtml,createRouteMap,tileUrl,fitZoom,bearingDeg,I18N,MTR,Platform};
+window.__AM={mtrRoute,mtrFare,exitPriority,parseNextTrain,parseLrt,HELP_SENTENCES,haversine,etaMinutes,classifyEta,bookingRemindDate,makeICS,alightStage,manualStage,versionNewer,normName,fareMatch,routeMapHtml,createRouteMap,tileUrl,fitZoom,bearingDeg,I18N,MTR,Platform};
 
 </script>
 </body>

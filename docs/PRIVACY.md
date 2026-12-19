@@ -55,3 +55,12 @@
   no whole-Hong-Kong offline download. The location dot updates in the foreground only;
   no background tracking.
 - **Clear everything** in More / Settings (including AI keys) at any time.
+
+## v1.3.0 港鐵功能私隱
+- 港鐵路線／車費係有日期標示嘅本機快照（`data/mtr.json`），查行程唔上傳起訖站。
+- Next Train／輕鐵／交通延誤查詢會向 data.gov.hk 官方端點傳送所揀路線／車站代碼
+  （查邊站就傳邊站），唔夾帶定位、唔夾帶個人資料。
+- 語音講站名用瀏覽器 Web Speech API，辨識可能經瀏覽器供應商伺服器處理（視裝置），
+  本程式唔儲存錄音，辨識文字只填入搜尋框俾你修改。
+- 常用站、求助卡自填句、摺板提醒只存你部裝置，匯出備份先會離開裝置；
+  AI Key 照舊匯出剔除。永不賣廣告、冇追蹤。

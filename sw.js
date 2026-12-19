@@ -1,7 +1,7 @@
-const CACHE = 'accessmate-hk-v3';
+const CACHE = 'accessmate-hk-v4';
 const TILE_CACHE = 'accessmate-tiles-v1';
 const TILE_LIMIT = 150; /* bounded: only recently viewed areas, no offline bulk download */
-const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'version.json', 'assets/icon-192.png', 'assets/icon-512.png', 'data/fares.json'];
+const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'version.json', 'assets/icon-192.png', 'assets/icon-512.png', 'data/fares.json', 'data/mtr.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

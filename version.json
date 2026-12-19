@@ -1,10 +1,10 @@
 {
- "version": "1.2.0",
+ "version": "1.3.0",
  "released": "2026-12-19",
  "url": "https://github.com/matthewksc1219/accessmate-hk",
  "notes": {
-  "zh-Hant": "v1.2.0：路線詳情真街道地圖（OpenStreetMap 瓦片，© OpenStreetMap contributors），選中站圖釘標籤、沿途站、附近車站、定位藍點、縮放／鎖定／全屏大掣；離線或瓦片失敗退回本機示意圖＋時間軸；瓦片可關閉，快取設上限。WebApp 限制寫清。",
-  "zh-Hans": "v1.2.0：路线详情真街道地图（OpenStreetMap 瓦片，© OpenStreetMap contributors），选中站图钉标签、沿途站、附近车站、定位蓝点、缩放／锁定／全屏大按钮；离线或瓦片失败退回本机示意图＋时间轴；瓦片可关闭，缓存设上限。WebApp 限制写清。",
-  "en": "v1.2.0: real street map on route detail (OpenStreetMap tiles, © OpenStreetMap contributors), selected-stop pin label, route stops, nearby stops, location dot, zoom/lock/fullscreen big buttons; offline or tile failure falls back to on-device schematic + timeline; tiles can be turned off, cache bounded. WebApp limits documented."
+  "zh-Hant": "v1.3.0：借鑑 MTR Mobile／關愛共乘模式（唔抄品牌介面）八項：港鐵簡易行程指南（官方站序路線、轉車、車費快照、升降機出口、首尾班官方連結）、快捷出站反推（先揀升降機出口）、Next Train／輕鐵實時到站、輪椅摺板預約提醒、非緊急求助大字卡、出發前升降機維修檢查、語音講站名、交通延誤標示。永不賣廣告、免登入；實時維修／車卡車門／載客欄位唔係開放數據，誠實標示唔估。",
+  "zh-Hans": "v1.3.0：借鉴 MTR Mobile／关爱共乘模式（不抄品牌介面）八项：港铁简易行程指南（官方站序路线、转车、车费快照、升降机出口、首尾班官方连结）、快捷出站反推（先选升降机出口）、Next Train／轻铁实时到站、轮椅折板预约提醒、非紧急求助大字卡、出发前升降机维修检查、语音讲站名、交通延误标示。永不卖广告、免登入；实时维修／车卡车门／载客栏位不是开放数据，诚实标示不估。",
+  "en": "v1.3.0: eight patterns borrowed from MTR Mobile / MTR Care (no branding copied): MTR simple journey planner (official station-order routes, interchanges, fare snapshot, lift exits, first/last official links), fast-exit reverse plan (lift exit first), Next Train / Light Rail real-time arrivals, wheelchair ramp booking reminder, non-emergency big-text help card, pre-departure lift-maintenance check, voice station search, traffic delay flags. No ads ever, no login; real-time lift maintenance, car/door and loading are not open data and are labelled honestly, never guessed."
  }
 }

@@ -1,4 +1,4 @@
-# 暢行伴 AccessMate HK — 無障礙出行助手 v1.2.0
+# 暢行伴 AccessMate HK — 無障礙出行助手 v1.3.0
 
 輪椅友善路線逐段核查、巴士到站、提示落車、港鐵無障礙設施、復康巴士／易達巴士預約提醒、
 出行清單、緊急聯絡。配合「港里知服務站」但係獨立程式。
@@ -77,4 +77,8 @@ python3 scripts/automate.py    # 一鍵：測試→密鑰掃描→打包 zip＋S
 - 私隱說明：`docs/PRIVACY.md`；用戶指南（三語）：`docs/USER_GUIDE.md`
 - 原生 App 路線圖：`docs/NATIVE_APP_ROADMAP.md`
 
-狀態：v1.2.0，名稱已定；商標／域名／社交帳號未查核，公開推廣前須查。GitHub 公開倉庫 accessmate-hk 已建立，Pages 上載進行中。
+狀態：v1.3.0，名稱已定；商標／域名／社交帳號未查核，公開推廣前須查。GitHub 公開倉庫 accessmate-hk 已建立，Pages 上載進行中。
+
+v1.3.0 新增（借鑑 MTR Mobile／關愛共乘模式）：港鐵簡易行程指南、快捷出站反推、
+Next Train／輕鐵實時到站、輪椅摺板預約提醒、非緊急求助大字卡、
+出發前升降機維修檢查、語音講站名、交通延誤標示。詳見 CHANGELOG。

@@ -55,7 +55,7 @@ report.append("密鑰／廣告／追蹤掃描：乾淨")
 DELIVER.mkdir(parents=True, exist_ok=True)
 include = ["index.html", "manifest.webmanifest", "sw.js", "version.json", "README.md", "README.zh-CN.md",
            "README.en.md", "產品比較.md", "測試報告.md", "CHANGELOG.md", "LICENSE",
-           "docs/PRIVACY.md", "docs/USER_GUIDE.md", "docs/NATIVE_APP_ROADMAP.md", "data/fares.json"]
+           "docs/PRIVACY.md", "docs/USER_GUIDE.md", "docs/NATIVE_APP_ROADMAP.md", "data/fares.json", "data/mtr.json"]
 files = []
 for rel in include:
     src = ROOT / rel

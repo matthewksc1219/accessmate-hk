@@ -145,3 +145,31 @@ the foreground only — it stops when locked/away and recalculates on return; do
 it as background tracking. Gestures: drag/pinch on the map; tap Lock map to scroll the
 page over the map; the timeline always scrolls the page. Turn off "Load real map tiles"
 if you do not want the tile server to know roughly which area you are viewing.
+
+## v1.3.0 港鐵出行（繁）
+- 簡易行程：揀起訖站（搜尋／語音／常用站）→路線、轉車、車費、升降機出口；
+  時間係估算，首尾班撳官方連結。輕鐵行程規劃未做，輕鐵到站有。
+- 快捷出站反推：先揀目的地升降機出口，再去 MTR Mobile 查車卡車門。
+- Next Train：開住程式先更新，60秒刷新；載客量官方開放數據冇。
+- 摺板提醒只係提醒，要喺關愛共乘登記預約、職員確認先算成功。
+- 求助大字卡離線用到，展示俾職員睇；緊急打999。
+- 出發前記得查升降機維修（關愛共乘／熱線），清單已加呢一步。
+
+## v1.3.0 港铁出行（简）
+- 简易行程：选起讫站（搜寻／语音／常用站）→路线、转车、车费、升降机出口；
+  时间是估算，首尾班按官方连结。轻铁行程规划未做，轻铁到站有。
+- 快捷出站反推：先选目的地升降机出口，再去 MTR Mobile 查车卡车门。
+- Next Train：开着程式才更新，60秒刷新；载客量官方开放数据没有。
+- 折板提醒只是提醒，要在关爱共乘登记预约、职员确认才算成功。
+- 求助大字卡离线可用，展示给职员看；紧急打999。
+- 出发前记得查升降机维修（关爱共乘／热线），清单已加这一步。
+
+## v1.3.0 MTR travel (EN)
+- Simple journey: pick origin/destination (search / voice / favourites) for route,
+  interchanges, fare and lift exits; time is an estimate, first/last via official link.
+  Light Rail journey planning is not included; Light Rail arrivals are.
+- Fast-exit reverse: pick the destination lift exit first, then check car/door in MTR Mobile.
+- Next Train updates only while open, every 60s; loading data is not in open data.
+- Ramp reminder only reminds; book in MTR Care, staff confirmation counts.
+- Help card works offline; show it to staff. Emergency: 999.
+- Check lift maintenance before leaving (MTR Care / hotline); checklist includes this step.

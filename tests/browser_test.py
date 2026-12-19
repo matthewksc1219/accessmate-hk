@@ -3,10 +3,14 @@
 Loads index.html?demo=1&autotest=1 (in-page checks incl. simulated GPS sequence,
 visibilitychange return warning, i18n parity, horizontal overflow), captures
 mobile/tablet/desktop screenshots and a print PDF. Screenshots stay local."""
-import pathlib, re, shutil, subprocess, sys
+import functools, http.server, pathlib, re, shutil, subprocess, sys, threading
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHOTS = ROOT / "screenshots"; SHOTS.mkdir(exist_ok=True)
-URL = (ROOT / "index.html").as_uri() + "?demo=1"
+_handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
+_server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _handler)
+threading.Thread(target=_server.serve_forever, daemon=True).start()
+BASE = f"http://127.0.0.1:{_server.server_address[1]}/index.html"
+URL = BASE + "?demo=1"
 CANDIDATES = [
     pathlib.Path.home() / ".cache/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-linux64/chrome-headless-shell",
     pathlib.Path(shutil.which("chromium") or "/nonexistent"),
@@ -43,7 +47,7 @@ run_chrome([f"--print-to-pdf={pdf}", "--no-pdf-header-footer", URL])
 ok(pdf.exists() and pdf.stat().st_size > 3000,
    f"print PDF generated ({pdf.stat().st_size if pdf.exists() else 0} bytes)")
 # route detail map screenshot (real tiles if network allows, schematic fallback otherwise)
-map_url = (ROOT / "index.html").as_uri() + "?route=70K&board=16"
+map_url = BASE + "?route=70K&board=16"
 res_map = run_chrome(["--dump-dom", "--window-size=390,844", map_url], timeout=180, budget=45000)
 ok("mapSlot" in res_map.stdout and ("routeMap" in res_map.stdout or "示意圖" in res_map.stdout),
    "route detail map or fallback rendered")
@@ -55,6 +59,23 @@ out = SHOTS / "mobile-map.png"
 run_chrome(["--window-size=390,844", f"--screenshot={out}", map_url], timeout=180, budget=45000)
 ok(out.exists() and out.stat().st_size > 5000,
    f"mobile-map screenshot captured ({out.stat().st_size if out.exists() else 0} bytes)")
+
+
+# v1.3 MTR page: journey planner, fast-exit reverse, next train, help card
+mtr_url = BASE + "?tab=mtr"
+res_mtr = run_chrome(["--dump-dom", "--window-size=390,844", mtr_url], timeout=120, budget=20000)
+for needle, name in [("港鐵簡易行程指南", "MTR journey planner rendered"),
+                     ("快捷出站反推", "fast-exit reverse rendered"),
+                     ("Next Train", "next train section rendered"),
+                     ("非緊急求助大字卡", "help card rendered"),
+                     ("輪椅活動摺板預約提醒", "ramp reminder rendered"),
+                     ("交通消息", "traffic news rendered"),
+                     ("估算", "journey time labelled estimate")]:
+    ok(needle in res_mtr.stdout, name)
+out = SHOTS / "mobile-mtr.png"
+run_chrome(["--window-size=390,844", f"--screenshot={out}", mtr_url], timeout=120, budget=20000)
+ok(out.exists() and out.stat().st_size > 5000,
+   f"mobile-mtr screenshot captured ({out.stat().st_size if out.exists() else 0} bytes)")
 
 failed = [n for c, n in checks if not c]
 print(f"\n{len(checks)-len(failed)}/{len(checks)} browser checks passed")

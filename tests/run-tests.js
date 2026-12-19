@@ -21,11 +21,13 @@ const sandbox = {};
 vm.createContext(sandbox);
 ["haversine","etaMinutes","classifyEta","bookingRemindDate","icsEscape","makeICS",
  "alightStage","manualStage","versionNewer","normName","fareMatch",
- "lonToWorldX","latToWorldY","worldXToLon","worldYToLat","tileUrl","fitZoom","bearingDeg"].forEach(n =>
+ "lonToWorldX","latToWorldY","worldXToLon","worldYToLat","tileUrl","fitZoom","bearingDeg",
+ "exitPriority","mtrRoute","mtrFare","parseNextTrain","parseLrt"].forEach(n =>
   vm.runInContext(extractFn(html, n), sandbox));
 const { haversine, etaMinutes, classifyEta, bookingRemindDate, makeICS,
         alightStage, manualStage, versionNewer, fareMatch,
-        lonToWorldX, latToWorldY, worldXToLon, worldYToLat, tileUrl, fitZoom, bearingDeg } = sandbox;
+        lonToWorldX, latToWorldY, worldXToLon, worldYToLat, tileUrl, fitZoom, bearingDeg,
+        exitPriority, mtrRoute, mtrFare, parseNextTrain, parseLrt } = sandbox;
 
 /* distance */
 ok(haversine(22.3, 114.17, 22.3, 114.17) === 0, "haversine zero");
@@ -102,6 +104,35 @@ ok(Object.keys(MTR.fac).length === 98, "MTR facility rows for 98 station ids (in
 ok(MTR.stations.every(s => s.tc && s.en && s.lines.length), "MTR stations named with lines");
 const adm = MTR.stations.find(s => s.tc === "金鐘");
 ok(adm && (MTR.fac[adm.id] || []).some(f => f.k === "AJ3"), "Admiralty has unpaid-area lift (AJ3)");
+
+/* v1.3 MTR planner on official snapshot */
+const mtrData = JSON.parse(fs.readFileSync(path.join(ROOT, "data/mtr.json"), "utf8"));
+ok(mtrData.stations.length === 100 && mtrData.lrStops.length === 68, "mtr snapshot 100 stations + 68 LR stops");
+const idOf = tc => mtrData.stations.find(s => s.tc === tc).id;
+let r = mtrRoute(mtrData, idOf("上水"), idOf("落馬洲"));
+ok(r && r.stops === 1 && r.legs[0].line === "EAL", "branch Sheung Shui->Lok Ma Chau direct");
+r = mtrRoute(mtrData, idOf("將軍澳"), idOf("康城"));
+ok(r && r.stops === 1 && r.legs[0].line === "TKL", "branch Tseung Kwan O->LOHAS Park direct");
+r = mtrRoute(mtrData, idOf("中環"), idOf("沙田"));
+ok(r && r.transfers >= 1 && r.estMins > r.stops, "interchange route Central->Sha Tin transfers=" + (r && r.transfers));
+ok(mtrRoute(mtrData, idOf("中環"), idOf("中環")) === null, "same station null");
+let f = mtrFare(mtrData, idOf("中環"), idOf("金鐘"));
+ok(f && f.adult === 4.9 && f.pwd === 2.0, "fare Central->Admiralty 4.9 / PWD 2.0");
+f = mtrFare(mtrData, idOf("香港"), idOf("機場"));
+ok(f && f.ael && f.pwd === null, "AEL fare, PWD honestly null");
+ok(mtrFare(mtrData, idOf("中環"), idOf("機場")) === null, "unmatched combined fare not invented");
+const g = exitPriority([{k:"AJ5",z:"c"},{k:"AJ3",z:"a"},{k:"AJ1",z:"b"},{k:"MJ4",z:"d"}]);
+ok(g.lift[0].z === "a" && g.ramp[0].z === "b" && g.staff[0].z === "c", "exit priority lift>ramp>staff");
+const nt = parseNextTrain({isdelay:"N",data:{"TWL-CEN":{curr_time:"2026-12-19 16:30:54",
+  UP:[{dest:"TSW",plat:"1",time:"2026-12-19 16:32:00",ttnt:"2",valid:"Y"}]}}}, "TWL", "CEN");
+ok(nt.dirs[0].list[0].ttnt === "2" && nt.isdelay === false, "next train parse");
+ok(parseLrt({platform_list:[{platform_id:1,route_list:[
+  {route_no:"614",dest_ch:"屯門碼頭",dest_en:"TMFP",time_ch:"18 分鐘",time_en:"18 min",train_length:2},
+  {route_no:"614",dest_ch:"屯門碼頭",dest_en:"TMFP",time_ch:"28 分鐘",time_en:"28 min",train_length:2},
+  {route_no:"614",dest_ch:"屯門碼頭",dest_en:"TMFP",time_ch:"38 分鐘",time_en:"38 min",train_length:2}]}]}).length === 2,
+  "lrt next two per route/platform");
+ok(html.includes("cb7") && html.includes("helpOverlay") && html.includes("SpeechRecognition"),
+   "lift checklist step + help card + voice search present");
 /* privacy / no ads / no tracking */
 ok(!/googletagmanager|google-analytics|adsbygoogle|doubleclick|facebook\.net\/.*fbevents/i.test(html),
    "no ads / no tracking scripts");
@@ -118,10 +149,10 @@ ok(html.includes("wakeLock") && html.includes("visibilitychange"), "wake lock + 
 ok(!/silent.*audio|無聲音樂.*繞過/.test(html) || html.includes("No silent-audio"), "no silent-audio trick");
 /* files */
 ["manifest.webmanifest","sw.js","version.json","assets/icon-192.png","assets/icon-512.png",
- "assets/icon.svg","README.md","產品比較.md","測試報告.md","data/fares.json"].forEach(f =>
+ "assets/icon.svg","README.md","產品比較.md","測試報告.md","data/fares.json","data/mtr.json"].forEach(f =>
   ok(fs.existsSync(path.join(ROOT, f)), "exists " + f));
 const ver = JSON.parse(fs.readFileSync(path.join(ROOT, "version.json"), "utf8"));
-ok(ver.version === "1.2.0" && ver.notes["zh-Hant"] && ver.notes["zh-Hans"] && ver.notes.en,
+ok(ver.version === "1.3.0" && ver.notes["zh-Hant"] && ver.notes["zh-Hans"] && ver.notes.en,
    "version.json trilingual notes");
 console.log(`\n${pass}/${pass + fail} tests passed`);
 process.exit(fail ? 1 : 0);
