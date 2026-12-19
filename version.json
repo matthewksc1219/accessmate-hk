@@ -1,10 +1,10 @@
 {
- "version": "1.3.0",
+ "version": "1.3.1",
  "released": "2026-12-19",
  "url": "https://github.com/matthewksc1219/accessmate-hk",
  "notes": {
-  "zh-Hant": "v1.3.0：借鑑 MTR Mobile／關愛共乘模式（唔抄品牌介面）八項：港鐵簡易行程指南（官方站序路線、轉車、車費快照、升降機出口、首尾班官方連結）、快捷出站反推（先揀升降機出口）、Next Train／輕鐵實時到站、輪椅摺板預約提醒、非緊急求助大字卡、出發前升降機維修檢查、語音講站名、交通延誤標示。永不賣廣告、免登入；實時維修／車卡車門／載客欄位唔係開放數據，誠實標示唔估。",
-  "zh-Hans": "v1.3.0：借鉴 MTR Mobile／关爱共乘模式（不抄品牌介面）八项：港铁简易行程指南（官方站序路线、转车、车费快照、升降机出口、首尾班官方连结）、快捷出站反推（先选升降机出口）、Next Train／轻铁实时到站、轮椅折板预约提醒、非紧急求助大字卡、出发前升降机维修检查、语音讲站名、交通延误标示。永不卖广告、免登入；实时维修／车卡车门／载客栏位不是开放数据，诚实标示不估。",
-  "en": "v1.3.0: eight patterns borrowed from MTR Mobile / MTR Care (no branding copied): MTR simple journey planner (official station-order routes, interchanges, fare snapshot, lift exits, first/last official links), fast-exit reverse plan (lift exit first), Next Train / Light Rail real-time arrivals, wheelchair ramp booking reminder, non-emergency big-text help card, pre-departure lift-maintenance check, voice station search, traffic delay flags. No ads ever, no login; real-time lift maintenance, car/door and loading are not open data and are labelled honestly, never guessed."
+  "zh-Hant": "v1.3.1：自動定位。已允許定位就開程式自動顯示附近路線，唔使撳掣；未決定顯示特大「允許定位睇附近路線」大掣連私隱一句，撳一次允許後以後自動；已拒絕顯示重新允許指引加手動搜尋，唔反覆彈窗。設定「開啟時自動定位」開關預設開可關；返前景節流更新，背景唔追蹤；附近列表顯示定位準確度、更新時間同距離排序。座標只喺裝置即時用，唔儲存唔上傳。",
+  "zh-Hans": "v1.3.1：自动定位。已允许定位就开程式自动显示附近路线，不用按键；未决定显示特大「允许定位看附近路线」大按钮连私隐一句，按一次允许后以后自动；已拒绝显示重新允许指引加手动搜寻，不反覆弹窗。设定「开启时自动定位」开关预设开可关；返前景节流更新，背景不追踪；附近列表显示定位准确度、更新时间与距离排序。坐标只在装置即时用，不储存不上载。",
+  "en": "v1.3.1: Auto-locate. If location is already allowed, nearby routes appear automatically on open; if undecided, one extra-large allow button with a privacy line — allow once and it is automatic after that; if denied, re-allow guidance plus manual search, no nagging pop-ups. Auto-locate setting on by default, can be turned off; throttled refresh on return to foreground, never background tracking; accuracy, update time and distance order shown. Coordinates instant-only on device, never stored or uploaded."
  }
 }

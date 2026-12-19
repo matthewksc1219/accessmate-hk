@@ -1,4 +1,4 @@
-# AccessMate HK 暢行伴 — Accessible Travel Helper v1.3.0
+# AccessMate HK 暢行伴 — Accessible Travel Helper v1.3.1
 
 Segment-by-segment wheelchair route checking, bus arrivals, alighting alerts,
 MTR barrier-free facilities, Rehabus / Easy-Access Bus booking reminders,

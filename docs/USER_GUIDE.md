@@ -173,3 +173,44 @@ if you do not want the tile server to know roughly which area you are viewing.
 - Ramp reminder only reminds; book in MTR Care, staff confirmation counts.
 - Help card works offline; show it to staff. Emergency: 999.
 - Check lift maintenance before leaving (MTR Care / hotline); checklist includes this step.
+
+## v1.3.1 自動定位（繁）
+- 開程式自動顯示附近路線，唔使撳掣：之前允許過定位就即刻定位載入。
+- 第一次未決定：主頁頂部有特大「允許定位睇附近路線」大掣，撳一次、瀏覽器問嗰陣揀「允許」，
+  之後開程式自動定位。座標只喺裝置即時計距離，唔儲存、唔上傳。
+- 如果之前拒絕咗：程式唔會反覆彈窗，會顯示點喺瀏覽器設定重新允許（iPhone Safari 網站設定→位置；
+  Android Chrome 網站設定→權限→位置），改完撳重試，或者用手動搜尋路線／車站。
+- 唔想自動定位：主頁附近路線卡或者「更多／設定」關閉「開啟時自動定位」（預設開），
+  之後保留手動定位大掣，選擇會記住。
+- 定位期間收藏／常用站照常顯示，唔會白畫面；定位成功自動更新附近列表，
+  顯示定位準確度、更新時間，附近車站按距離排序。定位失敗／超時會誠實提示加重大試大掣。
+- WebApp 界線：返前景先節流重新定位更新（最密約 60 秒一次，唔頻繁耗電）；
+  背景／鎖屏唔追蹤、唔定位，唔好當背景追蹤用。
+
+## v1.3.1 自动定位（简）
+- 开程式自动显示附近路线，不用按键：之前允许过定位就即刻定位载入。
+- 第一次未决定：主页顶部有特大「允许定位看附近路线」大按钮，按一次、浏览器问时选「允许」，
+  之后开程式自动定位。坐标只在装置即时计距离，不储存、不上载。
+- 如果之前拒绝了：程式不会反覆弹窗，会显示怎样在浏览器设定重新允许（iPhone Safari 网站设定→位置；
+  Android Chrome 网站设定→权限→位置），改完按重试，或者用手动搜寻。
+- 不想自动定位：在主页附近路线卡或「更多／设定」关闭「开启时自动定位」（预设开），
+  之后保留手动定位大按钮，选择会记住。
+- 定位期间收藏／常用站照常显示，不会白画面；成功后自动更新附近列表，
+  显示定位准确度、更新时间，附近车站按距离排序。失败／超时会诚实提示加重重试大按钮。
+- WebApp 界线：返前景才节流重新定位（最密约 60 秒一次）；背景／锁屏不追踪、不定位。
+
+## v1.3.1 Auto-locate (EN)
+- Nearby routes appear automatically on open, no tap needed, if location was allowed before.
+- First time (undecided): an extra-large "Allow location to see nearby routes" button sits at
+  the top of the home nearby card. Tap once and choose Allow; after that it is automatic.
+  Coordinates are used instantly on your device only, never stored or uploaded.
+- If you denied before: no nagging pop-ups. The app shows how to re-allow in browser site
+  settings (iPhone Safari: site settings → Location; Android Chrome: site settings →
+  Permissions → Location), then retry, or search manually.
+- To turn it off: switch off "Auto-locate on open" on the home nearby card or in
+  More / Settings (on by default). The manual locate button stays; your choice is remembered.
+- Favourites stay visible while locating (no blank screen). On success the nearby list
+  updates with accuracy, update time and stops sorted by distance. Failure/timeout shows
+  an honest message with a big retry button.
+- WebApp limits: re-locates (throttled, at most about once a minute) only when you return
+  to the foreground. No background tracking, no locating while locked or away.

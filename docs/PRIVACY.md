@@ -64,3 +64,14 @@
   本程式唔儲存錄音，辨識文字只填入搜尋框俾你修改。
 - 常用站、求助卡自填句、摺板提醒只存你部裝置，匯出備份先會離開裝置；
   AI Key 照舊匯出剔除。永不賣廣告、冇追蹤。
+
+## v1.3.1 自動定位私隱
+- 自動定位只喺你之前已允許定位、而且「開啟時自動定位」開關開住嗰陣，先喺開程式／
+  返前景（節流，最密約 60 秒一次）即時攞一次位置計附近車站距離。
+- 未決定權限時唔會自動彈窗，要你撳特大允許大掣先會問；已拒絕唔反覆彈，
+  只顯示重新允許指引同手動搜尋後備。
+- 座標即時用完即棄：唔儲存、唔上傳、唔寫入備份、唔送去 AI；附近到站查詢只傳車站編號。
+- 背景／鎖屏唔追蹤、唔定位。關閉自動定位開關後，只會喺你撳手動定位掣先定位。
+- Auto-locate (EN): only when permission was already granted and the setting is on;
+  prompt state never auto-pops, denied state never nags; coordinates instant-only,
+  never stored/uploaded/backed up/sent to AI; no background tracking.

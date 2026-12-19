@@ -77,6 +77,29 @@ run_chrome(["--window-size=390,844", f"--screenshot={out}", mtr_url], timeout=12
 ok(out.exists() and out.stat().st_size > 5000,
    f"mobile-mtr screenshot captured ({out.stat().st_size if out.exists() else 0} bytes)")
 
+# v1.3.1 auto-locate: mock permission granted / prompt / denied
+for state, needles in [
+    ("granted", [("示範定位", "auto-locate granted shows nearby without tap"),
+                 ("定位準確度約", "accuracy shown"),
+                 ("定位更新時間", "updated time shown"),
+                 ("其他附近車站（按距離）", "other stops distance-sorted")]),
+    ("prompt", [("允許定位睇附近路線", "prompt state extra-large allow button"),
+                ("唔儲存、唔上傳", "prompt privacy line")]),
+    ("denied", [("定位權限已拒絕", "denied state guide"),
+                ("唔會反覆彈窗", "denied no-nag promise"),
+                ("手動搜尋路線", "denied manual search fallback")]),
+]:
+    res_g = run_chrome(["--dump-dom", "--window-size=390,844", BASE + f"?geo={state}"],
+                       timeout=120, budget=20000)
+    for needle, name in needles:
+        ok(needle in res_g.stdout, f"{state}: {name}")
+    ok("開啟時自動定位" in res_g.stdout, f"{state}: auto-locate toggle rendered")
+out = SHOTS / "mobile-autolocate.png"
+run_chrome(["--window-size=390,844", f"--screenshot={out}", BASE + "?geo=prompt"],
+           timeout=120, budget=20000)
+ok(out.exists() and out.stat().st_size > 5000,
+   f"mobile-autolocate screenshot captured ({out.stat().st_size if out.exists() else 0} bytes)")
+
 failed = [n for c, n in checks if not c]
 print(f"\n{len(checks)-len(failed)}/{len(checks)} browser checks passed")
 sys.exit(1 if failed else 0)

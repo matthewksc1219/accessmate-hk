@@ -22,12 +22,14 @@ vm.createContext(sandbox);
 ["haversine","etaMinutes","classifyEta","bookingRemindDate","icsEscape","makeICS",
  "alightStage","manualStage","versionNewer","normName","fareMatch",
  "lonToWorldX","latToWorldY","worldXToLon","worldYToLat","tileUrl","fitZoom","bearingDeg",
- "exitPriority","mtrRoute","mtrFare","parseNextTrain","parseLrt"].forEach(n =>
+ "exitPriority","mtrRoute","mtrFare","parseNextTrain","parseLrt",
+ "autoLocateDecision","shouldRelocate","nearestStops"].forEach(n =>
   vm.runInContext(extractFn(html, n), sandbox));
 const { haversine, etaMinutes, classifyEta, bookingRemindDate, makeICS,
         alightStage, manualStage, versionNewer, fareMatch,
         lonToWorldX, latToWorldY, worldXToLon, worldYToLat, tileUrl, fitZoom, bearingDeg,
-        exitPriority, mtrRoute, mtrFare, parseNextTrain, parseLrt } = sandbox;
+        exitPriority, mtrRoute, mtrFare, parseNextTrain, parseLrt,
+        autoLocateDecision, shouldRelocate, nearestStops } = sandbox;
 
 /* distance */
 ok(haversine(22.3, 114.17, 22.3, 114.17) === 0, "haversine zero");
@@ -133,6 +135,26 @@ ok(parseLrt({platform_list:[{platform_id:1,route_list:[
   "lrt next two per route/platform");
 ok(html.includes("cb7") && html.includes("helpOverlay") && html.includes("SpeechRecognition"),
    "lift checklist step + help card + voice search present");
+/* v1.3.1 auto-locate: permission states, throttle, distance sort */
+ok(autoLocateDecision("granted", true) === "auto", "auto-locate granted -> auto");
+ok(autoLocateDecision("prompt", true) === "prompt" && autoLocateDecision("unknown", true) === "prompt",
+   "auto-locate prompt/unknown -> big allow button, no auto pop-up");
+ok(autoLocateDecision("denied", true) === "denied", "auto-locate denied -> guide, no nagging");
+ok(autoLocateDecision("granted", false) === "manual" && autoLocateDecision("prompt", false) === "manual",
+   "auto-locate off -> manual button");
+ok(shouldRelocate(0, 1000, 60000) && !shouldRelocate(1000, 30000, 60000) &&
+   shouldRelocate(1000, 61000, 60000), "foreground re-locate throttled to 60s");
+const ns = nearestStops([
+  { stop: "far", lat: "22.40", long: "114.20" },
+  { stop: "near", lat: "22.3005", long: "114.1705" },
+  { stop: "mid", lat: "22.31", long: "114.18" },
+  { stop: "bad", lat: "", long: "" }], 22.30, 114.17, 3);
+ok(ns.length === 3 && ns[0].s.stop === "near" && ns[1].s.stop === "mid" && ns[2].s.stop === "far" &&
+   ns[0].d < ns[1].d && ns[1].d < ns[2].d, "nearest stops sorted by distance, bad coords dropped");
+ok(html.includes("navigator.permissions.query") && html.includes("autoLocateToggle") &&
+   html.includes("允許定位睇附近路線") && html.includes("唔會反覆彈窗"),
+   "permissions API + toggle + prompt/denied copy present");
+ok(/autoLocate:true/.test(html), "auto-locate default on");
 /* privacy / no ads / no tracking */
 ok(!/googletagmanager|google-analytics|adsbygoogle|doubleclick|facebook\.net\/.*fbevents/i.test(html),
    "no ads / no tracking scripts");
@@ -152,7 +174,7 @@ ok(!/silent.*audio|無聲音樂.*繞過/.test(html) || html.includes("No silent-
  "assets/icon.svg","README.md","產品比較.md","測試報告.md","data/fares.json","data/mtr.json"].forEach(f =>
   ok(fs.existsSync(path.join(ROOT, f)), "exists " + f));
 const ver = JSON.parse(fs.readFileSync(path.join(ROOT, "version.json"), "utf8"));
-ok(ver.version === "1.3.0" && ver.notes["zh-Hant"] && ver.notes["zh-Hans"] && ver.notes.en,
+ok(ver.version === "1.3.1" && ver.notes["zh-Hant"] && ver.notes["zh-Hans"] && ver.notes.en,
    "version.json trilingual notes");
 console.log(`\n${pass}/${pass + fail} tests passed`);
 process.exit(fail ? 1 : 0);

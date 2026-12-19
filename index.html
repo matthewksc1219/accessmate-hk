@@ -150,14 +150,14 @@ body.contrast .map-pin{border-color:#000}body.contrast .map-pin.selected{backgro
 <section class="panel" id="panel-more"></section>
 </main>
 <footer><p data-i18n="footerNote">本程式係輔助工具，唔保證路線／設施／班次即時可用。出行前請向營辦商確認。緊急致電 999。</p>
-<p class="small">暢行伴 AccessMate HK v<span id="verLabel">1.2.0</span> · <span data-i18n="noAds">永不賣廣告、無追蹤</span></p></footer>
+<p class="small">暢行伴 AccessMate HK v<span id="verLabel">1.3.1</span> · <span data-i18n="noAds">永不賣廣告、無追蹤</span></p></footer>
 <div class="updatebar" id="updateBar" role="alertdialog" aria-labelledby="updateText">
  <p id="updateText" style="margin:0 0 12px"></p>
  <div class="row"><button type="button" id="updateNow" class="primary"></button><button type="button" id="updateLater"></button><button type="button" id="updateSkip"></button></div>
 </div>
 <script>
 "use strict";
-const APP_VERSION="1.3.0";
+const APP_VERSION="1.3.1";
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 </script>
@@ -177,7 +177,7 @@ bookingTitle:"復康巴士／易達巴士預約提醒",bookingIntro:"呢度只�
 checkTitle:"出行清單",stageBefore:"出發前",stageDuring:"途中",stageHome:"返到屋企",addItem:"加自己嘅項目",printList:"列印清單",resetList:"重設範本",
 emergencyTitle:"緊急聯絡",emergency999:"緊急 999",carerHotline:"照顧者支援專線 182183（24 小時）",gov1823:"政府熱線 1823",myContacts:"家人／照顧者聯絡",contactName:"姓名／稱呼",contactPhone:"電話",addContact:"加入聯絡人",emergencyCard:"緊急卡（自己填，只存裝置）",cardName:"姓名",cardNote:"重要備註（例如：電動輪椅、溝通需要、藥物敏感——自己決定寫乜）",printCard:"列印緊急卡",
 moreTitle:"更多／設定",settings:"顯示設定",dataTitle:"資料管理",exportData:"匯出備份（JSON，唔包 AI Key）",importData:"匯入備份",clearAll:"清除所有本機資料",confirmClear:"真係清除全部？呢個動作唔可以還原。",aiTitle:"AI 助手（自帶 Key，最多 5 個）",aiIntro:"本地優先：Ollama／LM Studio 完全喺自己電腦運行，唔上傳，最私隱。雲端 Key 只作可選，免費唔綁卡優先，付費明示、費用自付。Key 只存呢部裝置，匯出備份會剔除。唔好將行程、健康、位置資料送去雲端 AI。無 Key 本機基本功能照用。",aiSlot:"Key 位置",provider:"供應商",apiKey:"API Key（只存裝置）",saveKey:"儲存 Key",deleteKey:"刪除 Key",localRule:"本機小助手（唔係 AI）",localRulePh:"例如：邊度有無障礙廁所？點預約復康巴士？",ask:"問",aboutTitle:"關於",nameCandidates:"名稱已定：暢行伴 AccessMate HK（Kenny 2026-12-19 揀定）。商標／域名／社交帳號未查，公開推廣前要查。",platformNote:"平台：只上 GitHub（Pages），唔放 Cloudflare。敏感程式，永不賣廣告。",updateTitle:"新版本提示",checkUpdate:"立即檢查更新",upToDate:"已係最新版本（或者離線查唔到，唔會煩你）。",updateAvailable:"有新版本",updateNow:"更新",updateLater:"稍後 7 日",updateSkip:"跳過呢個版本",
-delete:"刪除",add:"加入",close:"關閉",sourceNote:"來源",verifiedOn:"核實日期"},
+autoLocate:"開啟時自動定位",autoLocateNote:"開程式自動顯示附近路線；返前景會節流更新。WebApp 背景唔追蹤，鎖屏／切走唔會定位。座標只喺裝置即時用，唔儲存唔上傳。",allowLocate:"允許定位睇附近路線",locatePrivacy:"座標只喺呢部裝置即時計距離，唔儲存、唔上傳。撳一次允許，之後開程式自動定位。",locateDenied:"定位權限已拒絕",locateDeniedGuide:"唔會反覆彈窗。要重新允許：iPhone Safari 撳網址列「大小／網站設定」→網站設定→位置→允許；Android Chrome 撳網址列鎖頭／網站設定→權限→位置→允許。改完返嚟撳下面重試，或者用手動搜尋。",manualSearch:"手動搜尋路線／車站",retryLocate:"重試定位",locAccuracy:"定位準確度約",locUpdated:"定位更新時間",otherNearbyStops:"其他附近車站（按距離）",checkingLoc:"檢查定位權限中…",mockLoc:"示範定位（測試）",locateTimeout:"定位失敗或超時，附近路線暫時攞唔到。收藏同常用內容照常可用。",delete:"刪除",add:"加入",close:"關閉",sourceNote:"來源",verifiedOn:"核實日期"},
 "zh-Hans":{skip:"跳至主要内容",appName:"畅行伴 AccessMate HK",tagline:"无障碍出行助手 · 永不卖广告 · 资料只存装置",footerNote:"本程式是辅助工具，不保证路线／设施／班次即时可用。出行前请向营办商确认。紧急致电 999。",noAds:"永不卖广告、无追踪",
 tab_home:"主页",tab_route:"路线核查",tab_bus:"巴士到站",tab_alight:"提示下车",tab_mtr:"港铁设施",tab_places:"无障碍设施",tab_booking:"预约提醒",tab_checklist:"出行清单",tab_emergency:"紧急联络",tab_more:"更多／设定",
 modeGeneral:"一般模式（大字大按钮）",modeAdvanced:"进阶模式（功能齐全）",fontSize:"字体大小",fontNormal:"标准",fontXL:"特大",fontXXL:"超特大",contrast:"高对比",reduceMotion:"减少动画",on:"开",off:"关",readAloud:"朗读",stopRead:"停止朗读",demo:"用示范资料试试",clearDemo:"清除示范资料",saved:"已储存于这部装置",deleted:"已删除",
@@ -192,7 +192,7 @@ bookingTitle:"复康巴士／易达巴士预约提醒",bookingIntro:"这里只�
 checkTitle:"出行清单",stageBefore:"出发前",stageDuring:"途中",stageHome:"回到家",addItem:"加自己的项目",printList:"列印清单",resetList:"重设范本",
 emergencyTitle:"紧急联络",emergency999:"紧急 999",carerHotline:"照顾者支援专线 182183（24 小时）",gov1823:"政府热线 1823",myContacts:"家人／照顾者联络",contactName:"姓名／称呼",contactPhone:"电话",addContact:"加入联络人",emergencyCard:"紧急卡（自己填，只存装置）",cardName:"姓名",cardNote:"重要备注（例如：电动轮椅、沟通需要、药物敏感——自己决定写什么）",printCard:"列印紧急卡",
 moreTitle:"更多／设定",settings:"显示设定",dataTitle:"资料管理",exportData:"汇出备份（JSON，不包 AI Key）",importData:"汇入备份",clearAll:"清除所有本机资料",confirmClear:"真的清除全部？这个动作不能还原。",aiTitle:"AI 助手（自带 Key，最多 5 个）",aiIntro:"本地优先：Ollama／LM Studio 完全在自己电脑运行，不上载，最私隐。云端 Key 只作可选，免费不绑卡优先，付费明示、费用自付。Key 只存这部装置，汇出备份会剔除。不要将行程、健康、位置资料送去云端 AI。无 Key 本机基本功能照用。",aiSlot:"Key 位置",provider:"供应商",apiKey:"API Key（只存装置）",saveKey:"储存 Key",deleteKey:"删除 Key",localRule:"本机小助手（不是 AI）",localRulePh:"例如：哪里有无障碍厕所？怎样预约复康巴士？",ask:"问",aboutTitle:"关于",nameCandidates:"名称已定：畅行伴 AccessMate HK（Kenny 2026-12-19 选定）。商标／域名／社交帐号未查，公开推广前要查。",platformNote:"平台：只上 GitHub（Pages），不放 Cloudflare。敏感程式，永不卖广告。",updateTitle:"新版本提示",checkUpdate:"立即检查更新",upToDate:"已是最新版本（或离线查不到，不会烦你）。",updateAvailable:"有新版本",updateNow:"更新",updateLater:"稍后 7 日",updateSkip:"跳过这个版本",
-delete:"删除",add:"加入",close:"关闭",sourceNote:"来源",verifiedOn:"核实日期"},
+autoLocate:"开启时自动定位",autoLocateNote:"开程式自动显示附近路线；返前景会节流更新。WebApp 背景不追踪，锁屏／切走不会定位。坐标只在装置即时用，不储存不上载。",allowLocate:"允许定位看附近路线",locatePrivacy:"坐标只在这部装置即时计距离，不储存、不上载。按一次允许，之后开程式自动定位。",locateDenied:"定位权限已拒绝",locateDeniedGuide:"不会反覆弹窗。要重新允许：iPhone Safari 按网址列「大小／网站设定」→网站设定→位置→允许；Android Chrome 按网址列锁头／网站设定→权限→位置→允许。改完回来按下面重试，或者用手动搜寻。",manualSearch:"手动搜寻路线／车站",retryLocate:"重试定位",locAccuracy:"定位准确度约",locUpdated:"定位更新时间",otherNearbyStops:"其他附近车站（按距离）",checkingLoc:"检查定位权限中…",mockLoc:"示范定位（测试）",locateTimeout:"定位失败或超时，附近路线暂时取不到。收藏与常用内容照常可用。",delete:"删除",add:"加入",close:"关闭",sourceNote:"来源",verifiedOn:"核实日期"},
 en:{skip:"Skip to main content",appName:"AccessMate HK 暢行伴",tagline:"Accessible travel helper · No ads ever · Data stays on device",footerNote:"This app is an aid only; routes, facilities and departures are not guaranteed. Confirm with operators before travelling. Emergency: 999.",noAds:"No ads ever, no tracking",
 tab_home:"Home",tab_route:"Route check",tab_bus:"Bus ETA",tab_alight:"Alight alert",tab_mtr:"MTR facilities",tab_places:"Accessible places",tab_booking:"Booking reminders",tab_checklist:"Checklist",tab_emergency:"Emergency",tab_more:"More / Settings",
 modeGeneral:"Simple mode (big text & buttons)",modeAdvanced:"Advanced mode (full features)",fontSize:"Text size",fontNormal:"Standard",fontXL:"Extra large",fontXXL:"Largest",contrast:"High contrast",reduceMotion:"Reduce motion",on:"On",off:"Off",readAloud:"Read aloud",stopRead:"Stop reading",demo:"Try demo data",clearDemo:"Clear demo data",saved:"Saved on this device",deleted:"Deleted",
@@ -207,7 +207,7 @@ bookingTitle:"Rehabus / Easy-Access Bus booking reminders",bookingIntro:"Reminde
 checkTitle:"Trip checklist",stageBefore:"Before leaving",stageDuring:"On the way",stageHome:"Back home",addItem:"Add your own item",printList:"Print checklist",resetList:"Reset template",
 emergencyTitle:"Emergency contacts",emergency999:"Emergency 999",carerHotline:"Carer Support Hotline 182183 (24h)",gov1823:"Government hotline 1823",myContacts:"Family / carer contacts",contactName:"Name",contactPhone:"Phone",addContact:"Add contact",emergencyCard:"Emergency card (your words, device only)",cardName:"Name",cardNote:"Important notes (e.g. powered wheelchair, communication needs, drug allergy — your choice)",printCard:"Print emergency card",
 moreTitle:"More / Settings",settings:"Display settings",dataTitle:"Data management",exportData:"Export backup (JSON, excludes AI keys)",importData:"Import backup",clearAll:"Clear all local data",confirmClear:"Really clear everything? This cannot be undone.",aiTitle:"AI assistant (bring your own keys, max 5)",aiIntro:"Local first: Ollama / LM Studio run entirely on your computer, nothing uploaded, most private. Cloud keys are optional; free no-card first, paid clearly labelled at your cost. Keys stay on this device and are excluded from backups. Never send trip, health or location data to cloud AI. Basic features work without any key.",aiSlot:"Key slot",provider:"Provider",apiKey:"API key (device only)",saveKey:"Save key",deleteKey:"Delete key",localRule:"On-device helper (not AI)",localRulePh:"e.g. Where is an accessible toilet? How do I book Rehabus?",ask:"Ask",aboutTitle:"About",nameCandidates:"Name decided: AccessMate HK (chosen by Kenny, 2026-12-19). Trademark, domain and social handles not yet checked; check before public promotion.",platformNote:"Platform: GitHub (Pages) only, not Cloudflare. Sensitive app: no ads ever.",updateTitle:"Update notices",checkUpdate:"Check for updates now",upToDate:"Up to date (or offline; you will not be nagged).",updateAvailable:"New version available",updateNow:"Update",updateLater:"Later (7 days)",updateSkip:"Skip this version",
-delete:"Delete",add:"Add",close:"Close",sourceNote:"Source",verifiedOn:"Verified"}
+autoLocate:"Auto-locate on open",autoLocateNote:"Shows nearby routes automatically on open and refreshes (throttled) when you return to the foreground. This WebApp never tracks in the background; no locating while locked or away. Coordinates are used instantly on this device only, never stored or uploaded.",allowLocate:"Allow location to see nearby routes",locatePrivacy:"Coordinates are used instantly on this device to measure distance only — never stored or uploaded. Allow once and it will auto-locate on open.",locateDenied:"Location permission denied",locateDeniedGuide:"You will not be nagged with pop-ups. To allow again: iPhone Safari tap the address-bar site settings → Location → Allow; Android Chrome tap the lock/site settings → Permissions → Location → Allow. Then come back and retry below, or search manually.",manualSearch:"Search routes / stops manually",retryLocate:"Retry location",locAccuracy:"Location accuracy about",locUpdated:"Location updated",otherNearbyStops:"Other nearby stops (by distance)",checkingLoc:"Checking location permission…",mockLoc:"Demo location (test)",locateTimeout:"Location failed or timed out; nearby routes are unavailable for now. Favourites still work as usual.",delete:"Delete",add:"Add",close:"Close",sourceNote:"Source",verifiedOn:"Verified"}
 };
 let LANG="zh-Hant";
 const t=k=>(I18N[LANG]&&I18N[LANG][k])||I18N["zh-Hant"][k]||k;
@@ -315,7 +315,7 @@ ch2:{tc:"記低今次邊度唔方便，下次避開",sc:"记下今次哪里不�
 ch3:{tc:"藥物／覆診跟進",sc:"药物／覆诊跟进",en:"Medicine / follow-up appointment"}};
 function defaultState(){return{lang:"zh-Hant",mode:"general",font:"xl",contrast:false,reduceMotion:false,
   checklist:{done:{},custom:[]},bookings:[],contacts:[],favBus:[],favRoutes:[],places:[],
-  card:{name:"",note:""},alight:{advance:800,sound:true,target:null},demo:false,mapTiles:true,mapLocked:false,
+  card:{name:"",note:""},alight:{advance:800,sound:true,target:null},demo:false,mapTiles:true,mapLocked:false,autoLocate:true,
   update:{lastCheck:0,skipVersion:"",snoozeUntil:0}}}
 let S=defaultState();
 try{const raw=Platform.storage.get(LS_KEY);if(raw)S=Object.assign(defaultState(),JSON.parse(raw))}catch(e){}
@@ -368,7 +368,11 @@ function applySettings(){document.documentElement.lang=LANG==="en"?"en":LANG==="
   $$("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n))}
 function linkCard(url,title,sub){return `<a class="btn" style="width:100%;min-height:76px;flex-direction:column;align-items:flex-start;text-align:left" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span>${esc(title)} ↗</span><span class="small muted" style="font-weight:500">${esc(sub)}</span></a>`}
 function renderHome(){const el=$("#panel-home");
-  el.innerHTML=`<div class="card"><h2>${esc(t("homeTitle"))}</h2><p class="muted">${esc(t("homeSub"))}</p>
+  el.innerHTML=`<div class="card"><h2>📍 ${esc(t("nearbyRoutes"))}</h2><p class="muted small">${esc(t("nearbyRoutesNote"))}</p>
+  <div id="homeNearbyActions"></div><div id="homeNearbyBody" aria-live="polite"></div>
+  <div class="map-toggle"><label><input type="checkbox" id="autoLocateToggle" ${S.autoLocate!==false?"checked":""}> ${esc(t("autoLocate"))}</label></div>
+  <p class="muted small">${esc(t("autoLocateNote"))}</p></div>
+  <div class="card"><h2>${esc(t("homeTitle"))}</h2><p class="muted">${esc(t("homeSub"))}</p>
   <div class="grid grid2">
    <button type="button" class="bigbtn primary" data-go="bus">🚌 ${esc(t("homeBus"))}<span>${esc(t("homeBusSub"))}</span></button>
    <button type="button" class="bigbtn warn" data-go="alight">🔔 ${esc(t("homeAlight"))}<span>${esc(t("homeAlightSub"))}</span></button>
@@ -383,16 +387,14 @@ function renderHome(){const el=$("#panel-home");
    ${S.demo?`<button type="button" id="clearDemo">${esc(t("clearDemo"))}</button>`:`<button type="button" id="demoBtn">${esc(t("demo"))}</button>`}
   </div></div>
   <div class="card"><h2>🌦 ${esc(t("weather"))}</h2><div id="homeWeather"><p class="muted">${esc(t("loading"))}</p></div></div>
-  <div class="card"><h2>📍 ${esc(t("nearbyRoutes"))}</h2><p class="muted small">${esc(t("nearbyRoutesNote"))}</p>
-  <button type="button" class="primary" id="homeNearby" style="width:100%;min-height:72px">📍 ${esc(t("nearbyRoutes"))}</button>
-  <div id="homeNearbyBody"></div></div>
   <div class="card"><h2>⭐ ${esc(t("favEtaTitle"))}</h2><div id="favEta">${S.favBus.length?"":`<p class="muted">${esc(t("noFavEta"))}</p>`}</div></div>
   <div class="card">${linkCard(LINKS.hkDistrict,"🏘 "+t("hkDistrict"),t("hkDistrictSub"))}</div>`;
   $$("[data-go]",el).forEach(b=>b.onclick=()=>showTab(b.dataset.go));
   $("#modeBtn").onclick=()=>{S.mode=S.mode==="advanced"?"general":"advanced";save();renderAll()};
   $("#readHome").onclick=()=>speak(t("homeTitle")+"。"+t("homeBus")+"。"+t("homeAlight")+"。"+t("homeCheck")+"。"+t("homeEmergency"));
   const db=$("#demoBtn");if(db)db.onclick=loadDemo;const cd=$("#clearDemo");if(cd)cd.onclick=clearDemo;
-  loadWeather();$("#homeNearby").onclick=()=>homeNearbyRoutes().catch(()=>{$("#homeNearbyBody").innerHTML=`<div class="alert">${esc(t("loadFail"))}</div>`});if(S.favBus.length)renderFavEta($("#favEta"))}
+  loadWeather();const alt=$("#autoLocateToggle");if(alt)alt.onchange=()=>setAutoLocate(alt.checked);
+  paintNearby();if(S.favBus.length)renderFavEta($("#favEta"))}
 function routeRowsHtml(groups){return groups.map(([route,dest,list])=>
   `<div class="route-row"><div class="route-no">${esc(route)}</div>
    <div class="route-mid"><strong>${esc(t("towards"))} ${esc(dest)}</strong><br>
@@ -412,20 +414,121 @@ async function loadWeather(){const box=$("#homeWeather");if(!box)return;
     ${warn?`<div class="note">⚠ ${esc(warn)}</div>`:""}
     <p class="muted small">${esc(t("updatedAt"))}：${esc(fmtDateTime(d.updateTime||""))} · HKO</p>`;
   }catch(e){box.innerHTML=`<p class="muted">${esc(t("loadFail"))}</p>`}}
-async function homeNearbyRoutes(){const box=$("#homeNearbyBody");box.innerHTML=`<p>${esc(t("locating"))}</p>`;
-  Platform.geo.once(async pos=>{try{const all=await kmbStops();
-    const {latitude,longitude}=pos.coords;
-    const near=all.map(s=>({s,d:haversine(latitude,longitude,+s.lat,+s.long)})).sort((a,b)=>a.d-b.d)[0];
-    const d=await fetchJSON(`https://data.etabus.gov.hk/v1/transport/kmb/stop-eta/${near.s.stop}`);
-    const rows=(d.data||[]).filter(r=>r.eta).map(r=>({route:r.route,eta:r.eta,
-      dest:nameOf({tc:r.dest_tc,sc:r.dest_sc,en:r.dest_en}),rmk:nameOf({tc:r.rmk_tc,sc:r.rmk_sc,en:r.rmk_en}),
-      min:etaMinutes(r.eta)})).filter(r=>r.min!==null&&r.min>=-2);
-    box.innerHTML=`<h3>🚏 ${esc(nameOf({tc:near.s.name_tc,sc:near.s.name_sc,en:near.s.name_en}))}
-      <span class="tag teal">${esc(t("away"))} ${Math.round(near.d)} ${esc(t("metres"))}</span></h3>`+
-      (routeRowsHtml(groupStopEta(rows).slice(0,20))||`<div class="note">${esc(t("noEta"))}</div>`)+
-      `<div class="note">♿ ${esc(t("iconInfo"))} <a href="https://m.kmb.hk/storage/app1933.html" target="_blank" rel="noopener noreferrer">${esc(t("app1933"))} ↗</a></div>`;
-   }catch(e){box.innerHTML=`<div class="alert">${esc(t("loadFail"))}</div>`}},
-   ()=>{box.innerHTML=`<div class="alert">${esc(t("locFail"))}</div>`})}
+/* --- Auto-locate nearby routes (v1.3.1) ---
+   Permission states via Permissions API: granted -> auto-locate on open;
+   prompt/unknown -> one extra-large allow button (no auto pop-up);
+   denied -> re-allow guide + manual search, never nag.
+   Coordinates instant-only: never stored, never uploaded. Foreground only. */
+function autoLocateDecision(permState,autoOn){
+  if(!autoOn)return"manual";
+  if(permState==="granted")return"auto";
+  if(permState==="denied")return"denied";
+  return"prompt"}
+function shouldRelocate(lastAt,now,minGapMs){return!lastAt||(now-lastAt)>=(minGapMs||60000)}
+function nearestStops(stops,lat,lon,n){
+  return (stops||[]).filter(x=>x&&isFinite(+x.lat)&&isFinite(+x.long))
+    .map(x=>({s:x,d:haversine(lat,lon,+x.lat,+x.long)}))
+    .sort((a,b)=>a.d-b.d).slice(0,n||3)}
+let geoPermState="unknown",geoPermChecked=false,lastAutoLocateAt=0,autoLocateBusy=false,nearbyCache=null;
+const mockGeo=new URLSearchParams(location.search).get("geo"); /* test/demo: ?geo=granted|prompt|denied */
+function setAutoLocate(on){S.autoLocate=!!on;save();
+  const alt=$("#autoLocateToggle");if(alt)alt.checked=!!on;
+  if(on){geoPermChecked=false;paintNearby();initAutoLocate(true)}
+  else paintNearby()}
+async function initAutoLocate(force){
+  if(mockGeo&&["granted","prompt","denied"].includes(mockGeo)){
+    geoPermState=mockGeo;geoPermChecked=true;paintNearby(force);return}
+  try{
+    if(navigator.permissions&&navigator.permissions.query){
+      const st=await navigator.permissions.query({name:"geolocation"});
+      geoPermState=st.state;
+      st.onchange=()=>{geoPermState=st.state;geoPermChecked=true;paintNearby(true)};
+    }else geoPermState="unknown";
+  }catch(e){geoPermState="unknown"}
+  geoPermChecked=true;paintNearby(force)}
+function paintNearby(force){
+  const act=$("#homeNearbyActions"),box=$("#homeNearbyBody");
+  if(!act||!box)return;
+  const decision=autoLocateDecision(geoPermState,S.autoLocate!==false);
+  if(S.autoLocate!==false&&!geoPermChecked&&!nearbyCache){
+    act.innerHTML="";box.innerHTML=`<p class="muted">📍 ${esc(t("checkingLoc"))}</p>`;return}
+  if(decision==="auto"){
+    act.innerHTML="";
+    if(nearbyCache)paintNearbyResult();
+    else box.innerHTML=`<p>📍 ${esc(t("locating"))}</p>`;
+    if(force||shouldRelocate(lastAutoLocateAt,Date.now(),60000))homeNearbyRoutes();
+    return}
+  if(decision==="prompt"){
+    act.innerHTML=`<button type="button" class="primary" id="homeNearby" style="width:100%;min-height:92px;font-size:1.2em">📍 ${esc(t("allowLocate"))}</button>
+    <p class="muted">${esc(t("locatePrivacy"))}</p>`;
+    box.innerHTML="";
+    if(nearbyCache)paintNearbyResult();
+    $("#homeNearby").onclick=()=>homeNearbyRoutes();return}
+  if(decision==="denied"){
+    act.innerHTML=`<div class="alert"><strong>${esc(t("locateDenied"))}</strong><br>${esc(t("locateDeniedGuide"))}</div>
+    <div class="row"><button type="button" class="primary" id="homeNearbyRetry" style="min-height:72px">📍 ${esc(t("retryLocate"))}</button>
+    <button type="button" id="homeManualSearch" style="min-height:72px">🔎 ${esc(t("manualSearch"))}</button></div>`;
+    box.innerHTML="";
+    $("#homeNearbyRetry").onclick=()=>{geoPermChecked=false;paintNearby();initAutoLocate(true)};
+    $("#homeManualSearch").onclick=()=>showTab("bus");return}
+  /* manual (auto-locate off): keep the manual button */
+  act.innerHTML=`<button type="button" class="primary" id="homeNearby" style="width:100%;min-height:72px">📍 ${esc(t("nearbyRoutes"))}</button>`;
+  if(nearbyCache)paintNearbyResult();else box.innerHTML="";
+  $("#homeNearby").onclick=()=>homeNearbyRoutes()}
+function paintNearbyResult(){
+  const box=$("#homeNearbyBody");if(!box||!nearbyCache)return;
+  const c=nearbyCache,near=c.near[0];
+  box.innerHTML=`<p class="muted small">📍 ${esc(t("locAccuracy"))} ${Math.round(c.accuracy||0)} ${esc(t("metres"))}
+    · ${esc(t("locUpdated"))} ${esc(fmtTime(new Date(c.at).toISOString()))}${c.mock?` · <span class="tag">${esc(t("mockLoc"))}</span>`:""}</p>
+  <h3>🚏 ${esc(nameOf({tc:near.s.name_tc,sc:near.s.name_sc,en:near.s.name_en}))}
+    <span class="tag teal">${esc(t("away"))} ${Math.round(near.d)} ${esc(t("metres"))}</span></h3>`+
+    (routeRowsHtml(groupStopEta(c.rows).slice(0,20))||`<div class="note">${esc(t("noEta"))}</div>`)+
+    (c.near.length>1?`<h3>${esc(t("otherNearbyStops"))}</h3><ul class="clean">`+
+      c.near.slice(1).map(x=>`<li>🚏 ${esc(nameOf({tc:x.s.name_tc,sc:x.s.name_sc,en:x.s.name_en}))}
+      <span class="tag teal">${esc(t("away"))} ${Math.round(x.d)} ${esc(t("metres"))}</span></li>`).join("")+"</ul>":"")+
+    `<div class="note">♿ ${esc(t("iconInfo"))} <a href="https://m.kmb.hk/storage/app1933.html" target="_blank" rel="noopener noreferrer">${esc(t("app1933"))} ↗</a></div>`}
+function nearbyFail(kind){
+  const act=$("#homeNearbyActions"),box=$("#homeNearbyBody");if(!box)return;
+  if(kind==="denied"){geoPermState="denied";geoPermChecked=true;paintNearby();return}
+  box.innerHTML=`<div class="alert">${esc(t("locateTimeout"))}</div>
+  <button type="button" class="primary" id="homeNearbyRetry2" style="width:100%;min-height:72px">📍 ${esc(t("retryLocate"))}</button>`;
+  const b=$("#homeNearbyRetry2");if(b)b.onclick=()=>homeNearbyRoutes()}
+async function homeNearbyRoutes(){
+  if(autoLocateBusy)return;autoLocateBusy=true;
+  const box=$("#homeNearbyBody");
+  if(box&&!nearbyCache)box.innerHTML=`<p>📍 ${esc(t("locating"))}</p>`;
+  const done=()=>{autoLocateBusy=false};
+  const onPos=async pos=>{try{
+      const {latitude,longitude,accuracy}=pos.coords;
+      let near,rows;
+      if(mockGeo){ /* demo/test fixture, no network, clearly labelled */
+        near=[{s:{name_tc:"示範車站（翠麗花園）",name_sc:"示范车站（翠丽花园）",name_en:"Demo stop (Tsui Lai Garden)"},d:120},
+              {s:{name_tc:"示範車站二",name_sc:"示范车站二",name_en:"Demo stop 2"},d:350},
+              {s:{name_tc:"示範車站三",name_sc:"示范车站三",name_en:"Demo stop 3"},d:620}];
+        rows=[{route:"70K",eta:new Date(Date.now()+5*60000).toISOString(),dest:"華明邨",rmk:"",min:5}];
+      }else{
+        const all=await kmbStops();
+        near=nearestStops(all,latitude,longitude,4);
+        if(!near.length)throw new Error("no stops");
+        const d=await fetchJSON(`https://data.etabus.gov.hk/v1/transport/kmb/stop-eta/${near[0].s.stop}`);
+        rows=(d.data||[]).filter(r=>r.eta).map(r=>({route:r.route,eta:r.eta,
+          dest:nameOf({tc:r.dest_tc,sc:r.dest_sc,en:r.dest_en}),rmk:nameOf({tc:r.rmk_tc,sc:r.rmk_sc,en:r.rmk_en}),
+          min:etaMinutes(r.eta)})).filter(r=>r.min!==null&&r.min>=-2);
+      }
+      geoPermState="granted";geoPermChecked=true;lastAutoLocateAt=Date.now();
+      nearbyCache={near,rows,accuracy:accuracy||0,at:lastAutoLocateAt,mock:!!mockGeo};
+      const act=$("#homeNearbyActions");if(act)act.innerHTML="";
+      paintNearbyResult();announce(t("nearbyRoutes"));
+    }catch(e){nearbyFail("error")}finally{done()}};
+  const onErr=err=>{done();nearbyFail(err&&err.code===1?"denied":"error")};
+  if(mockGeo){onPos({coords:{latitude:22.49,longitude:114.13,accuracy:25}});return}
+  Platform.geo.once(onPos,onErr)}
+/* Return to foreground: throttled re-locate only if auto on + already granted.
+   WebApp background = no tracking; nothing runs while locked/away. */
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState!=="visible")return;
+  if(S.autoLocate===false||geoPermState!=="granted"||currentTab!=="home")return;
+  if(shouldRelocate(lastAutoLocateAt,Date.now(),60000))homeNearbyRoutes()});
 function loadDemo(){S.demo=true;
   S.favRoutes=[{origin:"沙田站",dest:"威爾斯親王醫院"}];
   S.places=[{name:"示範：沙田新城市廣場",note:"示範備註——用之前自己核實無障礙廁所同斜道位置"}];
@@ -1681,7 +1784,9 @@ function renderMore(){const el=$("#panel-more");const keys=aiKeys();
      `<button type="button" class="chip" data-font="${k}" aria-pressed="${S.font===k}">${esc(label)}</button>`).join("")}</div>
   <div class="row"><button type="button" id="contrastBtn" aria-pressed="${!!S.contrast}">${esc(t("contrast"))}：${esc(S.contrast?t("on"):t("off"))}</button>
   <button type="button" id="motionBtn" aria-pressed="${!!S.reduceMotion}">${esc(t("reduceMotion"))}：${esc(S.reduceMotion?t("on"):t("off"))}</button>
-  <button type="button" id="stopReadBtn">⏹ ${esc(t("stopRead"))}</button></div></div>
+  <button type="button" id="stopReadBtn">⏹ ${esc(t("stopRead"))}</button></div>
+  <div class="map-toggle"><label><input type="checkbox" id="autoLocateToggle2" ${S.autoLocate!==false?"checked":""}> ${esc(t("autoLocate"))}</label></div>
+  <p class="muted small">${esc(t("autoLocateNote"))}</p></div>
   <div class="card"><h2>🤖 ${esc(t("aiTitle"))}</h2><p>${esc(t("aiIntro"))}</p>
   <div class="tablewrap"><table><tr><th>${esc(t("provider"))}</th><th>${LANG==="en"?"Cost / privacy":"費用／私隱"}</th></tr>
   <tr><td>Ollama / LM Studio（本地）</td><td>${LANG==="en"?"Free, fully on your computer, nothing uploaded. Needs a capable computer; models are several GB.":"免費，完全喺自己電腦運行，唔上傳。要效能較好嘅電腦；模型幾個 GB 起。"}</td></tr>
@@ -1717,6 +1822,7 @@ function renderMore(){const el=$("#panel-more");const keys=aiKeys();
   $("#contrastBtn").onclick=()=>{S.contrast=!S.contrast;save();applySettings();renderMore()};
   $("#motionBtn").onclick=()=>{S.reduceMotion=!S.reduceMotion;save();applySettings();renderMore()};
   $("#stopReadBtn").onclick=()=>Platform.speech.stop();
+  const alt2=$("#autoLocateToggle2");if(alt2)alt2.onchange=()=>{setAutoLocate(alt2.checked);renderMore()};
   $$("[data-savekey]",el).forEach(b=>b.onclick=()=>{const i=+b.dataset.savekey;
     const arr=aiKeys();const val=$("#aiKey"+i).value.trim();
     arr[i]={provider:$("#aiProv"+i).value,key:val||(arr[i]&&arr[i].key)||""};
@@ -1828,6 +1934,9 @@ function runAutotest(){const results=[];const ok=(c,n)=>results.push([!!c,n]);
   ok(parseNextTrain({isdelay:"Y",data:{"TWL-CEN":{curr_time:"2026-12-19 16:30:54",UP:[{dest:"TSW",plat:"1",time:"2026-12-19 16:32:00",ttnt:"2",valid:"Y"}]}}},"TWL","CEN").isdelay===true,"next train parse delay");
   ok(parseLrt({platform_list:[{platform_id:1,route_list:[{route_no:"614",dest_ch:"屯門碼頭",dest_en:"Tuen Mun Ferry Pier",time_ch:"18 分鐘",time_en:"18 min",train_length:2}]}]}).length===1,"lrt parse");
   ok(HELP_SENTENCES.length>=5&&CHECK_TEMPLATE.before.includes("cb7"),"help sentences + lift checklist step");
+  ok(autoLocateDecision("granted",true)==="auto"&&autoLocateDecision("prompt",true)==="prompt"&&autoLocateDecision("denied",true)==="denied"&&autoLocateDecision("granted",false)==="manual","auto-locate permission decisions");
+  ok(shouldRelocate(0,1000,60000)&&!shouldRelocate(1000,30000,60000)&&shouldRelocate(1000,61000,60000),"foreground re-locate throttle");
+  ok(!!document.querySelector("#autoLocateToggle"),"auto-locate toggle on home");
   ok(document.querySelectorAll("[data-help]").length>=5,"help card buttons rendered");
   const passed=results.filter(r=>r[0]).length;
   const div=document.createElement("div");div.id="autotestResult";
@@ -1839,7 +1948,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   $("#verLabel").textContent=APP_VERSION;
   const params=new URLSearchParams(location.search);
   if(params.get("demo")==="1"&&!S.demo)loadDemo();
-  renderAll();
+  renderAll();initAutoLocate();
   if(params.get("tab"))showTab(params.get("tab"));
   if(params.get("route")){showTab("bus");const inp=$("#busRoute");
     if(inp){inp.value=params.get("route").toUpperCase();
@@ -1855,7 +1964,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   setTimeout(()=>checkUpdate(false),3000);
   if(params.get("autotest")==="1")setTimeout(runAutotest,300);
 });
-window.__AM={mtrRoute,mtrFare,exitPriority,parseNextTrain,parseLrt,HELP_SENTENCES,haversine,etaMinutes,classifyEta,bookingRemindDate,makeICS,alightStage,manualStage,versionNewer,normName,fareMatch,routeMapHtml,createRouteMap,tileUrl,fitZoom,bearingDeg,I18N,MTR,Platform};
+window.__AM={autoLocateDecision,shouldRelocate,nearestStops,mtrRoute,mtrFare,exitPriority,parseNextTrain,parseLrt,HELP_SENTENCES,haversine,etaMinutes,classifyEta,bookingRemindDate,makeICS,alightStage,manualStage,versionNewer,normName,fareMatch,routeMapHtml,createRouteMap,tileUrl,fitZoom,bearingDeg,I18N,MTR,Platform};
 
 </script>
 </body>
