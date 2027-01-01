@@ -150,14 +150,14 @@ body.contrast .map-pin{border-color:#000}body.contrast .map-pin.selected{backgro
 <section class="panel" id="panel-more"></section>
 </main>
 <footer><p data-i18n="footerNote">本程式係輔助工具，唔保證路線／設施／班次即時可用。出行前請向營辦商確認。緊急致電 999。</p>
-<p class="small">暢行伴 AccessMate HK v<span id="verLabel">1.3.1</span> · <span data-i18n="noAds">永不賣廣告、無追蹤</span></p></footer>
+<p class="small">暢行伴 AccessMate HK v<span id="verLabel">1.4.0</span> · <span data-i18n="noAds">永不賣廣告、無追蹤</span></p></footer>
 <div class="updatebar" id="updateBar" role="alertdialog" aria-labelledby="updateText">
  <p id="updateText" style="margin:0 0 12px"></p>
  <div class="row"><button type="button" id="updateNow" class="primary"></button><button type="button" id="updateLater"></button><button type="button" id="updateSkip"></button></div>
 </div>
 <script>
 "use strict";
-const APP_VERSION="1.3.1";
+const APP_VERSION="1.4.0";
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 </script>
@@ -176,7 +176,7 @@ placesTitle:"無障礙廁所／升降機／斜道",placesIntro:"全港未有單�
 bookingTitle:"復康巴士／易達巴士預約提醒",bookingIntro:"呢度只做提醒，唔代預約、唔收集會員資料。預約期以營辦商最新公佈為準；查證唔到嘅唔會亂作，你可以自訂提前日數。電話核實日期：2026-12-19（對營辦商／官方頁面）。",callNow:"打電話預約／查詢",addReminder:"加預約提醒",service:"服務",rideDate:"用車日期時間",advanceDays:"提前幾多日提醒預約",remindOn:"應該喺呢日或之前預約",myReminders:"我嘅預約提醒",dueSoon:"就快要預約／已到預約期",exportIcs:"匯出日曆（ICS）",prepCall:"打電話前準備：日期時間、上落車地址、手推定電動輪椅、輪椅闊度重量、要唔要坐住輪椅上車、陪同人數。",
 checkTitle:"出行清單",stageBefore:"出發前",stageDuring:"途中",stageHome:"返到屋企",addItem:"加自己嘅項目",printList:"列印清單",resetList:"重設範本",
 emergencyTitle:"緊急聯絡",emergency999:"緊急 999",carerHotline:"照顧者支援專線 182183（24 小時）",gov1823:"政府熱線 1823",myContacts:"家人／照顧者聯絡",contactName:"姓名／稱呼",contactPhone:"電話",addContact:"加入聯絡人",emergencyCard:"緊急卡（自己填，只存裝置）",cardName:"姓名",cardNote:"重要備註（例如：電動輪椅、溝通需要、藥物敏感——自己決定寫乜）",printCard:"列印緊急卡",
-moreTitle:"更多／設定",settings:"顯示設定",dataTitle:"資料管理",exportData:"匯出備份（JSON，唔包 AI Key）",importData:"匯入備份",clearAll:"清除所有本機資料",confirmClear:"真係清除全部？呢個動作唔可以還原。",aiTitle:"AI 助手（自帶 Key，最多 5 個）",aiIntro:"本地優先：Ollama／LM Studio 完全喺自己電腦運行，唔上傳，最私隱。雲端 Key 只作可選，免費唔綁卡優先，付費明示、費用自付。Key 只存呢部裝置，匯出備份會剔除。唔好將行程、健康、位置資料送去雲端 AI。無 Key 本機基本功能照用。",aiSlot:"Key 位置",provider:"供應商",apiKey:"API Key（只存裝置）",saveKey:"儲存 Key",deleteKey:"刪除 Key",localRule:"本機小助手（唔係 AI）",localRulePh:"例如：邊度有無障礙廁所？點預約復康巴士？",ask:"問",aboutTitle:"關於",nameCandidates:"名稱已定：暢行伴 AccessMate HK（Kenny 2026-12-19 揀定）。商標／域名／社交帳號未查，公開推廣前要查。",platformNote:"平台：只上 GitHub（Pages），唔放 Cloudflare。敏感程式，永不賣廣告。",updateTitle:"新版本提示",checkUpdate:"立即檢查更新",upToDate:"已係最新版本（或者離線查唔到，唔會煩你）。",updateAvailable:"有新版本",updateNow:"更新",updateLater:"稍後 7 日",updateSkip:"跳過呢個版本",
+moreTitle:"更多／設定",settings:"顯示設定",dataTitle:"資料管理",exportData:"匯出備份（JSON，唔包 AI Key）",importData:"匯入備份",backupPw:"備份密碼（最少 8 字元，唔會儲存）",exportEnc:"匯出加密備份（推薦）",encNote:"加密備份用 AES-GCM-256 保護緊急聯絡、緊急卡同收藏路線；匯入加密檔要先填返同一密碼。唔記得密碼就開唔到，請自己記好。明文匯出保留，但任何人開到檔案都睇到內容。",encDone:"加密備份已匯出。請記好密碼，程式唔會儲存。",encFail:"加密／解密失敗：密碼唔啱、太短（最少 8 字元）或檔案損壞。現有資料冇改。",importDone:"備份已匯入。",clearAll:"清除所有本機資料",confirmClear:"真係清除全部？呢個動作唔可以還原。",aiTitle:"AI 助手（自帶 Key，最多 5 個）",aiIntro:"本地優先：Ollama／LM Studio 完全喺自己電腦運行，唔上傳，最私隱。雲端 Key 只作可選，免費唔綁卡優先，付費明示、費用自付。Key 只存呢部裝置，匯出備份會剔除。唔好將行程、健康、位置資料送去雲端 AI。無 Key 本機基本功能照用。",aiSlot:"Key 位置",provider:"供應商",apiKey:"API Key（只存裝置）",saveKey:"儲存 Key",deleteKey:"刪除 Key",localRule:"本機小助手（唔係 AI）",localRulePh:"例如：邊度有無障礙廁所？點預約復康巴士？",ask:"問",aboutTitle:"關於",nameCandidates:"名稱已定：暢行伴 AccessMate HK（Kenny 2026-12-19 揀定）。商標／域名／社交帳號未查，公開推廣前要查。",platformNote:"平台：只上 GitHub（Pages），唔放 Cloudflare。敏感程式，永不賣廣告。",updateTitle:"新版本提示",checkUpdate:"立即檢查更新",upToDate:"已係最新版本（或者離線查唔到，唔會煩你）。",updateAvailable:"有新版本",updateNow:"更新",updateLater:"稍後 7 日",updateSkip:"跳過呢個版本",
 autoLocate:"開啟時自動定位",autoLocateNote:"開程式自動顯示附近路線；返前景會節流更新。WebApp 背景唔追蹤，鎖屏／切走唔會定位。座標只喺裝置即時用，唔儲存唔上傳。",allowLocate:"允許定位睇附近路線",locatePrivacy:"座標只喺呢部裝置即時計距離，唔儲存、唔上傳。撳一次允許，之後開程式自動定位。",locateDenied:"定位權限已拒絕",locateDeniedGuide:"唔會反覆彈窗。要重新允許：iPhone Safari 撳網址列「大小／網站設定」→網站設定→位置→允許；Android Chrome 撳網址列鎖頭／網站設定→權限→位置→允許。改完返嚟撳下面重試，或者用手動搜尋。",manualSearch:"手動搜尋路線／車站",retryLocate:"重試定位",locAccuracy:"定位準確度約",locUpdated:"定位更新時間",otherNearbyStops:"其他附近車站（按距離）",checkingLoc:"檢查定位權限中…",mockLoc:"示範定位（測試）",locateTimeout:"定位失敗或超時，附近路線暫時攞唔到。收藏同常用內容照常可用。",delete:"刪除",add:"加入",close:"關閉",sourceNote:"來源",verifiedOn:"核實日期"},
 "zh-Hans":{skip:"跳至主要内容",appName:"畅行伴 AccessMate HK",tagline:"无障碍出行助手 · 永不卖广告 · 资料只存装置",footerNote:"本程式是辅助工具，不保证路线／设施／班次即时可用。出行前请向营办商确认。紧急致电 999。",noAds:"永不卖广告、无追踪",
 tab_home:"主页",tab_route:"路线核查",tab_bus:"巴士到站",tab_alight:"提示下车",tab_mtr:"港铁设施",tab_places:"无障碍设施",tab_booking:"预约提醒",tab_checklist:"出行清单",tab_emergency:"紧急联络",tab_more:"更多／设定",
@@ -191,7 +191,7 @@ placesTitle:"无障碍厕所／升降机／斜道",placesIntro:"全港未有单�
 bookingTitle:"复康巴士／易达巴士预约提醒",bookingIntro:"这里只做提醒，不代预约、不收集会员资料。预约期以营办商最新公布为准；查证不到的不会乱作，你可自订提前日数。电话核实日期：2026-12-19（对营办商／官方页面）。",callNow:"打电话预约／查询",addReminder:"加预约提醒",service:"服务",rideDate:"用车日期时间",advanceDays:"提前多少日提醒预约",remindOn:"应该在这日或之前预约",myReminders:"我的预约提醒",dueSoon:"快要预约／已到预约期",exportIcs:"汇出日历（ICS）",prepCall:"打电话前准备：日期时间、上落车地址、手推或电动轮椅、轮椅阔度重量、要不要坐着轮椅上车、陪同人数。",
 checkTitle:"出行清单",stageBefore:"出发前",stageDuring:"途中",stageHome:"回到家",addItem:"加自己的项目",printList:"列印清单",resetList:"重设范本",
 emergencyTitle:"紧急联络",emergency999:"紧急 999",carerHotline:"照顾者支援专线 182183（24 小时）",gov1823:"政府热线 1823",myContacts:"家人／照顾者联络",contactName:"姓名／称呼",contactPhone:"电话",addContact:"加入联络人",emergencyCard:"紧急卡（自己填，只存装置）",cardName:"姓名",cardNote:"重要备注（例如：电动轮椅、沟通需要、药物敏感——自己决定写什么）",printCard:"列印紧急卡",
-moreTitle:"更多／设定",settings:"显示设定",dataTitle:"资料管理",exportData:"汇出备份（JSON，不包 AI Key）",importData:"汇入备份",clearAll:"清除所有本机资料",confirmClear:"真的清除全部？这个动作不能还原。",aiTitle:"AI 助手（自带 Key，最多 5 个）",aiIntro:"本地优先：Ollama／LM Studio 完全在自己电脑运行，不上载，最私隐。云端 Key 只作可选，免费不绑卡优先，付费明示、费用自付。Key 只存这部装置，汇出备份会剔除。不要将行程、健康、位置资料送去云端 AI。无 Key 本机基本功能照用。",aiSlot:"Key 位置",provider:"供应商",apiKey:"API Key（只存装置）",saveKey:"储存 Key",deleteKey:"删除 Key",localRule:"本机小助手（不是 AI）",localRulePh:"例如：哪里有无障碍厕所？怎样预约复康巴士？",ask:"问",aboutTitle:"关于",nameCandidates:"名称已定：畅行伴 AccessMate HK（Kenny 2026-12-19 选定）。商标／域名／社交帐号未查，公开推广前要查。",platformNote:"平台：只上 GitHub（Pages），不放 Cloudflare。敏感程式，永不卖广告。",updateTitle:"新版本提示",checkUpdate:"立即检查更新",upToDate:"已是最新版本（或离线查不到，不会烦你）。",updateAvailable:"有新版本",updateNow:"更新",updateLater:"稍后 7 日",updateSkip:"跳过这个版本",
+moreTitle:"更多／设定",settings:"显示设定",dataTitle:"资料管理",exportData:"汇出备份（JSON，不包 AI Key）",importData:"汇入备份",backupPw:"备份密码（最少 8 字元，不会储存）",exportEnc:"汇出加密备份（推荐）",encNote:"加密备份用 AES-GCM-256 保护紧急联络、紧急卡与收藏路线；汇入加密档要先填回同一密码。忘记密码就开不到，请自己记好。明文汇出保留，但任何人开到档案都看到内容。",encDone:"加密备份已汇出。请记好密码，程式不会储存。",encFail:"加密／解密失败：密码不对、太短（最少 8 字元）或档案损坏。现有资料没有改。",importDone:"备份已汇入。",clearAll:"清除所有本机资料",confirmClear:"真的清除全部？这个动作不能还原。",aiTitle:"AI 助手（自带 Key，最多 5 个）",aiIntro:"本地优先：Ollama／LM Studio 完全在自己电脑运行，不上载，最私隐。云端 Key 只作可选，免费不绑卡优先，付费明示、费用自付。Key 只存这部装置，汇出备份会剔除。不要将行程、健康、位置资料送去云端 AI。无 Key 本机基本功能照用。",aiSlot:"Key 位置",provider:"供应商",apiKey:"API Key（只存装置）",saveKey:"储存 Key",deleteKey:"删除 Key",localRule:"本机小助手（不是 AI）",localRulePh:"例如：哪里有无障碍厕所？怎样预约复康巴士？",ask:"问",aboutTitle:"关于",nameCandidates:"名称已定：畅行伴 AccessMate HK（Kenny 2026-12-19 选定）。商标／域名／社交帐号未查，公开推广前要查。",platformNote:"平台：只上 GitHub（Pages），不放 Cloudflare。敏感程式，永不卖广告。",updateTitle:"新版本提示",checkUpdate:"立即检查更新",upToDate:"已是最新版本（或离线查不到，不会烦你）。",updateAvailable:"有新版本",updateNow:"更新",updateLater:"稍后 7 日",updateSkip:"跳过这个版本",
 autoLocate:"开启时自动定位",autoLocateNote:"开程式自动显示附近路线；返前景会节流更新。WebApp 背景不追踪，锁屏／切走不会定位。坐标只在装置即时用，不储存不上载。",allowLocate:"允许定位看附近路线",locatePrivacy:"坐标只在这部装置即时计距离，不储存、不上载。按一次允许，之后开程式自动定位。",locateDenied:"定位权限已拒绝",locateDeniedGuide:"不会反覆弹窗。要重新允许：iPhone Safari 按网址列「大小／网站设定」→网站设定→位置→允许；Android Chrome 按网址列锁头／网站设定→权限→位置→允许。改完回来按下面重试，或者用手动搜寻。",manualSearch:"手动搜寻路线／车站",retryLocate:"重试定位",locAccuracy:"定位准确度约",locUpdated:"定位更新时间",otherNearbyStops:"其他附近车站（按距离）",checkingLoc:"检查定位权限中…",mockLoc:"示范定位（测试）",locateTimeout:"定位失败或超时，附近路线暂时取不到。收藏与常用内容照常可用。",delete:"删除",add:"加入",close:"关闭",sourceNote:"来源",verifiedOn:"核实日期"},
 en:{skip:"Skip to main content",appName:"AccessMate HK 暢行伴",tagline:"Accessible travel helper · No ads ever · Data stays on device",footerNote:"This app is an aid only; routes, facilities and departures are not guaranteed. Confirm with operators before travelling. Emergency: 999.",noAds:"No ads ever, no tracking",
 tab_home:"Home",tab_route:"Route check",tab_bus:"Bus ETA",tab_alight:"Alight alert",tab_mtr:"MTR facilities",tab_places:"Accessible places",tab_booking:"Booking reminders",tab_checklist:"Checklist",tab_emergency:"Emergency",tab_more:"More / Settings",
@@ -206,7 +206,7 @@ placesTitle:"Accessible toilets / lifts / ramps",placesIntro:"Hong Kong has no s
 bookingTitle:"Rehabus / Easy-Access Bus booking reminders",bookingIntro:"Reminders only — no booking on your behalf, no membership data collected. Booking windows follow operators' latest announcements; unverified windows are not invented and you can set your own advance days. Phone numbers verified 2026-12-19 against operator/official pages.",callNow:"Call to book / enquire",addReminder:"Add booking reminder",service:"Service",rideDate:"Ride date & time",advanceDays:"Remind me this many days before to book",remindOn:"Book on or before",myReminders:"My booking reminders",dueSoon:"Booking time is near / due",exportIcs:"Export calendar (ICS)",prepCall:"Before calling, prepare: date/time, pick-up and drop-off addresses, manual or powered wheelchair, wheelchair width/weight, staying seated in wheelchair or not, number of companions.",
 checkTitle:"Trip checklist",stageBefore:"Before leaving",stageDuring:"On the way",stageHome:"Back home",addItem:"Add your own item",printList:"Print checklist",resetList:"Reset template",
 emergencyTitle:"Emergency contacts",emergency999:"Emergency 999",carerHotline:"Carer Support Hotline 182183 (24h)",gov1823:"Government hotline 1823",myContacts:"Family / carer contacts",contactName:"Name",contactPhone:"Phone",addContact:"Add contact",emergencyCard:"Emergency card (your words, device only)",cardName:"Name",cardNote:"Important notes (e.g. powered wheelchair, communication needs, drug allergy — your choice)",printCard:"Print emergency card",
-moreTitle:"More / Settings",settings:"Display settings",dataTitle:"Data management",exportData:"Export backup (JSON, excludes AI keys)",importData:"Import backup",clearAll:"Clear all local data",confirmClear:"Really clear everything? This cannot be undone.",aiTitle:"AI assistant (bring your own keys, max 5)",aiIntro:"Local first: Ollama / LM Studio run entirely on your computer, nothing uploaded, most private. Cloud keys are optional; free no-card first, paid clearly labelled at your cost. Keys stay on this device and are excluded from backups. Never send trip, health or location data to cloud AI. Basic features work without any key.",aiSlot:"Key slot",provider:"Provider",apiKey:"API key (device only)",saveKey:"Save key",deleteKey:"Delete key",localRule:"On-device helper (not AI)",localRulePh:"e.g. Where is an accessible toilet? How do I book Rehabus?",ask:"Ask",aboutTitle:"About",nameCandidates:"Name decided: AccessMate HK (chosen by Kenny, 2026-12-19). Trademark, domain and social handles not yet checked; check before public promotion.",platformNote:"Platform: GitHub (Pages) only, not Cloudflare. Sensitive app: no ads ever.",updateTitle:"Update notices",checkUpdate:"Check for updates now",upToDate:"Up to date (or offline; you will not be nagged).",updateAvailable:"New version available",updateNow:"Update",updateLater:"Later (7 days)",updateSkip:"Skip this version",
+moreTitle:"More / Settings",settings:"Display settings",dataTitle:"Data management",exportData:"Export backup (JSON, excludes AI keys)",importData:"Import backup",backupPw:"Backup password (min. 8 characters, never stored)",exportEnc:"Export encrypted backup (recommended)",encNote:"Encrypted backup uses AES-GCM-256 to protect emergency contacts, your emergency card and saved routes; enter the same password before importing an encrypted file. If you forget the password it cannot be opened — keep it safe yourself. Plain export remains, but anyone who opens that file can read it.",encDone:"Encrypted backup exported. Keep the password safe; the app never stores it.",encFail:"Encryption/decryption failed: wrong or too-short password (min. 8 characters), or a damaged file. Your current data was not changed.",importDone:"Backup imported.",clearAll:"Clear all local data",confirmClear:"Really clear everything? This cannot be undone.",aiTitle:"AI assistant (bring your own keys, max 5)",aiIntro:"Local first: Ollama / LM Studio run entirely on your computer, nothing uploaded, most private. Cloud keys are optional; free no-card first, paid clearly labelled at your cost. Keys stay on this device and are excluded from backups. Never send trip, health or location data to cloud AI. Basic features work without any key.",aiSlot:"Key slot",provider:"Provider",apiKey:"API key (device only)",saveKey:"Save key",deleteKey:"Delete key",localRule:"On-device helper (not AI)",localRulePh:"e.g. Where is an accessible toilet? How do I book Rehabus?",ask:"Ask",aboutTitle:"About",nameCandidates:"Name decided: AccessMate HK (chosen by Kenny, 2026-12-19). Trademark, domain and social handles not yet checked; check before public promotion.",platformNote:"Platform: GitHub (Pages) only, not Cloudflare. Sensitive app: no ads ever.",updateTitle:"Update notices",checkUpdate:"Check for updates now",upToDate:"Up to date (or offline; you will not be nagged).",updateAvailable:"New version available",updateNow:"Update",updateLater:"Later (7 days)",updateSkip:"Skip this version",
 autoLocate:"Auto-locate on open",autoLocateNote:"Shows nearby routes automatically on open and refreshes (throttled) when you return to the foreground. This WebApp never tracks in the background; no locating while locked or away. Coordinates are used instantly on this device only, never stored or uploaded.",allowLocate:"Allow location to see nearby routes",locatePrivacy:"Coordinates are used instantly on this device to measure distance only — never stored or uploaded. Allow once and it will auto-locate on open.",locateDenied:"Location permission denied",locateDeniedGuide:"You will not be nagged with pop-ups. To allow again: iPhone Safari tap the address-bar site settings → Location → Allow; Android Chrome tap the lock/site settings → Permissions → Location → Allow. Then come back and retry below, or search manually.",manualSearch:"Search routes / stops manually",retryLocate:"Retry location",locAccuracy:"Location accuracy about",locUpdated:"Location updated",otherNearbyStops:"Other nearby stops (by distance)",checkingLoc:"Checking location permission…",mockLoc:"Demo location (test)",locateTimeout:"Location failed or timed out; nearby routes are unavailable for now. Favourites still work as usual.",delete:"Delete",add:"Add",close:"Close",sourceNote:"Source",verifiedOn:"Verified"}
 };
 let LANG="zh-Hant";
@@ -298,6 +298,47 @@ function manualStage(stopsLeft){if(stopsLeft<=0)return"now";if(stopsLeft===1)ret
   if(stopsLeft===2)return"prepare";return"wait"}
 function versionNewer(a,b){const pa=String(a).split(".").map(Number),pb=String(b).split(".").map(Number);
   for(let i=0;i<3;i++){if((pa[i]||0)>(pb[i]||0))return true;if((pa[i]||0)<(pb[i]||0))return false}return false}
+/* Encrypted backup v1.4.0: AES-GCM-256 + PBKDF2-SHA256 600,000 iterations,
+   random salt 16 bytes / IV 12 bytes. Password min 8 chars, never stored,
+   never uploaded, never inside the file. Plain export kept. */
+const BACKUP_KDF_ITERATIONS=600000;
+function isEncryptedBackup(o){return !!(o&&typeof o==="object"&&!Array.isArray(o)&&o.encrypted===true)}
+function b64ToBytes(b){if(typeof b!=="string"||!/^[A-Za-z0-9+/]+={0,2}$/.test(b)||b.length%4!==0)return null;
+ try{const bin=atob(b),out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out}catch(e){return null}}
+function bytesToB64(bytes){let bin="";const CH=0x8000;
+ for(let i=0;i<bytes.length;i+=CH)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));return btoa(bin)}
+function validateEncryptedBackup(o){
+ if(!isEncryptedBackup(o))return{ok:false,reason:"not-encrypted"};
+ if(o.app!=="accessmate-hk")return{ok:false,reason:"app"};
+ if(o.kdf!=="PBKDF2-SHA256")return{ok:false,reason:"kdf"};
+ if(o.cipher!=="AES-GCM-256")return{ok:false,reason:"cipher"};
+ if(!Number.isInteger(o.iterations)||o.iterations<100000||o.iterations>2000000)return{ok:false,reason:"iterations"};
+ const salt=b64ToBytes(o.salt),iv=b64ToBytes(o.iv),data=b64ToBytes(o.data);
+ if(!salt||salt.length<16)return{ok:false,reason:"salt"};
+ if(!iv||iv.length!==12)return{ok:false,reason:"iv"};
+ if(!data||data.length<17)return{ok:false,reason:"data"};
+ return{ok:true,reason:""}}
+function backupCrypto(){const c=globalThis.crypto;
+ if(!c||!c.subtle||!c.getRandomValues)throw new Error("crypto-unavailable");return c}
+async function deriveBackupKey(pw,salt,iter){const subtle=backupCrypto().subtle;
+ const base=await subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+ return subtle.deriveKey({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},base,
+  {name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function encryptBackupText(plain,pw){
+ if(!pw||String(pw).length<8)throw new Error("password-too-short");
+ const c=backupCrypto(),salt=c.getRandomValues(new Uint8Array(16)),iv=c.getRandomValues(new Uint8Array(12));
+ const key=await deriveBackupKey(String(pw),salt,BACKUP_KDF_ITERATIONS);
+ const cipher=await c.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(String(plain)));
+ return{app:"accessmate-hk",encrypted:true,version:APP_VERSION,kdf:"PBKDF2-SHA256",
+  iterations:BACKUP_KDF_ITERATIONS,cipher:"AES-GCM-256",
+  salt:bytesToB64(salt),iv:bytesToB64(iv),data:bytesToB64(new Uint8Array(cipher))}}
+async function decryptBackupText(o,pw){
+ if(!pw||String(pw).length<8)throw new Error("password-too-short");
+ const v=validateEncryptedBackup(o);if(!v.ok)throw new Error("invalid-encrypted-backup:"+v.reason);
+ const key=await deriveBackupKey(String(pw),b64ToBytes(o.salt),o.iterations);
+ const plain=await backupCrypto().subtle.decrypt({name:"AES-GCM",iv:b64ToBytes(o.iv)},key,b64ToBytes(o.data));
+ return new TextDecoder().decode(plain)}
+/* encrypted-backup:end */
 /* State */
 const LS_KEY="accessmate.v1",LS_KEYS="accessmate.aikeys.v1";
 const CHECK_TEMPLATE={before:["cb1","cb2","cb3","cb4","cb5","cb6"],during:["cd1","cd2","cd3"],home:["ch1","ch2","ch3"]};
@@ -1805,8 +1846,13 @@ function renderMore(){const el=$("#panel-more");const keys=aiKeys();
   <button type="button" class="primary narrow" id="ruleAsk">${esc(t("ask"))}</button></div>
   <div id="ruleAns" role="status" style="margin-top:12px"></div></div>
   <div class="card"><h2>${esc(t("dataTitle"))}</h2>
-  <div class="row"><button type="button" id="exportBtn">⬇ ${esc(t("exportData"))}</button>
+  <p class="muted">${esc(t("encNote"))}</p>
+  <label for="encPw">${esc(t("backupPw"))}</label>
+  <input id="encPw" type="password" autocomplete="new-password">
+  <div class="row" style="margin-top:10px"><button type="button" class="primary" id="exportEncBtn">🔒 ${esc(t("exportEnc"))}</button></div>
+  <div class="row" style="margin-top:10px"><button type="button" id="exportBtn">⬇ ${esc(t("exportData"))}</button>
   <label class="btn" style="cursor:pointer">⬆ ${esc(t("importData"))}<input type="file" id="importFile" accept="application/json" class="sr"></label></div>
+  <p id="dataMsg" role="status"></p>
   <div class="row" style="margin-top:14px"><button type="button" class="danger" id="clearBtn">${esc(t("clearAll"))}</button></div>
   <div id="clearConfirm" style="display:none;margin-top:12px"><p><strong>${esc(t("confirmClear"))}</strong></p>
   <div class="row"><button type="button" class="danger narrow" id="clearYes">${esc(t("clearAll"))}</button>
@@ -1832,12 +1878,23 @@ function renderMore(){const el=$("#panel-more");const keys=aiKeys();
   $("#ruleAsk").onclick=()=>{const q=$("#ruleQ").value;const ans=localRuleAnswer(q);
     $("#ruleAns").innerHTML=`<div class="good">${esc(ans.text)} ${ans.tab?`<button type="button" class="small" id="ruleGo">${esc(t("tab_"+ans.tab))}</button>`:""}</div>`;
     const go=$("#ruleGo");if(go)go.onclick=()=>showTab(ans.tab);speak(ans.text)};
-  $("#exportBtn").onclick=()=>{const data=Object.assign({},S);delete data.update;
-    download("accessmate-backup.json",JSON.stringify({app:"accessmate-hk",version:APP_VERSION,data},null,2),"application/json")};
-  $("#importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
-    f.text().then(txt=>{try{const j=JSON.parse(txt);const d=j.data||j;
-      S=Object.assign(defaultState(),d);LANG=S.lang||LANG;save();renderAll();announce(t("saved"))}
-      catch(err){announce(t("loadFail"))}})};
+  const backupPlain=()=>{const data=Object.assign({},S);delete data.update;
+    return JSON.stringify({app:"accessmate-hk",version:APP_VERSION,data},null,2)};
+  $("#exportBtn").onclick=()=>download("accessmate-backup.json",backupPlain(),"application/json");
+  $("#exportEncBtn").onclick=async()=>{try{
+      const enc=await encryptBackupText(backupPlain(),$("#encPw").value);
+      download("accessmate-backup-encrypted.json",JSON.stringify(enc,null,2),"application/json");
+      $("#encPw").value="";$("#dataMsg").textContent=t("encDone");announce(t("encDone"))}
+    catch(err){$("#dataMsg").textContent=t("encFail");announce(t("encFail"))}};
+  $("#importFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+    let j=null;try{j=JSON.parse(await f.text());
+      if(isEncryptedBackup(j))j=JSON.parse(await decryptBackupText(j,$("#encPw").value));
+      const d=j&&j.data||j;
+      if(!d||typeof d!=="object"||Array.isArray(d))throw new Error("invalid-backup");
+      S=Object.assign(defaultState(),d);LANG=S.lang||LANG;save();renderAll();
+      const m=$("#dataMsg");if(m)m.textContent=t("importDone");announce(t("importDone"))}
+    catch(err){const msg=isEncryptedBackup(j)?t("encFail"):t("loadFail");
+      const m=$("#dataMsg");if(m)m.textContent=msg;announce(msg)}};
   $("#clearBtn").onclick=()=>{$("#clearConfirm").style.display="block"};
   $("#clearNo").onclick=()=>{$("#clearConfirm").style.display="none"};
   $("#clearYes").onclick=()=>{Platform.storage.remove(LS_KEY);Platform.storage.remove(LS_KEYS);

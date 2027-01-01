@@ -1,4 +1,4 @@
-# AccessMate HK 暢行伴 — Accessible Travel Helper v1.3.1
+# AccessMate HK 暢行伴 — Accessible Travel Helper v1.4.0
 
 Segment-by-segment wheelchair route checking, bus arrivals, alighting alerts,
 MTR barrier-free facilities, Rehabus / Easy-Access Bus booking reminders,
@@ -45,7 +45,7 @@ features then work offline (live arrivals need network).
   keys device-only and excluded from backups; never send trip/health/location
   data to cloud AI; everything basic works without a key.
 - **Privacy**: no ads ever (not even demo slots); coordinates used instantly,
-  never stored/uploaded; backup export/import, one-tap clear; gentle updates.
+  never stored/uploaded; encrypted backup export/import (AES-GCM-256, backup password min. 8 characters, never stored; plain export kept), one-tap clear; gentle updates.
 
 ## Name candidates
 

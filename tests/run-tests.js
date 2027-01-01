@@ -174,7 +174,27 @@ ok(!/silent.*audio|無聲音樂.*繞過/.test(html) || html.includes("No silent-
  "assets/icon.svg","README.md","產品比較.md","測試報告.md","data/fares.json","data/mtr.json"].forEach(f =>
   ok(fs.existsSync(path.join(ROOT, f)), "exists " + f));
 const ver = JSON.parse(fs.readFileSync(path.join(ROOT, "version.json"), "utf8"));
-ok(ver.version === "1.3.1" && ver.notes["zh-Hant"] && ver.notes["zh-Hans"] && ver.notes.en,
+ok(ver.version === "1.4.0" && ver.notes["zh-Hant"] && ver.notes["zh-Hans"] && ver.notes.en,
    "version.json trilingual notes");
-console.log(`\n${pass}/${pass + fail} tests passed`);
-process.exit(fail ? 1 : 0);
+/* v1.4.0 encrypted backup: round-trip, ciphertext hides secrets, wrong/short pw rejected */
+(async () => {
+  const sb = { APP_VERSION: "1.4.0", atob, btoa, TextEncoder, TextDecoder, crypto: globalThis.crypto, console };
+  vm.createContext(sb);
+  const start = html.indexOf("const BACKUP_KDF_ITERATIONS");
+  const end = html.indexOf("/* encrypted-backup:end */");
+  ok(start > 0 && end > start, "encrypted backup block present");
+  vm.runInContext(html.slice(start, end), sb);
+  const plain = JSON.stringify({ app: "accessmate-hk", data: { contacts: [{ name: "家人甲", phone: "91234567" }], card: { note: "電動輪椅" } } });
+  const enc = await sb.encryptBackupText(plain, "correct horse battery");
+  ok(enc.encrypted === true && enc.kdf === "PBKDF2-SHA256" && enc.iterations === 600000, "encrypted backup metadata");
+  ok(!JSON.stringify(enc).includes("91234567") && !JSON.stringify(enc).includes("電動輪椅"), "ciphertext hides contact/card");
+  ok(await sb.decryptBackupText(enc, "correct horse battery") === plain, "encrypted backup round-trip");
+  let wrong = false; try { await sb.decryptBackupText(enc, "wrong password!"); } catch (e) { wrong = true; }
+  ok(wrong, "wrong password rejected");
+  let short = false; try { await sb.encryptBackupText(plain, "short"); } catch (e) { short = true; }
+  ok(short, "short password rejected");
+  ok(sb.isEncryptedBackup(enc) && !sb.isEncryptedBackup(JSON.parse(plain)), "encrypted vs plain detection");
+  ok(html.includes('id="encPw"') && html.includes('id="exportEncBtn"') && html.includes("accessmate-backup-encrypted.json"), "encrypted backup UI wired");
+  console.log(`\n${pass}/${pass + fail} tests passed`);
+  process.exit(fail ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });
